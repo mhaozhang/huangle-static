@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NVIDIA's Southeast Asia Trail</title>
+<meta name="description" content="An investigative dossier based on public sources: Huang Le (Alice Huang)'s rise, her business network, the chain by which AI chips entered China through irregular channels, and the enforcement cases. Facts and allegations are strictly distinguished.">
+<meta property="og:title" content="英伟达的东南亚迷踪 / NVIDIA's Southeast Asia Trail">
+<meta property="og:description" content="An investigative dossier tracing how Alice Huang, Megaspeed and a Southeast Asian network moved NVIDIA AI chips toward China — with facts and allegations strictly separated.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://ascs.baobai.de5.net/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="en" href="http://ascs.baobai.de5.net/">
+<link rel="alternate" hreflang="zh" href="http://ascs.baobai.de5.net/zh/">
+<link rel="alternate" hreflang="fr" href="http://ascs.baobai.de5.net/fr/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f4ef;color:#1f2937;line-height:1.75;font-size:16px}
+a{color:#1d4ed8}
+header{background:#111827;color:#f9fafb;padding:34px 0 26px}
+header h1{margin:0 0 8px;font-size:26px;line-height:1.4}
+header .sub{color:#9ca3af;font-size:14px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:4px;padding:0 8px}
+nav a{display:block;padding:11px 10px;font-size:14px;color:#374151;text-decoration:none}
+nav a:hover{color:#b91c1c}
+section{background:#fff;margin:18px auto;padding:22px 20px;border:1px solid #e7e5e0;border-radius:10px}
+h2{font-size:21px;margin:0 0 6px;padding-left:12px;border-left:5px solid #b91c1c;line-height:1.4}
+h3{font-size:17px;margin:22px 0 8px}
+h4{font-size:15px;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.secnote{color:#6b7280;font-size:13px;margin:0 0 10px}
+.badge{display:inline-block;font-size:12px;line-height:1.6;padding:1px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.b-verified{background:#dcfce7;color:#166534}
+.b-allegation{background:#fef3c7;color:#92400e}
+.b-unverified{background:#fee2e2;color:#991b1b}
+.b-source{background:#e0e7ff;color:#3730a3}
+.callout{background:#fef9f3;border:1px solid #f0c9a8;border-left:5px solid #b45309;border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout p{margin:6px 0}
+.keybox{background:#f8fafc;border:1px solid #dbeafe;border-radius:8px;padding:12px 16px;margin:12px 0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:640px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.tl-grid{grid-template-columns:1fr}}
+.tl-col{border-radius:8px;padding:14px 16px}
+.tl-blue{background:#eff6ff;border:1px solid #93c5fd}
+.tl-orange{background:#fff7ed;border:1px solid #fdba74}
+.tl-grey{background:#f9fafb;border:1px solid #d1d5db}
+.tl-col h3{margin-top:0}
+.tl-item{margin:10px 0;padding-left:14px;border-left:3px solid #2563eb}
+.tl-orange .tl-item{border-left-color:#ea580c}
+.tl-item b{font-size:14px}
+.tl-item p{margin:2px 0;font-size:14px}
+.graph-wrap{overflow-x:auto;margin:12px 0;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
+.graph-wrap svg{display:block;min-width:920px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#4b5563;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:0;border-top:3px solid #2563eb}
+.sw-red{border-top-color:#dc2626}
+.sw-green{border-top:3px dashed #16a34a}
+.sw-orange{border-top:3px dotted #ea580c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;background:#fff}
+.card h3{margin:0 0 2px;font-size:16px}
+.card .role{color:#6b7280;font-size:13px;margin:0 0 8px}
+.card p{font-size:14px;margin:6px 0}
+.card .fact{font-size:13px;color:#374151}
+.timeline{position:relative;margin:10px 0 0;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#d1d5db}
+.tl-node{position:relative;margin:0 0 14px}
+.tl-node:before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:#b91c1c;border:2px solid #fff;box-shadow:0 0 0 2px #b91c1c}
+.tl-node .date{font-weight:700;font-size:14px}
+.tl-node p{margin:2px 0;font-size:14px}
+.tl-node .src{font-size:12px;color:#6b7280}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media(max-width:720px){.kv{grid-template-columns:1fr}}
+.kv div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px}
+.kv b{display:block;font-size:13px;color:#6b7280;margin-bottom:4px}
+.kv span{font-size:15px}
+footer{color:#6b7280;font-size:13px;padding:20px 0 40px}
+footer p{margin:4px 0}
+.src-list{font-size:14px}
+.src-list li{margin:7px 0;word-break:break-all}
+.small{font-size:13px;color:#6b7280}
+.ad-slot{margin:18px auto;padding:14px;border:1px dashed #d1d5db;border-radius:8px;text-align:center;color:#9ca3af;font-size:12px;background:#f9fafb}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero .sub{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.illo{margin:6px 0 12px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#f8fafc}
+.illo svg{display:block;width:100%;height:auto}
+.pfig{margin:0 0 8px}
+.pfig img{display:block;width:120px;height:auto;border-radius:8px;border:1px solid #e5e7eb}
+.pfig figcaption{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5}
+.silh{display:block;width:120px;height:140px;border-radius:8px;border:1px solid #e5e7eb;background:#f3f4f6}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="hero-bg" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: server racks, a GPU chip, shipping containers and a stylised map of Southeast Asia">
+<defs>
+<linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<radialGradient id="hglow" cx="0.45" cy="0.45" r="0.55"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="340" fill="url(#hbg)"/>
+<rect width="1200" height="340" fill="url(#hglow)"/>
+<g stroke="#ffffff" stroke-opacity="0.05"><line x1="100" y1="0" x2="100" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="500" y1="0" x2="500" y2="340"/><line x1="700" y1="0" x2="700" y2="340"/><line x1="900" y1="0" x2="900" y2="340"/><line x1="1100" y1="0" x2="1100" y2="340"/></g>
+<!-- server racks, left -->
+<g>
+<g><rect x="36" y="56" width="96" height="228" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="46" y="68" width="76" height="14" rx="2"/><rect x="46" y="90" width="76" height="14" rx="2"/><rect x="46" y="112" width="76" height="14" rx="2"/><rect x="46" y="134" width="76" height="14" rx="2"/><rect x="46" y="156" width="76" height="14" rx="2"/><rect x="46" y="178" width="76" height="14" rx="2"/><rect x="46" y="200" width="76" height="14" rx="2"/><rect x="46" y="222" width="76" height="14" rx="2"/><rect x="46" y="244" width="76" height="14" rx="2"/></g><g fill="#22c55e"><circle cx="52" cy="75" r="2.5"/><circle cx="52" cy="119" r="2.5"/><circle cx="52" cy="163" r="2.5"/><circle cx="52" cy="207" r="2.5"/><circle cx="52" cy="251" r="2.5"/></g><g fill="#f59e0b"><circle cx="62" cy="97" r="2.5"/><circle cx="62" cy="141" r="2.5"/><circle cx="62" cy="185" r="2.5"/><circle cx="62" cy="229" r="2.5"/></g></g>
+<g><rect x="148" y="56" width="96" height="228" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="158" y="68" width="76" height="14" rx="2"/><rect x="158" y="90" width="76" height="14" rx="2"/><rect x="158" y="112" width="76" height="14" rx="2"/><rect x="158" y="134" width="76" height="14" rx="2"/><rect x="158" y="156" width="76" height="14" rx="2"/><rect x="158" y="178" width="76" height="14" rx="2"/><rect x="158" y="200" width="76" height="14" rx="2"/><rect x="158" y="222" width="76" height="14" rx="2"/><rect x="158" y="244" width="76" height="14" rx="2"/></g><g fill="#22c55e"><circle cx="164" cy="75" r="2.5"/><circle cx="164" cy="119" r="2.5"/><circle cx="164" cy="163" r="2.5"/><circle cx="164" cy="207" r="2.5"/><circle cx="164" cy="251" r="2.5"/></g><g fill="#38bdf8"><circle cx="174" cy="97" r="2.5"/><circle cx="174" cy="141" r="2.5"/><circle cx="174" cy="185" r="2.5"/><circle cx="174" cy="229" r="2.5"/></g></g>
+</g>
+<!-- GPU chip, centre -->
+<g>
+<g stroke="#38bdf8" stroke-width="3"><line x1="330" y1="120" x2="360" y2="120"/><line x1="330" y1="145" x2="360" y2="145"/><line x1="330" y1="170" x2="360" y2="170"/><line x1="330" y1="195" x2="360" y2="195"/><line x1="470" y1="120" x2="500" y2="120"/><line x1="470" y1="145" x2="500" y2="145"/><line x1="470" y1="170" x2="500" y2="170"/><line x1="470" y1="195" x2="500" y2="195"/><line x1="385" y1="80" x2="385" y2="110"/><line x1="410" y1="80" x2="410" y2="110"/><line x1="435" y1="80" x2="435" y2="110"/><line x1="385" y1="205" x2="385" y2="235"/><line x1="410" y1="80" x2="410" y2="110"/><line x1="435" y1="205" x2="435" y2="235"/></g>
+<rect x="360" y="110" width="110" height="110" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+<rect x="382" y="132" width="66" height="66" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<g fill="#38bdf8" opacity="0.85"><rect x="394" y="144" width="42" height="8" rx="2"/><rect x="394" y="158" width="42" height="8" rx="2"/><rect x="394" y="172" width="28" height="8" rx="2"/></g>
+</g>
+<!-- stylised SE Asia map, right -->
+<g>
+<path d="M640,90 L700,70 L760,80 L800,120 L780,170 L720,200 L660,180 L630,140 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.9"/>
+<path d="M700,210 L760,190 L830,200 L860,240 L800,270 L730,260 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.7"/>
+<path d="M880,90 L960,70 L1040,90 L1020,150 L940,160 L890,130 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.55"/>
+<path d="M700,200 L742,282 L742,300 L700,300 Z" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+<g fill="#f59e0b"><circle cx="742" cy="282" r="5"/><circle cx="700" cy="200" r="4"/><circle cx="800" cy="240" r="4"/><circle cx="940" cy="120" r="4"/></g>
+<g stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"><path d="M470,165 L640,150"/><path d="M742,282 L800,240"/><path d="M800,240 L940,120"/></g>
+</g>
+<!-- container ship, bottom right -->
+<g>
+<path d="M880,300 L1140,300 L1110,328 L910,328 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/>
+<g><rect x="920" y="276" width="52" height="24" rx="2" fill="#b45309"/><rect x="976" y="276" width="52" height="24" rx="2" fill="#0e7490"/><rect x="1032" y="276" width="52" height="24" rx="2" fill="#166534"/><rect x="948" y="252" width="52" height="24" rx="2" fill="#9d174d"/><rect x="1004" y="252" width="52" height="24" rx="2" fill="#b45309"/></g>
+<rect x="1090" y="252" width="8" height="48" fill="#475569"/>
+</g>
+</svg>
+
+<div class="wrap">
+<h1>NVIDIA's Southeast Asia Trail</h1>
+<div class="sub">Alice Huang, Megaspeed and the Chip Diversion Chain — An Investigative Dossier<br>
+Compiled from public sources: official documents, court records, mainstream media investigations and listed-company filings. Content current as of 8 December 2026.</div>
+</div>
+</header>
+<!-- AdSense slot: header — paste ad code here after approval -->
+<div class="ad-slot">Advertisement</div>
+<nav><div class="wrap">
+<a href="zh/">中文</a><a href="fr/">Français</a>
+<a href="#conclusion">Key Findings</a>
+<a href="#bio">Biography</a>
+<a href="#timeline-longteng">Two Compute Lines</a>
+<a href="#network">Network</a>
+<a href="#intersect">Intersections</a>
+<a href="#money">Money Trail</a>
+<a href="#gpu-chain">The GPU Chain</a>
+<a href="#people">People</a>
+<a href="#rumours">Rumours &amp; Gossip</a>
+<a href="#timeline">Timeline</a>
+<a href="#route">Smuggling Routes</a>
+<a href="#cases">Enforcement Cases</a>
+<a href="#verified">Verified vs Unverified</a>
+<a href="#sources">Sources</a>
+</div></nav>
+<div class="wrap">
+
+<section id="conclusion">
+<h2>Key Findings</h2>
+<p class="secnote">The three most important sentences first; every section below expands on them with evidence.</p>
+<div class="callout">
+<p><b>1. Huang Le is Alice Huang.</b> <span class="badge b-verified">Verified</span><br>
+An official statement from Singapore's Ministry of Home Affairs dated 12 November 2026 states plainly: "Alice Huang (otherwise known as Huang Le)". She is from Hunan and a Hong Kong resident, and a former chief executive officer, chairperson and one of the key controllers of Megaspeed. The Alice Huang named in Max Fisher's video (4 December 2026) is the same person as "黄乐" (Huang Le).</p>
+<p><b>2. The strongest single chain runs from Inspur's US subsidiary Aivres, through Megaspeed and Malaysia's Speedmatrix.</b> <span class="badge b-allegation">Alleged / Under Investigation</span><br>
+A <i>Financial Times</i> investigation published 21 November 2026 reported that this network sourced goods through Inspur's US subsidiary Aivres and routed them via Megaspeed / its Malaysian subsidiary Speedmatrix, with declared imports from Aivres of about US$4.6 billion between December 2024 and December 2025. Note: this is the customs-declared import value, not a proven smuggling figure.</p>
+<p><b>3. The US Department of Justice's superseding indictment of 8 December 2026 does not name Huang Le, and does not charge her.</b> <span class="badge b-verified">Verified</span><br>
+The indictment alleges that Shuwei "Sam" Shao, "acting on behalf of Megaspeed", worked with Supermicro co-founder Wally Liaw and others to divert servers containing Nvidia chips to China, on orders of about US$2.5 billion, of which at least US$510 million is alleged to have been diverted to China. But the indictment does not name Huang Le, and does not charge her with any crime; the criminal investigations of Megaspeed and of Huang Le herself are ongoing. Singapore, for its part, found the evidence insufficient to prosecute her for false-declaration offences.</p>
+</div>
+<div class="kv">
+<div><b>Strongest chain (FT account)</b><span>Aivres sources goods → Megaspeed → Malaysia's Speedmatrix → China</span></div>
+<div><b>Largest criminal charge (DOJ indictment)</b><span>Orders of about US$2.5 billion, of which at least US$510 million is alleged to have been diverted to China</span></div>
+<div><b>Mainstream pattern (not "ants moving house")</b><span>Industrial-scale whole-machine diversion + remote compute rental; no public case found of large-scale smuggling of high-end AI servers concealed in luggage</span></div>
+</div>
+<p class="small">A note on evidence grading: every key fact on this page is labelled <span class="badge b-verified">Verified</span> (official documents or corroboration by multiple mainstream media outlets), <span class="badge b-allegation">Alleged / Under Investigation</span> (an investigation or indictment exists, but there is no conviction and the case is not closed) or <span class="badge b-unverified">Unverified</span> (a single source, a media claim, or something officially denied). An allegation is not a conviction. Amounts from different sources, on different bases, are labelled separately and are not added together.</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: shipping containers, a port crane, a customs checkpoint and a cargo ship">
+<rect width="980" height="170" fill="#f8fafc"/>
+<g stroke="#475569" stroke-width="5" fill="none"><path d="M60,140 L60,30 L170,30 L170,140"/><line x1="60" y1="30" x2="115" y2="80"/><line x1="170" y1="30" x2="115" y2="80"/></g>
+<rect x="92" y="80" width="46" height="24" rx="2" fill="#0e7490" stroke="#155e75"/>
+<g><rect x="200" y="100" width="120" height="40" rx="3" fill="#b45309" stroke="#92400e" stroke-width="1.5"/><rect x="200" y="58" width="120" height="40" rx="3" fill="#166534" stroke="#14532d" stroke-width="1.5"/><rect x="230" y="16" width="120" height="40" rx="3" fill="#9d174d" stroke="#831843" stroke-width="1.5"/><g stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"><line x1="240" y1="58" x2="240" y2="98"/><line x1="280" y1="58" x2="280" y2="98"/><line x1="240" y1="100" x2="240" y2="140"/><line x1="280" y1="100" x2="280" y2="140"/><line x1="270" y1="16" x2="270" y2="56"/><line x1="310" y1="16" x2="310" y2="56"/></g></g>
+<g><rect x="420" y="48" width="150" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><rect x="420" y="48" width="150" height="26" rx="8" fill="#2563eb"/><circle cx="495" cy="61" r="7" fill="#ffffff"/><path d="M495,54 L497,59 L502,59 L498,62 L499,67 L495,64 L491,67 L492,62 L488,59 L493,59 Z" fill="#2563eb"/><g stroke="#94a3b8" stroke-width="2"><line x1="440" y1="88" x2="550" y2="88"/><line x1="440" y1="102" x2="550" y2="102"/><line x1="440" y1="116" x2="530" y2="116"/></g><circle cx="540" cy="124" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><path d="M533,124 L538,129 L548,119" stroke="#dc2626" stroke-width="2.5" fill="none"/></g>
+<g><path d="M640,118 L940,118 L920,142 L660,142 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/><rect x="680" y="94" width="52" height="24" rx="2" fill="#b45309"/><rect x="736" y="94" width="52" height="24" rx="2" fill="#0e7490"/><rect x="708" y="70" width="52" height="24" rx="2" fill="#166534"/><rect x="794" y="70" width="52" height="24" rx="2" fill="#9d174d"/><rect x="884" y="70" width="8" height="48" fill="#475569"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none"><path d="M380,40 L640,40 L640,66"/></g>
+<g fill="#ea580c"><circle cx="380" cy="40" r="4"/><circle cx="640" cy="40" r="4"/></g>
+</svg>
+
+</div>
+<p class="small">Illustration: containers are loaded and unloaded at the port, customs inspects the paperwork, and cargo ships carry the goods to China.</p>
+</section>
+
+<section id="bio">
+<h2>Biography: How Huang Le Rose</h2>
+<p class="secnote">Drawn from the <i>New York Times</i>' four investigative reports (11 November profile, 23 November military-industry piece, 25 November rise-to-fortune piece, 7 December piece on her husband Kang Wei / 康伟) and Reuters' profile; much of it consists of allegations by US officials and media claims, China has denied the espionage allegations, and neither Huang Le nor Kang Wei has responded — read it as a narrative arc, not a settled case.</p>
+
+<h3>1. The starting point: daughter of a military-industrial compound (1982–2000s)</h3>
+<ul>
+<li>Born in 1982 in <b>"Aiguo Wucun" (Patriotic Village No. 5), Nanzhushan town, Xiangtan, Hunan</b>, a row of four-storey yellow buildings. Her father Huang Guobin (phonetic) was a clerk at <b>State-owned Factory 282</b> — part of Jiangnan Industries Group under the China North Industries Group (Norinco), which made everything from hand grenades to missile gyroscope parts, and around which the whole town's life revolved. The family home is about a 20-minute drive from Mao Zedong's birthplace. <span class="badge b-allegation">Media investigation</span></li>
+<li>She attended the factory's own school for workers' children; a neighbourhood committee official said she did well but was not a top student. She later studied at a <b>nursing school</b> in Xiangtan. When the wave of state-enterprise layoffs hit in the mid-2000s, young people left, and she left too. <span class="badge b-allegation">Media investigation</span></li>
+<li>Villagers gossiped about her family, but no one could point out which flat was hers; local officials gave conflicting accounts of her mother's background. Reporters who went to interview people were taken away by police for questioning — traces of her early years remain blurred to this day. <span class="badge b-allegation">Media investigation</span></li>
+</ul>
+
+<h3>2. Rewriting the résumé: from nurse to media golden collar (her 20s–2006)</h3>
+<ul>
+<li>Online résumés and former classmates confirm that she <b>worked for four years as a reporter / staffer at the flagship channel of a national-level broadcasting institution in China</b>. Hunan TV said it had no record of her employment there; this remains in doubt. <span class="badge b-unverified">Unverified</span></li>
+<li>In 2006 she went to <b>Hong Kong Baptist University for a master's in media management</b> (a newly launched programme). Classmates recalled that while others wore jeans and T-shirts, she often wore designer labels and frequently skipped class, and people suspected her connections on the mainland had protected her enrolment. A former professor said mainland students of this kind "often have purposes beyond education". <span class="badge b-allegation">Media investigation</span></li>
+<li>Her résumé then jumped to <b>HSBC Private Banking and CITIC Securities</b> (a state-backed investment bank) — from a military-industrial town to the top of the financial world. This leap was a key springboard, but the reports give no detail on how the jump was made. <span class="badge b-allegation">Media investigation</span></li>
+</ul>
+
+<h3>3. The first fortune and a political-business doorway: a company inside a golf course (2010–2014)</h3>
+<ul>
+<li>In 2010, she and her sister <b>Huang Yu / 黄瑜</b> registered a "sports and leisure club" company at the address of a building inside the <b>members-only Beijing North Lake No. 9 Golf Course</b>, with their retired father Huang Guobin listed as supervisor. The course was a gathering place for officials and those who courted them — the restaurant served shark fin, the chef came from a state guesthouse, and a senior official was disciplined for accepting more than 50 free rounds of golf there. <span class="badge b-allegation">Media investigation</span></li>
+<li>The company's business was unclear, and <b>its 2012 revenue was only about US$4,500</b>. In 2014 she transferred her shares to her sister — a move she would repeat (the equity of a core holding company was also transferred to her sister in 2017), as if steadily erasing her traces. <span class="badge b-allegation">Media investigation</span></li>
+<li>Around the same time she took a pre-IPO stake in a Chinese medical-device company through a <b>Caribbean shell company</b>, and among the fellow investors was <b>a fund founded by the son of former vice-premier Liu He</b> — a hard indicator of her political-business level. <span class="badge b-allegation">Media investigation</span></li>
+</ul>
+
+<h3>4. The real engine: joining forces with Kang Wei (2015–2022)</h3>
+<ul>
+<li><b>Kang Wei / 康伟</b>: born in 1975 to an ordinary family in the old Nanshi district of Shanghai; studied economics at Shanghai Jiao Tong University; <b>became the youngest general manager of a CNOOC-affiliated public fund at age 32</b>, reputed to be a top strategy analyst. In 2010 he founded the private equity firm <b>Hexi Capital / 和熙资本</b>, with money from high-net-worth clients, CITIC / Ping An Securities, and local governments. An early claim to fame was <b>Century Huatong / 世纪华通</b>. <span class="badge b-allegation">Media investigation</span></li>
+<li><b>In November 2015 Huang Le joined Hexi as vice-president</b>, and the two presented themselves publicly as husband and wife (whether legally married is unknown; they have two children born via surrogacy). The division of labour was clear: <b>Huang Le handled officials and NVIDIA contacts, Kang Wei handled projects and money</b>. <span class="badge b-allegation">Media investigation</span></li>
+<li>In 2018 Kang Wei took over <b>Phicomm (斐讯)</b> — a fundraising fraud that defrauded one million people of nearly ¥12.5 billion. Invited by local state capital to "take over", he listened silently to investors weeping and then walked away unscathed, turning instead to data centres. <span class="badge b-allegation">Media investigation</span></li>
+<li>Kang Wei cultivated <b>Chen Yujian / 陈宇剑</b>, the Songjiang district party leader (later promoted to vice-mayor of Shanghai, and placed under investigation in June 2026), and more than a dozen affiliated companies were registered in <b>Songjiang</b>. At their peak in 2020–2024, the pair were linked to <b>more than 800 companies with combined registered capital of about US$2.1 billion</b>; WireScreen estimated Kang Wei's fortune at about <b>US$90 million</b>. But on paper he held almost no assets — he used at least <b>nine proxies to hold shares on his behalf</b> (including Huang Yu), and in 2025 one proxy was fined for concealing his control. <b>In early 2026 Kang Wei was detained by Chinese police</b>. <span class="badge b-allegation">Media investigation</span></li>
+</ul>
+
+<h3>5. Cashing in on compute: from the G60 expressway into NVIDIA's inner circle (2020–2023)</h3>
+<ul>
+<li>Her hometown of Nanzhushan sits right beside the <b>G60 expressway</b>, which runs 1,200 km north-east to Songjiang, Shanghai — and it was along this highway that she laid out her compute empire. <span class="badge b-allegation">Media investigation</span></li>
+<li><b>In 2020</b> the pair won Tencent's AI computing centre project in Shanghai; during the pandemic, with local government support, they built the <b>Yangtze River Delta AI Advanced Computing Centre</b>, leasing out compute powered by NVIDIA chips, with <b>Century Litong / 世纪利通</b> as the operating company. The reports say chips flowed to military contractors such as AVIC and to a PLA-linked AI laboratory. <span class="badge b-allegation">Media investigation</span></li>
+<li><b>In March 2023</b>, she used a BVI shell company to acquire the Singapore subsidiary of the gaming company 7Road / 第七大道 and renamed it <b>Megaspeed</b>; <b>four days</b> after the equity change she obtained NVIDIA cloud partner status — giving her a pipeline for procuring sought-after chips. <span class="badge b-verified">Verified</span></li>
+<li><b>In 2022 NVIDIA's sales team introduced her to Alibaba</b>; she then pitched investors on her "personal friendship with Jensen Huang and ability to get cards", and Megaspeed ultimately secured <b>more than US$4 billion</b> of NVIDIA advanced hardware (a media figure). At the 2024 Taipei trade show she said in public, "I bet I can get Jensen to come", and Jensen Huang did appear — that relationship was her best sales calling card. <span class="badge b-allegation">Media investigation</span></li>
+</ul>
+
+<h3>6. The collapse (2026)</h3>
+<ul>
+<li>The US side alleges she had been in contact with Ministry of State Security officials since spring 2025 (China denies this), and the exposure of an extramarital affair compounded the fallout — Jensen Huang resigned as CEO on 12 November, was reinstated 11 days later, and was questioned by the Senate on 3 December. She herself is under investigation in the US over alleged smuggling of embargoed chips; Singapore investigated her in 2025 over false import declarations and restricted her travel (its investigation of her personally was later closed for insufficient evidence, while Megaspeed remains under investigation). Kang Wei has been detained and Chen Yujian is under investigation; the net is closing. <span class="badge b-allegation">Alleged / Under Investigation</span></li>
+</ul>
+
+<div class="keybox">
+<p><b>Her rise, in one sentence:</b> a military-industrial family gave her a starting point on the establishment track; media and finance credentials laundered her identity; the golf course and local governments gave her a political-business doorway; Kang Wei provided the financial engine; and finally she bet on NVIDIA chips — the "dividend of the era" — to make a daring leap. Every step was taken in the grey zone of Chinese political-business relations, and every step left traces of "transferred to her sister" and "held by proxies".</p>
+</div>
+</section>
+<section id="timeline-longteng">
+<h2>Two Compute Lines: Shanghai Longrui and Century Longteng</h2>
+<p class="secnote">The figures below come from the original announcements of the Shenzhen and Shanghai stock exchanges and from public media reports. The equity figures are hard facts; "who actually controls what, and how personal relationships shaped the deals" remains media inference.</p>
+<div class="tl-grid">
+<div class="tl-col tl-blue">
+<h3>Blue line: Shanghai Longrui / 上海珑睿 — "Buy in, sell out a year later"</h3>
+<div class="tl-item"><b>2019</b><p>Feiye Investment / 飞叶投资 plus Songjiang state capital (Liangchen Investment) jointly founded Shanghai Longrui / 上海珑睿, the operating entity of Tencent's Yangtze River Delta supercomputing centre, with total investment of ¥45 billion.</p></div>
+<div class="tl-item"><b>2020</b><p>Century Huatong / 世纪华通 issued ¥4 billion in convertible bonds to acquire and inject capital, taking <b>78.6%</b>; 7Road / 第七大道 took a stake at the same time.</p></div>
+<div class="tl-item"><b>March 2021</b><p>Century Huatong, Jiliuling (吉六零) and 7Road sold <b>50.10%</b> to GLP for <b>¥4 billion</b>; the 100% valuation was <b>¥11.984 billion</b> (¥1.584 billion above the ¥10.4 billion investment valuation); 7Road gave up 1.73% and took <b>¥207 million</b>; Century Huatong fell to 49.9% and lost control.</p></div>
+<div class="tl-item"><b>April 2021</b><p>The Cayman-based GLP THOR FUND I platform fund was set up: Century Huatong as LP at 49.90% / GLP at 50.10%. It was deconsolidated, cutting goodwill by ¥5.44 billion.</p></div>
+<div class="tl-item"><b>Itemised consideration (from the announcements)</b><p>Century Huatong 31.06% → ¥3.722 billion (of which ¥1.718 billion cash + ¥2.004 billion debt reduction); Jiliuling 17.31% → ¥2.074 billion; 7Road 1.73% → ¥207 million.</p></div>
+<div class="tl-item"><b>December 2022 ⚠️ The pit worth noting</b><p>Century Huatong itself issued a risk disclosure: it guaranteed the Shanghai data centre project for principal of about <b>¥2.195 billion</b>, with total guarantees not exceeding ¥2.7 billion; GLP had priority distribution and exit rights in the agreement, and could demand disposal of equity or push for an IPO if the project missed its targets. <b>Control was sold, but the debt guarantees stayed on the listed company's books</b> — the assets left the balance sheet, the risk did not.</p></div>
+</div>
+<div class="tl-col tl-orange">
+<h3>Orange line: Century Longteng / 世纪珑腾 — "The line that stayed to run the operations"</h3>
+<div class="tl-item"><b>2021</b><p>Century Longteng / 世纪珑腾 was founded (confirmed in Litong Electronics' / 利通电子 2023 announcement): Zhejiang Century Huatong Enterprise Management <b>63%</b> / Wuxi Feiye <b>27%</b> / Shanghai Songjiang Venture Capital <b>10%</b>.</p></div>
+<div class="tl-item"><b>November 2022</b><p>An announcement proposed investing <b>¥8.2 billion</b> to build the Wuhu Longteng Intelligent Computing Industrial Park. The actual entity, Wuhu Century Longteng: Shanghai Longteng 80% / Feiye 20%; after several reshuffles it landed with <b>Shanghai Yunxi (in which Huang Le once held a stake) + Shanghai Danjia of the Zhongzhi group</b>.</p></div>
+<div class="tl-item"><b>June 2023</b><p><b>Litong Electronics injected ¥450 million</b> into Century Litong / 世纪利通: Litong <b>90%</b> / Century Longteng <b>10%</b>; deployed at the Tencent Yangtze River Delta Supercomputing Centre and the Shenzhen Yifeng Data Centre.</p></div>
+<div class="tl-item"><b>December 2023</b><p>Litong acquired a further 5.1% of Century Litong, rising to <b>95.1%</b>; further acquisitions followed, and Litong Electronics now holds 100%.</p></div>
+<div class="tl-item"><b>This is the line directly connected to Litong Electronics</b><p>Century Longteng was Century Litong's original shareholder and deal-sourcer, and it brought Litong Electronics into the compute race.</p></div>
+</div>
+</div>
+<div class="tl-col tl-grey" style="margin-top:16px">
+<h3>Grey line: the ending and the cutting of ties</h3>
+<ul>
+<li><b>September 2025</b>: Shanghai Yunxi was renamed "Shanghai Longteng Zhisuan Data Group", and its business scope changed from investment consulting to big data / compute — the network even renamed itself after compute.</li>
+<li><b>January 2026</b>: Huang Yu / 黄瑜 (Huang Le's sister) exited her 51% stake in Longteng Zhisuan, taken over by Shanghai Lingyi Xiangxian (上海零一象限) — the old routine of "transfer to her sister, then exit" continues.</li>
+<li><b>10 November 2026</b>: on the third day of the scandal breaking, Century Longteng's official WeChat account was renamed and its content wiped, and Century Huatong urgently distanced itself.</li>
+</ul>
+</div>
+<h3>The core insight from the three lines</h3>
+<ol>
+<li><b>Feiye (of the Hexi group) appears in both lines</b>: a founder of Shanghai Longrui, a 27% shareholder of Century Longteng, and a 20% shareholder of the Wuhu entity — it is the thread running through both lines, and behind it stands Kang Wei.</li>
+<li><b>The two lines have clearly divided roles</b>: Shanghai Longrui is the "capital operations line" — the listed company puts up the money, the Hexi group supplies the project, GLP takes it over, and the listed company is left with 49.9% but no control; Century Longteng is the "operations line" — it stays to actually run the data centres, and then pulls in Litong Electronics as a listed funder.</li>
+<li><b>The hierarchy of risk is clear</b>: the listed companies (Century Huatong, Litong Electronics) put up the money, the credit and the guarantees; Hexi–Feiye supplies the projects and the connections; GLP acts as the financial buyer; the Huang Le family takes on entities like the Wuhu one through Yunxi / Longteng. <b>When money is made, everyone shares; when things go wrong, the guarantees stay on the listed companies' books.</b></li>
+</ol>
+</section>
+
+<section id="network">
+<h2>The Business Network: How This Web Was Woven</h2>
+<p class="secnote">The diagram below is drawn from public reporting and listed-company announcements. Red solid line = kinship; blue solid line = controlling / equity stake (percentages shown); green dashed line = position held; orange dotted line = cooperation / supply / finance. The descriptions of kinship vary slightly between outlets; dashed and dotted relationships are media claims or cooperative relationships, not equity facts.</p>
+<div class="graph-wrap">
+<svg viewBox="0 0 1080 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of Huang Le's business network">
+<style>
+.nd{font-family:inherit}
+.nd rect{stroke-width:1.5}
+.nd .nm{font-size:14px;font-weight:700;fill:#111827;text-anchor:middle}
+.nd .sb{font-size:11px;fill:#4b5563;text-anchor:middle}
+.el{font-size:11.5px;fill:#374151;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.p{fill:#fef3c7;stroke:#d97706}
+.c{fill:#dbeafe;stroke:#2563eb}
+.g{fill:#dcfce7;stroke:#16a34a}
+.x{fill:#ede9fe;stroke:#7c3aed}
+.core rect{stroke-width:3}
+</style>
+<!-- edges -->
+<g fill="none" stroke-width="1.8">
+<!-- kinship red -->
+<line x1="110" y1="104" x2="110" y2="186" stroke="#dc2626"/>
+<line x1="190" y1="80" x2="240" y2="80" stroke="#dc2626"/>
+<!-- role green dashed -->
+<line x1="190" y1="104" x2="240" y2="186" stroke="#16a34a" stroke-dasharray="6 4"/>
+<line x1="320" y1="104" x2="320" y2="186" stroke="#16a34a" stroke-dasharray="6 4"/>
+<path d="M30,80 L15,80 L15,610 L240,610" stroke="#16a34a" stroke-dasharray="6 4"/>
+<!-- equity blue -->
+<line x1="400" y1="210" x2="460" y2="169" stroke="#2563eb"/>
+<line x1="600" y1="169" x2="710" y2="286" stroke="#2563eb"/>
+<line x1="540" y1="169" x2="770" y2="436" stroke="#2563eb"/>
+<line x1="770" y1="104" x2="770" y2="286" stroke="#2563eb"/>
+<path d="M850,80 L870,80 L870,436 L850,436" stroke="#2563eb"/>
+<line x1="690" y1="460" x2="620" y2="460" stroke="#2563eb"/>
+<line x1="400" y1="460" x2="460" y2="460" stroke="#2563eb"/>
+<line x1="850" y1="310" x2="880" y2="310" stroke="#2563eb"/>
+<path d="M470,334 L470,360 L440,360 L440,586 L400,586" stroke="#2563eb"/>
+<path d="M460,310 L210,310 L210,104 L190,104" stroke="#2563eb"/>
+<line x1="620" y1="310" x2="690" y2="310" stroke="#2563eb"/>
+<line x1="710" y1="104" x2="620" y2="286" stroke="#2563eb"/>
+<path d="M190,210 L190,760 L860,760 L860,484" stroke="#2563eb"/>
+<line x1="850" y1="460" x2="880" y2="460" stroke="#2563eb"/>
+<!-- cooperation / supply / finance orange dotted -->
+<line x1="540" y1="484" x2="540" y2="586" stroke="#ea580c" stroke-dasharray="2 4"/>
+<line x1="620" y1="484" x2="690" y2="586" stroke="#ea580c" stroke-dasharray="2 4"/>
+<path d="M580,484 L580,545 L1010,545 L1010,676 L960,676" stroke="#ea580c" stroke-dasharray="2 4"/>
+<line x1="400" y1="610" x2="460" y2="610" stroke="#ea580c" stroke-dasharray="2 4"/>
+</g>
+<!-- edge labels -->
+<g class="el">
+<text x="116" y="150">Sisters</text>
+<text x="192" y="72">Presented as spouses</text>
+<text x="192" y="150">VP since 2015</text>
+<text x="326" y="150">Founder</text>
+<text x="404" y="176">Same capital group</text>
+<text x="606" y="226">Jointly founded 2019</text>
+<text x="620" y="300">27% stake</text>
+<text x="776" y="200">Acquired 78.6% in 2020</text>
+<text x="876" y="260">63% stake</text>
+<text x="628" y="452">Former wholly-owned parent</text>
+<text x="404" y="452">90%→100%</text>
+<text x="852" y="302">50.10% / ¥4bn</text>
+<text x="446" y="480">Spun off subsidiary 2023/3</text>
+<text x="300" y="300">¥1bn game-asset deal 2019</text>
+<text x="622" y="300">Invested 2020</text>
+<text x="700" y="200">5.35% stake</text>
+<text x="520" y="752">Held stake; exited 51% in 2026/1</text>
+<text x="856" y="452">Wuhu entity reshuffle</text>
+<text x="546" y="540">DGX reseller + Preferred</text>
+<text x="640" y="540">Deploys / leases compute</text>
+<text x="700" y="537">US$57m finance lease</text>
+<text x="404" y="602">NCP status 2023/3</text>
+<text x="22" y="350">Took control 2023/3</text>
+</g>
+<!-- nodes -->
+<g class="nd">
+<g class="p core"><rect x="30" y="56" width="160" height="48" rx="8"/><text class="nm" x="110" y="76">Huang Le / Alice Huang</text><text class="sb" x="110" y="94">Core figure</text></g>
+<g class="p"><rect x="30" y="186" width="160" height="48" rx="8"/><text class="nm" x="110" y="206">Huang Yu</text><text class="sb" x="110" y="224">Sister</text></g>
+<g class="p"><rect x="240" y="56" width="160" height="48" rx="8"/><text class="nm" x="320" y="76">Kang Wei</text><text class="sb" x="320" y="94">Founder of Hexi</text></g>
+<g class="c"><rect x="240" y="186" width="160" height="48" rx="8"/><text class="nm" x="320" y="206">Hexi Capital</text><text class="sb" x="320" y="224">Private equity fund</text></g>
+<g class="c"><rect x="460" y="121" width="160" height="48" rx="8"/><text class="nm" x="540" y="141">Feiye Investment</text><text class="sb" x="540" y="159">Capital group</text></g>
+<g class="c"><rect x="690" y="56" width="160" height="48" rx="8"/><text class="nm" x="770" y="76">Century Huatong</text><text class="sb" x="770" y="94">A-share 002602</text></g>
+<g class="c"><rect x="460" y="286" width="160" height="48" rx="8"/><text class="nm" x="540" y="306">7Road</text><text class="sb" x="540" y="324">HK 00797</text></g>
+<g class="g"><rect x="690" y="286" width="160" height="48" rx="8"/><text class="nm" x="770" y="306">Shanghai Longrui</text><text class="sb" x="770" y="324">Supercomputing centre</text></g>
+<g class="c"><rect x="880" y="286" width="160" height="48" rx="8"/><text class="nm" x="960" y="306">GLP</text><text class="sb" x="960" y="324">Financial buyer</text></g>
+<g class="g"><rect x="690" y="436" width="160" height="48" rx="8"/><text class="nm" x="770" y="456">Century Longteng</text><text class="sb" x="770" y="474">Operations line</text></g>
+<g class="g"><rect x="460" y="436" width="160" height="48" rx="8"/><text class="nm" x="540" y="456">Century Litong</text><text class="sb" x="540" y="474">GPU-sourcing entity</text></g>
+<g class="g"><rect x="240" y="436" width="160" height="48" rx="8"/><text class="nm" x="320" y="456">Litong Electronics</text><text class="sb" x="320" y="474">A-share 603629</text></g>
+<g class="g"><rect x="240" y="586" width="160" height="48" rx="8"/><text class="nm" x="320" y="606">Megaspeed</text><text class="sb" x="320" y="624">Singapore cloud provider</text></g>
+<g class="x"><rect x="460" y="586" width="160" height="48" rx="8"/><text class="nm" x="540" y="606">NVIDIA</text><text class="sb" x="540" y="624">Chip supplier</text></g>
+<g class="x"><rect x="690" y="586" width="160" height="48" rx="8"/><text class="nm" x="770" y="606">Tencent YRD Centre</text><text class="sb" x="770" y="624">Supercomputing centre</text></g>
+<g class="g"><rect x="880" y="436" width="160" height="48" rx="8"/><text class="nm" x="960" y="456">Shanghai Yunxi / Longteng Zhisuan</text><text class="sb" x="960" y="474">Wuhu entity</text></g>
+<g class="x"><rect x="880" y="676" width="160" height="48" rx="8"/><text class="nm" x="960" y="696">AVIC</text><text class="sb" x="960" y="714">Financing party</text></g>
+</g>
+</svg>
+</div>
+<div class="legend">
+<span><i class="sw sw-red"></i>Kinship</span>
+<span><i class="sw"></i>Equity stake</span>
+<span><i class="sw sw-green"></i>Role / position</span>
+<span><i class="sw sw-orange"></i>Cooperation / supply / finance</span>
+<span>Yellow node = person; blue node = capital / gaming company; green node = compute-line company; purple node = external institution</span>
+</div>
+<p class="small">On mobile: the diagram scrolls sideways. Nodes are arranged "people → capital → gaming / compute companies → chips and data centres", with Huang Le at top left and NVIDIA and the data centres at the bottom.</p>
+
+<h3>The core chain, in one sentence under the diagram</h3>
+<p>The core chain of this web is: <b>Huang Le + Kang Wei</b> (the people) → <b>the Hexi–Feiye capital group</b> (the money) → <b>7Road</b> (the gaming shell, which cashed out ¥1 billion in 2019 and handed over the Megaspeed shell in 2023) and <b>Century Longteng / Shanghai Longrui</b> (the compute lines) → <b>Century Litong</b> (which holds NVIDIA Preferred status and is the entity that actually has the cards) → <b>Litong Electronics</b> (the listed company that puts up the money) → <b>NVIDIA</b> (the key to monetising every line) and the <b>Tencent Yangtze River Delta Supercomputing Centre</b> (the physical site). Overseas, one end is <b>Megaspeed</b> (a Singapore cloud provider, buying chips on NCP status); domestically, the other end is <b>Century Litong</b> (renting out compute on Preferred status) — both ends are pieces on the same board, joined in the middle by <b>Songjiang</b> (geography) and <b>Hexi–Feiye</b> (money).</p>
+
+<h3>Century Litong: the real "card-holding entity"</h3>
+<p><b>Shanghai Century Litong Data Services Co., Ltd.</b> was founded on 1 June 2023, registered in Songjiang. It began as a wholly-owned subsidiary of Century Longteng, with registered capital of ¥50 million. Litong Electronics injected ¥450 million in June 2023 to take 90%, with Century Longteng keeping 10%; in December that year it bought a further 5.1%, reaching 95.1%; further acquisitions followed, and Litong Electronics now holds 100%. Its legal representative is now Shi Xuping (at founding it was Li Jia). <span class="badge b-verified">Verified</span></p>
+<p>It is the real "card-holding entity" — <b>an NVIDIA DGX authorised reseller + Preferred-tier cloud partner</b>, with GPU procurement quotas about 30% larger than ordinary channels and priority access to H100 / B100 / GB200; the 38,000 P of compute and 100% utilisation rate that Litong Electronics advertises all sit inside this shell. The first two sites it landed in were the Shanghai Songjiang Tencent Yangtze River Delta AI Supercomputing Centre and the Shenzhen Guangming Yifeng 5G Big Data Centre. <span class="badge b-allegation">Company's stated position</span></p>
+<p>How Huang Le's line connects is down to <b>Century Longteng</b>: Zhejiang Century Huatong 63% / Wuxi Feiye 27% / Shanghai Songjiang Venture Capital 10% (state capital). Wuxi Feiye belongs to the "Hexi–Feiye" capital group, whose core is Shanghai Hexi Investment, founded by Kang Wei; Huang Le has been its vice-president since 2015, and the two present themselves publicly as husband and wife. Corporate-registry investigations by several foreign media outlets (Reuters, WSJ, The Information) point to Century Litong, Century Longteng and Century Huatong all being connected to Huang Le's sister Huang Yu and to Kang Wei. The outlets describe the kinship slightly differently (some say sisters, some say spouses), but they all point to the same family network. <span class="badge b-allegation">Media investigation</span></p>
+
+<h3>Litong Electronics (603629): why this stock is caught up in it</h3>
+<p>Litong Electronics began in 1980 as an old factory in Yixing; its original business was precision metal structural parts for LCD televisions, and it listed on the Shanghai main board in 2018. In June 2023 it injected ¥450 million to take control of Century Litong and moved into AI compute leasing, and it is now a dual business of "precision manufacturing + AI compute". In the first three quarters of 2026, revenue was ¥3.228 billion (+31.1%), net profit attributable to parent was ¥971 million (+349.4%), net profit after non-recurring items was ¥916 million (+536.8%), and operating cash flow was ¥2.312 billion (+193.9%); Q3 net profit alone was ¥268 million (+62.6%). Compute scale is about 38,000 P (16,000 owned + 22,000 leased in from partners); the company claims 100% utilisation and a compute gross margin of about 49–60%. Customers cover Tencent, Alibaba and SenseTime; it is reported to have a ¥5 billion, three-year framework with Tencent Cloud, orders in hand of more than ¥6.3 billion extending past 2030, and in August it launched a ¥5 billion private placement (¥4 billion to build the Ningxia Zhongwei intelligent computing centre, total investment ¥5.9 billion). On 8 December its share price was ¥64.52 (+2.59%), market capitalisation ¥23.66 billion, PE (TTM) about 22.6, PB 8.5, up 246% year to date but down 60% from its 52-week high of ¥171.59. <span class="badge b-allegation">Company filings and market data</span></p>
+<p>The risks: in June it went from "up 8×" to multiple limit-downs across eight trading days, with cumulative net outflows from major investors of ¥3.066 billion; Q1 gearing was 75.1% with interest-bearing debt at 45.8%; Q3 operating cash flow turned negative (per share −¥0.71, net profit cash content −97%); and in 2021 the CSRC opened an investigation into accounts suspected of manipulating Litong Electronics' share price. On 18 November Litong Electronics responded on the SSE e-Interaction platform to the question of whether it had "close ties with Huang Le-related parties and was NVIDIA GPUs' largest black-market trader", saying "the reports are not true; compute resources are all obtained through lawful and compliant commercial channels, and the supply chain is stable" — its share price hit the daily limit up that day. <span class="badge b-verified">Verified</span></p>
+<p>Public opinion: on X there is almost no in-depth discussion, only a few small accounts posting day-trading tips ("position at the close, stop-loss 6%"); the Mengsiwei (梦四维) WeChat account has never written specifically about Litong Electronics, apart from one market-opening piece (17 August) that piggybacked on the name and listed it in the top 10 hot searches under the "compute hardware, storage" theme; stock forums are a typical short-term sentiment market ("lifeline 68.59", "break above 72 with volume and the upside opens"), with sharp disagreement. The picture that emerges is a composite of both "a compute-leasing leader whose results have materialised" and "a high-leverage, high-volatility theme stock" — both sides are true. It suits people who understand order flow and want to trade it, not people who want to hold it as a long-term "compute bull".</p>
+<p class="small">The Litong Electronics fundamentals above come from the 9 December 2026 compilation <i>Huang Le · Litong Electronics · Deep Dive into the Compute Chain</i> (a collation of public sources), and have not been verified item by item; the stock content is not investment advice.</p>
+</section>
+<section id="intersect">
+<h2>How the Lines Intersect</h2>
+<p class="secnote">The gaming line, the compute line, the finance line, the political-business line and the chip line are not five separate stories — they meet at six points. First the five lines, then the six meeting points.</p>
+<h3>The five lines</h3>
+<ul>
+<li><b>Gaming line</b>: 7Road (<i>DDTank</i>, <i>Shensong / Wartune</i>) → acquired by Sohu Changyou → US$205 million buyback in 2015 → Hong Kong listing in 2018 → ¥1 billion sale of gaming assets in 2019 → sale of the Megaspeed shell in 2023.</li>
+<li><b>Compute line</b>: Shanghai Longrui (capital operations) and Century Longteng (operations) running in parallel → Century Litong (the card-holding entity) → Litong Electronics (the listed funder) → the Tencent Yangtze River Delta Supercomputing Centre and Shenzhen Yifeng sites.</li>
+<li><b>Finance line</b>: Hexi Capital (founded by Kang Wei in 2010) → Feiye Investment → Century Huatong's private placement, the founding of Longrui, the stake in Longteng, and the Wuhu project; the money comes from high-net-worth clients, CITIC / Ping An Securities, and local governments.</li>
+<li><b>Political-business line</b>: the North Lake No. 9 golf course (company registered in 2010) → Songjiang district party leader Chen Yujian → the Yangtze River Delta AI Advanced Computing Centre backed by local government → more than a dozen affiliated companies registered in Songjiang.</li>
+<li><b>Chip line</b>: NVIDIA Preferred status (Century Litong) and NCP status (Megaspeed) → Aivres supplies the goods → Megaspeed / Speedmatrix transit → China; plus remote compute rental.</li>
+</ul>
+<h3>The six meeting points</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:130px">Meeting point</th><th>What meets there</th></tr>
+<tr><td><b>People: Huang Le and Kang Wei</b></td><td>The master meeting point. One handles contacts (officials, NVIDIA), the other handles money and projects; the division of labour took shape after Huang Le joined Hexi as vice-president in November 2015. Huang Yu is the meeting point for equity reshuffles — she repeatedly took over equity and then exited (the North Lake No. 9 company shares in 2014, the core holding company's equity in 2017, and her 51% stake in Longteng Zhisuan in January 2026).</td></tr>
+<tr><td><b>Company hub: 7Road</b></td><td>The meeting point of gaming and compute. It cashed out ¥1 billion from selling gaming assets in 2019 and sold the Megaspeed shell in 2023; the same company was both the exit for the gaming business and the entry point for the compute business.</td></tr>
+<tr><td><b>Company hub: Century Longteng</b></td><td>The meeting point of three parties — Century Huatong, Feiye and Litong Electronics: Huatong 63%, Feiye 27%, Songjiang Venture Capital 10%; in 2023 it jointly founded Century Litong with Litong Electronics, bringing Litong Electronics into the compute race.</td></tr>
+<tr><td><b>Place: Songjiang, Shanghai</b></td><td>The geographical meeting point. Along the G60, the Yangtze River Delta supercomputing centre, and the registered home of more than a dozen affiliated companies; Kang Wei cultivated district party leader Chen Yujian, and the compute map spread along the G60 expressway from Nanzhushan to Songjiang.</td></tr>
+<tr><td><b>Money: the Hexi–Feiye capital group</b></td><td>The financial meeting point, running through the gaming acquisition, the founding of Longrui, the stake in Longteng and the Wuhu project; the money of Century Huatong, 7Road, Longrui and Longteng all passed through this line.</td></tr>
+<tr><td><b>Chips: NVIDIA</b></td><td>The common meeting point of all the lines. Preferred status (Century Litong) and NCP status (Megaspeed) are the key to monetising every line — without a channel to obtain cards, the gaming shell, the compute park and the listed companies' funding would all fail to turn.</td></tr>
+</table></div>
+<h3>Two key meetings in time</h3>
+<ul>
+<li><b>March 2023 and June 2023</b>: in March Megaspeed was founded (the overseas card-obtaining line landed), in June Century Litong was founded (the domestic rental line landed) — both lines landed at the same time.</li>
+<li><b>November 2026</b>: the scandal broke, and all the lines converged at once — investigations, the Entity List, share prices halved, official accounts renamed and wiped, and emergency cutting of ties.</li>
+</ul>
+</section>
+
+<section id="money">
+<h2>The Money Trail: How the Money Flowed</h2>
+<p class="secnote">In chronological order. All amounts are written on the basis stated in the source material; figures on different bases are not added together. Amounts in collateralised financing are asset valuations, not new purchases.</p>
+<div class="illo">
+<svg viewBox="0 0 980 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Money-flow diagram">
+<defs><marker id="arw" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/></marker></defs>
+<g font-family="inherit" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">
+<rect x="20" y="40" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="110" y="67">Investors &amp; banks</text><text x="110" y="88" font-size="12" font-weight="400" fill="#4b5563">High-net-worth · local govt</text>
+<rect x="270" y="40" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="360" y="67">Listed companies</text><text x="360" y="88" font-size="12" font-weight="400" fill="#4b5563">Century Huatong · Litong</text>
+<rect x="520" y="40" width="180" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="610" y="67">Compute operators</text><text x="610" y="88" font-size="12" font-weight="400" fill="#4b5563">Century Litong · Megaspeed</text>
+<rect x="770" y="40" width="180" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="860" y="67">NVIDIA hardware</text><text x="860" y="88" font-size="12" font-weight="400" fill="#4b5563">GPUs · servers</text>
+</g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw)"><line x1="200" y1="72" x2="266" y2="72"/><line x1="450" y1="72" x2="516" y2="72"/><line x1="700" y1="72" x2="766" y2="72"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arw)"><path d="M860,104 L860,150 L360,150 L360,108"/></g>
+<text x="610" y="142" font-family="inherit" font-size="13" fill="#92400e" text-anchor="middle">Loop back: equipment pledged as collateral → bank loans → more compute</text>
+</svg>
+
+</div>
+<p class="small">Money-flow diagram: capital flows from investors and banks through listed companies into compute operators to buy NVIDIA hardware; the equipment is then pledged as collateral to raise further loans.</p>
+<div class="table-wrap"><table>
+<tr><th style="width:110px">Date</th><th>Flow of funds</th><th>Basis / source</th></tr>
+<tr><td>2010</td><td>Huang Le and Huang Yu register a company at the North Lake No. 9 golf course address; its 2012 revenue was only about US$4,500. Around the same time she takes a pre-IPO stake in a medical-device company through a Caribbean shell.</td><td>Media investigation</td></tr>
+<tr><td>From 2010</td><td>Hexi Capital's money: high-net-worth clients, CITIC / Ping An Securities, local governments. Hexi Fund No. 8 put ¥53 million into Yongchong (whose underlying asset was 7Road equity).</td><td>Media investigation</td></tr>
+<tr><td>2017</td><td>Century Huatong sells Hangzhou Shengfeng for ¥500 million to Ningbo Jingxuan (GP Jiujin Investment, LP Hexi).</td><td>Listed-company announcement</td></tr>
+<tr><td>August 2019</td><td>7Road pays ¥1 billion in cash to Huang Le's wholly-owned Maple Vale to acquire Osmanthus (Hangzhou Shengfeng and 11 other gaming companies); Huang Le cashes out ¥1 billion; a three-year profit guarantee of ¥400 million in aggregate.</td><td>HKEX announcement</td></tr>
+<tr><td>2020</td><td>Century Huatong issues ¥4 billion in convertible bonds to acquire 78.6% of Longrui.</td><td>SZSE announcement</td></tr>
+<tr><td>March 2021</td><td>50.10% of Longrui is transferred to GLP for ¥4 billion. Itemised: Century Huatong ¥3.722 billion, Jiliuling ¥2.074 billion, 7Road ¥207 million. In April the Cayman GLP THOR FUND I is set up.</td><td>SZSE announcement</td></tr>
+<tr><td>November 2022</td><td>Announcement of a proposed ¥8.2 billion investment to build the Wuhu Longteng Intelligent Computing Industrial Park.</td><td>Listed-company announcement</td></tr>
+<tr><td>December 2022</td><td>Century Huatong guarantees the Shanghai data centre project for principal of about ¥2.195 billion, with total guarantees not exceeding ¥2.7 billion.</td><td>Listed-company risk disclosure</td></tr>
+<tr><td>June 2023</td><td>Litong Electronics injects ¥450 million to take a 90% stake in Century Litong.</td><td>Listed-company announcement</td></tr>
+<tr><td>From 2023</td><td>Megaspeed has cumulatively purchased at least US$4.8 billion of NVIDIA equipment, about 136,000 GPUs (more than half Blackwell series).</td><td>Media investigation basis</td></tr>
+<tr><td>May–December 2024</td><td>The collateralised-financing line (Reuters, 25 November, from People's Bank of China credit-registry filings): Huang Le family-linked companies pledged AI equipment for financing covering at most 764 units, declared at US$270 million, plus a further US$31 million of networked equipment; five leases by Century Litong covered 512 units, declared at RMB 1.42 billion; a single US$57 million finance lease for 128 units was provided by an AVIC-affiliated institution to Century Litong; 252 AI module sets in Wuhu were pledged to Ping An Bank for a US$70 million loan.</td><td>Reuters investigation; Reuters states it cannot confirm the servers contained embargoed chips, and the amounts are the asset valuations covered by the financing</td></tr>
+<tr><td>August 2026</td><td>Litong Electronics' ¥5 billion private placement (¥4 billion to build the Ningxia Zhongwei intelligent computing centre, total investment ¥5.9 billion, claimed to be built in six months).</td><td>Listed-company announcement</td></tr>
+</table></div>
+<h3>Three risk points in the money trail</h3>
+<ol>
+<li><b>The listed companies put up the money and the guarantees, while the assets left the balance sheet but the risk did not</b>: after Century Huatong sold control of Longrui, the ¥2.195 billion of guarantee principal still sat on the listed company's books; Litong Electronics' compute expansion is likewise backed by listed-company credit.</li>
+<li><b>Collateralised-financing amounts are asset valuations, not new purchases</b>: Reuters itself states that the credit-registry filings cannot confirm that the servers contained embargoed chips, nor do they show when or how the equipment entered China.</li>
+<li><b>Expansion relies on borrowing and private placements, and gearing is high</b>: Litong Electronics' Q1 gearing was 75.1% with interest-bearing debt at 45.8%; Q3 operating cash flow turned negative (per share −¥0.71, net profit cash content −97%).</li>
+</ol>
+</section>
+
+<section id="gpu-chain">
+<h2>The NVIDIA GPU Chain: How the Chips Flowed from NVIDIA to China</h2>
+<p class="secnote">This section is based on a deep-dive supply-chain investigation completed on 9 December 2026 (a collation of public sources). Indictment contents are "allegations", not convictions; amounts are written on their own bases, and figures on different bases are not added together.</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a GPU chip, a server, a shipping container, a port crane and a cargo ship">
+<defs><marker id="arw2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/></marker></defs>
+<rect width="980" height="170" fill="#f8fafc"/>
+<g stroke="#38bdf8" stroke-width="3"><line x1="52" y1="60" x2="70" y2="60"/><line x1="52" y1="80" x2="70" y2="80"/><line x1="52" y1="100" x2="70" y2="100"/><line x1="130" y1="60" x2="148" y2="60"/><line x1="130" y1="80" x2="148" y2="80"/><line x1="130" y1="100" x2="148" y2="100"/><line x1="85" y1="32" x2="85" y2="50"/><line x1="115" y1="32" x2="115" y2="50"/><line x1="85" y1="110" x2="85" y2="128"/><line x1="115" y1="110" x2="115" y2="128"/></g>
+<rect x="70" y="50" width="60" height="60" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="82" y="62" width="36" height="36" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="152" y1="80" x2="196" y2="80"/></g>
+<g><rect x="200" y="48" width="110" height="66" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="210" y="58" width="90" height="12" rx="2"/><rect x="210" y="76" width="90" height="12" rx="2"/><rect x="210" y="94" width="90" height="12" rx="2"/></g><g fill="#22c55e"><circle cx="216" cy="64" r="2.5"/><circle cx="216" cy="82" r="2.5"/><circle cx="216" cy="100" r="2.5"/></g></g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="314" y1="80" x2="358" y2="80"/></g>
+<g><rect x="362" y="52" width="120" height="58" rx="4" fill="#b45309" stroke="#92400e" stroke-width="1.5"/><g stroke="#92400e" stroke-width="1.5"><line x1="392" y1="52" x2="392" y2="110"/><line x1="422" y1="52" x2="422" y2="110"/><line x1="452" y1="52" x2="452" y2="110"/></g></g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="486" y1="80" x2="530" y2="80"/></g>
+<g stroke="#475569" stroke-width="5" fill="none"><path d="M560,130 L560,40 L660,40 L660,130"/><line x1="560" y1="40" x2="610" y2="80"/><line x1="660" y1="40" x2="610" y2="80"/></g>
+<rect x="585" y="80" width="50" height="26" rx="2" fill="#0e7490" stroke="#155e75"/>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="664" y1="80" x2="708" y2="80"/></g>
+<g><path d="M730,118 L940,118 L920,142 L750,142 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/><rect x="770" y="94" width="52" height="24" rx="2" fill="#b45309"/><rect x="826" y="94" width="52" height="24" rx="2" fill="#0e7490"/><rect x="798" y="70" width="52" height="24" rx="2" fill="#166534"/><rect x="884" y="70" width="8" height="48" fill="#475569"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none"><path d="M100,30 L880,30"/></g>
+<g fill="#ea580c"><circle cx="100" cy="30" r="4"/><circle cx="350" cy="30" r="4"/><circle cx="610" cy="30" r="4"/><circle cx="880" cy="30" r="4"/></g>
+</svg>
+
+</div>
+<p class="small">Illustration: chips leave NVIDIA, are built into servers by brand OEMs, packed into containers, shipped onward and transshipped through Southeast Asian ports to China.</p>
+
+<h3>1. The normal chain: how many hands a card passes through to reach the end customer</h3>
+<p>NVIDIA is a <b>fabless designer</b> that does not manufacture most of its own chips: wafer fabrication is done by TSMC and Samsung, advanced packaging is CoWoS, and assembly / testing partners include Foxconn and Wistron. It designs GPUs, HGX board reference designs, NVL72 whole-rack systems and DGX whole-machine systems, then ships through a multi-channel network — there is no single straight line of "NVIDIA → distributor → customer".</p>
+<div class="table-wrap"><table>
+<tr><th style="width:130px">Stage</th><th>Role</th><th>Representative companies</th></tr>
+<tr><td><b>NVIDIA</b></td><td>Designs GPUs, HGX boards, NVL rack reference designs, DGX systems, networking and software</td><td>NVIDIA</td></tr>
+<tr><td><b>Branded OEMs</b></td><td>Build chassis, cooling, power and firmware around HGX boards, selling whole machines under their own brand with warranties</td><td>Dell, Supermicro (SMCI), HPE, Lenovo, Cisco</td></tr>
+<tr><td><b>ODMs (direct supply)</b></td><td>Design and assemble racks directly for hyperscale customers, often bypassing branded OEMs; "ODM Direct" holds the largest share of the server market</td><td>Foxconn (Ingrasys), Quanta Cloud Technology (QCT), Wistron, Wiwynn, Inventec</td></tr>
+<tr><td><b>Distributors / integrators</b></td><td>Distribute whole machines or boards to small and medium integrators and enterprise customers; they do not appear in every transaction</td><td>Regional distributors</td></tr>
+<tr><td><b>Cloud providers / NCPs</b></td><td>Buy whole machines to build data centres and rent out compute; an NCP (NVIDIA Cloud Partner) is an AI cloud provider in NVIDIA's partner network whose main business is providing hosted software / cloud services based on NVIDIA products to end users</td><td>CoreWeave, Lambda, Crusoe, Nebius; in this case, Megaspeed</td></tr>
+<tr><td><b>End customers</b></td><td>Hyperscale cloud providers, enterprises, research institutions, AI model companies</td><td>Meta, Microsoft, Google, xAI, OpenAI, etc. (as reported publicly)</td></tr>
+</table></div>
+<p><b>The commercial value of NCP status:</b> it brings NVIDIA's public endorsement and priority access to scarce chips. Since November 2026, Southeast Asian cloud providers seeking NCP status must now join the Fleet Intelligence tracking programme (see section 6). Megaspeed joined the NVIDIA Cloud Partner programme after telling NVIDIA in November 2023 that Alibaba was its anchor customer. Note: <b>"NCP status" is not the same as "direct supply from NVIDIA"</b> — Megaspeed bought servers through OEMs such as Aivres, not bare chips directly from NVIDIA. <span class="badge b-verified">Verified</span></p>
+<p class="small">Regulatory background: since October 2022, the US Commerce Department's Bureau of Industry and Security (BIS) has imposed export controls on advanced computing integrated circuits; a new rule of 19 November 2026 imposed licensing requirements on third-country data centres providing large-scale remote compute to China-headquartered companies, and brought Indonesia, Malaysia, Singapore, Thailand and Brazil within the relevant licensing scope. Diversion takes two forms, and the law covers both: (1) physical re-export — servers lawfully sold to Singapore / Malaysia and then shipped to China; (2) remote access — servers stay in Southeast Asia while compute is rented remotely to China-headquartered companies.</p>
+
+<h3>2. Supermicro (SMCI): the branded-OEM line</h3>
+<p>Supermicro (NASDAQ: SMCI, headquartered in San Jose, California) is a branded OEM: it buys NVIDIA HGX / MGX platforms and builds chassis, liquid cooling, power, firmware and whole-rack integration, selling whole machines and SuperClusters under its own brand. It is a long-standing NVIDIA partner and one of the suppliers for large deployments such as xAI's Colossus, but it is <b>not NVIDIA's exclusive channel</b> — Dell, HPE, Lenovo and others are likewise NVIDIA-certified OEMs.</p>
+<p><b>The DOJ indictment's allegations (19 March 2026, SDNY, Case No. 26 Cr. 100):</b> Supermicro co-founder, director and senior vice-president Yih-Shyan "Wally" Liaw (age 71) and two others were charged with procuring about <b>US$2.5 billion</b> of Supermicro servers containing NVIDIA GPUs in 2024–2025 through the Southeast Asian intermediary Company-1, of which at least about <b>US$510 million</b> is alleged to have been diverted to China between late April and mid-May 2025. The alleged method: Company-1 falsely claimed to be the end user when ordering, paying for and receiving the goods; the servers were mostly assembled in the US, shipped to Supermicro's Taiwan facility, then delivered to Company-1; a logistics company stripped off Supermicro's original packaging and repacked the servers in unmarked boxes for shipment to China; false documents were created to pass Supermicro's internal approvals; thousands of non-working "fake servers" were displayed at the location where Company-1 claimed the servers were stored, for inspection by Supermicro's compliance team (audit in August 2025) and the US Commerce Department; brokers Sun and another broker used hair dryers to peel the labels / serial-number stickers off real server boxes and fake servers and re-stick them, a process captured on surveillance video. <span class="badge b-allegation">Official charges, not convicted</span></p>
+<p><b>New allegations in the superseding indictment of 8 December 2026:</b> a new defendant, Chinese national Shuwei "Sam" Shao, is alleged to have funded purchases and coordinated diversion to China "on behalf of Megaspeed", with Megaspeed and its Chinese customers (including Conglomerate-1, alleged to be linked to the Chinese military) as the downstream buyers. Liaw met Shao in January 2025 at Supermicro's California headquarters; Supermicro placed Megaspeed under a <b>compliance hold in late February 2025</b>, but Liaw allegedly kept operating — on 1 April 2025 he texted Shao "Thank you so much for bringing big business!", then asked to "speed up testing" of servers Company-1 already held so more could be ordered; in July he allegedly instructed orders through Company-1 (falsely claiming a Southeast Asian country as the destination) and through another third-party broker (falsely claiming two other countries), to conceal that the real destination was China. <span class="badge b-allegation">Official charges, not convicted</span></p>
+<p><b>The company and the defendants today:</b> Supermicro itself <b>is not named as a defendant</b>; it says it is cooperating fully and that the alleged conduct violated company policy. It has suspended Liaw and Chang and terminated its contractor relationship with Sun. Liaw has pleaded not guilty and resigned from the board on 20 March 2026; broker Ting-Wei "Willy" Sun has pleaded guilty (admitting conspiracy to violate export-control laws); Chang and Shao are at large. <span class="badge b-verified">Verified</span></p>
+<p class="small">Note: Supermicro's 2024 accounting controversy (the Hindenburg short-seller report, EY's resignation, and the special committee's finding of no evidence of fraud) and the export-diversion charges are two different investigation / litigation tracks. The accounting controversy cannot be used to prove the export charges, nor vice versa. The special committee's 2024 conclusions concerned the accounting matters of that time and do not cover the export-diversion conduct only charged in 2026.</p>
+
+<h3>3. Inspur / Aivres: the parent on the list, the subsidiary off it</h3>
+<p><b>Inspur Group was placed on the US Entity List on 2 March 2023</b>, on the grounds that it sought US technology for military supercomputers. But the Entity List targets specifically named companies and addresses, and in principle does not automatically cover unnamed subsidiaries. <b>Aivres itself is not on the list</b>: it is Inspur's US subsidiary in California (the San Jose / Milpitas area), formerly Inspur USA / Inspur Systems; shortly after Inspur Group was listed in March 2023, the "Inspur" sign outside its Silicon Valley office was replaced with "Aivres", and it continued trading with NVIDIA, listed as an NVIDIA "elite" compute partner and a GTC sponsor. On 25 March 2025 BIS added six more Inspur subsidiaries to the list (five in China, one in Taiwan); Aivres was not among them. On 29 September 2025 BIS published an "affiliates rule" that would automatically extend listing restrictions to companies in which a listed party holds 50% or more in aggregate, but the rule was later stayed, with the stay extended to 10 January 2027. According to the <i>Wall Street Journal</i>, citing second-hand accounts, Inspur holds <b>33%</b> of Aivres — below the 50% threshold. <span class="badge b-verified">Verified</span></p>
+<div class="table-wrap"><table>
+<tr><th>Figure</th><th>Basis</th><th>Time window</th><th>Source</th></tr>
+<tr><td>At least <b>US$5.6 billion</b></td><td>Total advanced-technology exports from Aivres to Southeast Asia</td><td>April 2024–February 2026</td><td>NYT, citing ImportGenius trade records</td></tr>
+<tr><td>Of which over <b>US$3 billion</b></td><td>Computers containing Blackwell chips within the above total (a subset)</td><td>Same as above</td><td>NYT</td></tr>
+<tr><td>About <b>US$4.6 billion</b></td><td>Speedmatrix's declared imports from Aivres</td><td>December 2024–December 2025</td><td>FT, citing ImportGenius</td></tr>
+<tr><td>About <b>US$12 billion</b></td><td>NVIDIA chip orders Megaspeed "arranged" for Chinese companies (orders, not confirmed deliveries)</td><td>March 2024–June 2025</td><td>WSJ, citing people familiar with the matter</td></tr>
+<tr><td>About <b>US$2.5 billion / US$510 million</b></td><td>Company-1 purchases in the Supermicro case / amount alleged diverted to China</td><td>2024–2025 / April–May 2025</td><td>DOJ indictment</td></tr>
+</table></div>
+<p><b>The figures in this table differ in basis and time window; they cannot be added together, and they are not proven quantities that entered China.</b> The US$5.6 billion is the amount of "Aivres exports to Southeast Asia", not the amount that "entered China"; the FT says many chips imported by Speedmatrix were diverted to China and sold on the black market at several times the price, but gives no itemised figure for the proven amount that entered China. Lawful export to Southeast Asia is not in itself illegal; whether it is unlawful depends on the end user, the end use, and whether a licence was obtained. BIS has opened an investigation into Aivres' business (per the NYT); the outcome has not been made public. <span class="badge b-allegation">Media investigation, amount entering China unverified</span></p>
+<p class="small">The FT investigation of 21 November 2026 (cited here from second-hand accounts, as the FT original is behind a paywall and was not read directly) also reported that some of Inspur's Chinese customers turned to the gaming company Century Huatong, which became a data-centre investor; offshore shells set up through its introductions evolved into Megaspeed, with Alice Huang as its public face. The WSJ reported separately on 21 November 2026 that the team behind Megaspeed set up a new company in 2025, Novagate Cloud, which calls itself an NVIDIA cloud partner and whose Malaysian entity received at least US$300 million of hardware containing NVIDIA chips in the first five months of 2026 — no response from Novagate or officials has been seen.</p>
+
+<h3>4. Diversion methods: five types, often mixed in a single case</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:150px">Method</th><th>What was done (examples from public filings)</th></tr>
+<tr><td><b>① Fake end user / shell front</b></td><td>Supermicro case: Company-1 falsely claimed to be the end user when ordering; Shao used his own companies as fronts; Liaw also instructed an order of over 1,000 servers through a Japanese company, with Megaspeed as the real downstream buyer. Singapore case: Aperia group companies falsely claimed group companies were the end users, buying from Dell, Supermicro and Asus. Taiwan B300 case: Flying Tiger Technology obtained NVIDIA distributor "whitelist" status in February 2025, submitted end-user documents and accepted no-resale conditions, then ordered 130 B300 servers in three batches. Earthmade case: a US front company falsely claimed the end user was in a country that needed no licence.</td></tr>
+<tr><td><b>② Re-export via Southeast Asia</b></td><td>Supermicro case: assembled in the US → Supermicro's Taiwan facility → Southeast Asian Company-1 → China. Singapore case: purchased in Singapore → Malaysia → (allegedly) onward to a third place / China. Taiwan B300 case: of the 74 units delivered to China, 16 were shipped directly to mainland China in January 2026, 50 went via Indonesia, and 8 went via a Japanese shell company and then Hong Kong. Earthmade case: US → Malaysian / Singaporean freight forwarders → a buyer in Hangzhou, China.</td></tr>
+<tr><td><b>③ Unpacking, re-boxing, peeling labels, changing customs declarations</b></td><td>Supermicro case: a logistics company stripped off Supermicro's original packaging and repacked in unmarked boxes, and used hair dryers to peel serial-number labels off and stick them onto fake servers. Gatekeeper case: NVIDIA labels were torn off in a US warehouse and replaced with labels for the fictitious brand "SANDKYAN"; customs filings described the GPUs as "adapters", some boxes were marked "Made in Taiwan", and straw buyers falsely claimed the goods were for US customers or customers in third countries that needed no licence. Earthmade case: forged documents falsely claimed the end user was in a licensed country.</td></tr>
+<tr><td><b>④ Fake servers / fake server rooms to fool inspections</b></td><td>Supermicro case: thousands of non-working replicas were placed in a warehouse to pose as the purchased servers, for inspection by Supermicro's compliance team and the Commerce Department. Taiwan B300 case: when NVIDIA and Supermicro staff inspected the Chief Telecom server room on site in September 2025, they found it running but lacking the racks, power and bandwidth needed to run 130 B300 servers; the indictment says no one reported the finding to the compliance department, and NVIDIA Taiwan distribution manager Chang instead emailed headquarters confirming the inspection was complete — this is the Taiwan prosecutors' allegation, and whether Chang knew is disputed.</td></tr>
+<tr><td><b>⑤ Remote compute rental (no hardware shipped)</b></td><td>Servers stay in data centres in Malaysia / Indonesia, and Chinese companies rent compute remotely. The FT and WSJ reported that Megaspeed / Speedmatrix provided compute at Malaysia's YTL data centre for Alibaba and others, and some servers were allegedly sent to Shanghai's Century Litong. Remote rental itself occupied a grey area before the BIS rule of 19 November 2026, which imposed licensing requirements on it.</td></tr>
+</table></div>
+<p>In one sentence: diversion is not "stealing chips" — it is <b>buying lawfully first, then using false documents and re-export to conceal the true destination</b>.</p>
+
+<h3>5. A short table of other enforcement cases</h3>
+<div class="table-wrap"><table>
+<tr><th>Case</th><th>Date / authority</th><th>Alleged amount / quantity</th><th>Status</th></tr>
+<tr><td><b>Operation Gatekeeper</b></td><td>Announced 8 December 2025; DOJ, Southern District of Texas</td><td>At least <b>US$160 million</b> of H100 / H200 (the plea documents say 3,872 H100s + 3,160 H200s, 7,032 in total, worth US$160.815 million; over US$50 million of NVIDIA technology and cash seized)</td><td>Hsu and Hao Global <b>have pleaded guilty</b>; Gong and Yuan arrested and awaiting trial</td></tr>
+<tr><td><b>Earthmade case</b></td><td>Indictment 29 September 2026; arrests announced 1–2 October; DOJ, Central District of California</td><td>Over <b>US$300 million</b> of servers, including A100 / H100 / RTX 4090 / 5090; October 2023–August 2026</td><td>Charged, not convicted</td></tr>
+<tr><td><b>Singapore US$390 million case</b></td><td>Raids on 22 premises and 9 arrests by Singapore police / customs in February 2025; amount disclosed by prosecutors 13 March 2025</td><td>About <b>US$390 million</b>; of which Woon / Wei are alleged to have defrauded Dell + Supermicro of about <b>US$250 million</b>, and Li Ming of about <b>US$140 million</b></td><td>Ongoing; 4 companies charged 1 July 2026, a fifth person, Shi Bingzhe, charged 13 November</td></tr>
+<tr><td><b>Taiwan B300 case</b></td><td>Keelung District Prosecutors Office, Taiwan, 24 August 2026, 9 people charged</td><td><b>130 units</b> ordered, <b>74 delivered to China</b>, illicit proceeds of about US$21.21 million; 56 units seized</td><td>Charged, not convicted; prosecutors seek up to 5 years for 4 of the defendants</td></tr>
+</table></div>
+<p class="small">More detail is in this site's "Enforcement Cases" section. One further point: in the Singapore case, Dell, Supermicro and Asus were the defrauded suppliers and were not accused of wrongdoing; Singapore's official statements only say the servers were shipped to Malaysia, "may" contain NVIDIA chips and "may" be subject to US controls, and the final destination was not confirmed. The WSJ says Li Ming was a core operator of Megaspeed's chip network and deeply involved in Megaspeed's decisions — this is WSJ reporting citing people familiar with the matter and has not been established in court; Singapore's February 2025 indictment itself did not list Megaspeed as an implicated company.</p>
+
+<h3>6. NVIDIA's controls: from denial to acknowledgement, then escalation</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:120px">Date</th><th>Statement / measure</th></tr>
+<tr><td>May 2025</td><td>Jensen Huang said there was "no evidence of chips being diverted" (as quoted by Senator Warren at a Senate hearing).</td></tr>
+<tr><td>June 2025</td><td>NVIDIA placed Megaspeed on its no-sale list; according to Jensen Huang's testimony of 3 December, the reason was that Megaspeed refused to let NVIDIA inspect some of the boxes, and general counsel Tim Teter decided to put it on the embargo list.</td></tr>
+<tr><td>30 November 2026</td><td>NVIDIA announced an expanded national security and export-controls compliance programme: <b>mandatory use of Fleet Intelligence</b> to track GPUs by non-US neocloud suppliers (the tool was launched in 2025 and now covers over 100,000 data-centre GPUs); continued post-shipment checks; global implementation of the Commerce Department's remote-access rule; and new roles — a chief compliance officer (reporting to the CEO and the board), a chief security officer reporting directly to the CEO, and a new global intelligence / national security vice-president.</td></tr>
+<tr><td>3 December 2026</td><td>At a public hearing of the Senate Banking Committee, Jensen Huang acknowledged: "Regretfully, I do believe that computers are being smuggled with our chips in it." He denied at the same time that NVIDIA knowingly sold to customers it knew would divert the goods; his core defence was "we sell chips to computer manufacturers, and computer manufacturers sell computers to data centres and cloud service providers" — NVIDIA does not directly control every downstream resale.</td></tr>
+</table></div>
+<p><b>Where the limits lie (as noted by the media):</b> Fleet Intelligence does not itself send data directly to NVIDIA, nor can it alone identify smuggled inventory; its role is to make it easier for regulators (such as BIS) to check the data (TechCrunch and others; The Register's description differs, and this site cannot adjudicate the technical details); the most advanced tracking / authentication features are limited to Blackwell, Rubin and later generations, and NVIDIA has not answered whether the Hopper generation is compatible; the mandatory scope is "non-US neoclouds", not all overseas buyers; and the 100,000+ GPUs covered are only a small fraction of NVIDIA's total installed base.</p>
+<p><b>Has supply to any partner ever been suspended or tightened?</b> Two cases are confirmed: Megaspeed (placed on NVIDIA's no-sale / embargo list in June 2025); Aivres — the FT reported that NVIDIA has restricted sales to Aivres, while the NYT did not state the same thing, and <b>whether Aivres has been fully cut off has not been confirmed by any NVIDIA official announcement, so it is marked unverified</b>. Supermicro: no public reporting of NVIDIA suspending supply to Supermicro; in the DOJ case it was Supermicro itself that placed Megaspeed under a compliance hold, not NVIDIA cutting off Supermicro. <span class="badge b-verified">Verified</span></p>
+<p class="small">Do not mix up the dates: Supermicro's compliance hold on Megaspeed (late February 2025) ≠ NVIDIA's no-sale action against Megaspeed (June 2025). A TechCrunch report of 8 December 2026 said "the programme began after NVIDIA placed Megaspeed on a supplier freeze list in February 2025", which may conflate the two; this site follows the official DOJ / Commerce Department documents.</p>
+
+<h3>7. Facts vs allegations (this section)</h3>
+<div class="table-wrap"><table>
+<tr><th>Claim</th><th>Classification</th><th>Basis</th></tr>
+<tr><td>Liaw, Chang and Sun are charged with diverting about US$2.5 billion of servers in 2024–2025, of which US$510 million was diverted to China in April–May 2025</td><td><span class="badge b-allegation">Official charges, not convicted</span> (except Sun, who has pleaded guilty)</td><td>DOJ announcements of 19 March 2026 and 8 December 2026</td></tr>
+<tr><td>Shao acted on behalf of Megaspeed in funding and coordinating diversion; his companies are involved in missile / radar components; downstream buyers included Conglomerate-1, linked to the Chinese military</td><td><span class="badge b-allegation">Official charges, not convicted</span> (Shao is at large and has not appeared in court)</td><td>DOJ announcement of 8 December 2026</td></tr>
+<tr><td>Supermicro itself took part in the diversion</td><td><span class="badge b-unverified">Unverified</span>, and the DOJ has not charged the company; the company says it is cooperating with the investigation and that the alleged conduct violated its policies</td><td>The DOJ announcement does not name the company as a defendant</td></tr>
+<tr><td>Aivres exported US$5.6 billion to Southeast Asia (including US$3 billion of Blackwell computers)</td><td><span class="badge b-allegation">Media investigation (NYT)</span>; the export to Southeast Asia is a statement of fact; entry into China is not proven</td><td>NYT, 6 September 2026</td></tr>
+<tr><td>Speedmatrix imported US$4.6 billion from Aivres, with many of the chips diverted to China</td><td><span class="badge b-allegation">Media investigation (FT)</span>; the import figure is supported by trade data; the diversion to China is the FT's reported claim</td><td>FT, 21 November 2026</td></tr>
+<tr><td>Inspur Group is on the Entity List; Aivres is not on the list</td><td><span class="badge b-verified">Verified (official list)</span></td><td>BIS Entity List records, confirmed in NYT / FT reporting</td></tr>
+<tr><td>Megaspeed diverted chips to China</td><td><span class="badge b-allegation">Official investigation under way + DOJ charges that Shao acted on behalf of Megaspeed</span>; Megaspeed itself has not been criminally charged, only placed on the Entity List (a regulatory measure, not a conviction); Megaspeed denies wrongdoing</td><td>Commerce Department / DOJ statement of 16 November 2026; DOJ announcement of 8 December</td></tr>
+<tr><td>Alice Huang is a Chinese intelligence asset / spy</td><td><span class="badge b-unverified">Unverified</span></td><td>The NYT says US intelligence agencies reached this conclusion; the Attorney General said the DOJ had not reached a conclusion; Singapore police found the evidence insufficient on the false-declaration matter it investigated, and explicitly said it had not investigated her for espionage; a closed congressional briefing on 24 November 2026 reportedly said there was no "conclusive evidence"</td></tr>
+<tr><td>Jensen Huang knowingly sold chips that were diverted / took part in espionage</td><td><span class="badge b-unverified">Unverified</span></td><td>No DOJ charges; Jensen Huang himself denies knowingly doing so; Congress questioned the credibility of his earlier public statements, but questioning is not a conviction</td></tr>
+<tr><td>Hu Xiaowei is the Prince Group's No. 2 and took part in shipping chips to China</td><td><span class="badge b-unverified">Unverified</span></td><td>FT, citing people familiar with the matter; the Prince Group denies Hu ever worked for the group and calls the allegations baseless</td></tr>
+<tr><td>Li Ming is a core operator of Megaspeed's chip network</td><td><span class="badge b-allegation">Media reporting (WSJ, citing people familiar with the matter), unverified</span>; he is charged in Singapore with fraud, not convicted of smuggling</td><td>WSJ, 21 November 2026; Singapore prosecutors' disclosure, March 2025</td></tr>
+<tr><td>Hsu / Hao Global smuggled US$160 million of H100 / H200 chips</td><td><span class="badge b-verified">Facts established by guilty plea</span>, as set out in the plea documents</td><td>DOJ announcement of 8 December 2025</td></tr>
+</table></div>
+<p class="small">Three points that are easily confused: (1) "US$2.5 billion" is not "the proven amount that entered China" — it is Company-1's total purchases in 2024–2025, and the diversion figure the DOJ specifically identifies is "at least about US$510 million" in late April to mid-May 2025; (2) "US$4.6 billion / US$5.6 billion" are not "smuggling figures" — they are trade-declared import / export values, with different time windows and statistical bases, and their destination is Southeast Asia; (3) the Entity List ≠ a criminal conviction — Megaspeed and Inspur Group were listed as a regulatory measure, on the grounds of "significant risk", which does not require the criminal standard of proof.</p>
+</section>
+<!-- AdSense slot: in-article — paste ad code here after approval -->
+<div class="ad-slot">Advertisement</div>
+<section id="people">
+<h2>People: Each Person in Turn</h2>
+<p class="secnote">One card per person: identity, role, what they do in this network, key facts, and current status. Facts and allegations are written separately — confirmed facts are labelled "Verified", allegations and media claims "Alleged / Unverified".</p>
+<div class="cards">
+
+<div class="card"><h3>Huang Le / Alice Huang</h3>
+<figure class="pfig"><img src="img/huang-le.jpg" alt="Photo of Huang Le in a red dress with Jensen Huang"><figcaption>Source: Sohu gossip article (shown for identification only, not as evidence for any rumour)<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">Central figure · Former Megaspeed CEO, chairperson and key controller</p>
+<p><b>Identity:</b> born in 1982 in Nanzhushan, Xiangtan, Hunan; a Hong Kong resident; formerly worked at a broadcasting institution, earned a master's in media management from Hong Kong Baptist University in 2006, then joined HSBC Private Banking and CITIC Securities; joined Hexi Capital as vice-president in November 2015.</p>
+<p><b>Role:</b> one of the master meeting points of the whole web, handling officials and NVIDIA contacts; took control of Megaspeed in March 2023, gaining a pipeline for procuring sought-after chips.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> Singapore's Ministry of Home Affairs confirms she is Alice Huang; Singapore police found the evidence insufficient to prosecute her for false-declaration offences, but gave her a stern warning and barred her from re-entering Singapore for providing false information to the police; her passport was returned on 26 February 2026 and she left the country the same day; she was not investigated for espionage.</p>
+<p class="fact"><span class="badge b-unverified">Unverified</span> "Chinese spy / Ministry of State Security asset, tasked with approaching Jensen Huang" — a congressional intelligence briefing on 24 November 2026 said there was no evidence that the Ministry of State Security directed her to approach Jensen Huang, and no evidence that she leaked significant intelligence; her own involvement in chip smuggling — the DOJ superseding indictment does not name her or charge her.</p>
+<p><b>Current status:</b> Reuters, citing people familiar with the matter, says she now lives in Beijing (not officially confirmed); the criminal investigations of Megaspeed and of her personally are ongoing. <span class="badge b-allegation">Alleged / Under Investigation</span></p></div>
+
+<div class="card"><h3>Kang Wei / 康伟</h3>
+<figure class="pfig"><img src="img/kang-wei.jpg" alt="ID-style photo of Kang Wei in a black suit and glasses"><figcaption>Source: Baidu Baike entry for Kang Wei<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">Founder of Hexi Capital · Huang Le's partner · The financial engine</p>
+<p><b>Identity:</b> born in 1975 to an ordinary family in the old Nanshi district of Shanghai; studied economics at Shanghai Jiao Tong University; became the youngest general manager of a CNOOC-affiliated public fund at age 32; founded the private equity firm Hexi Capital in 2010, with money from high-net-worth clients, CITIC / Ping An Securities, and local governments.</p>
+<p><b>Role:</b> the real engine of the "rise to fortune" machine, handling projects and money; an early claim to fame was Century Huatong; in 2018 he took over Phicomm and walked away unscathed to build data centres; in Songjiang he cultivated district party leader Chen Yujian.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> In 2018 Hexi was fined ¥17.7 million for holding Huigiu Technology (慧球科技) above the disclosure threshold without disclosing and for trading during a lock-up period, with Kang Wei fined ¥400,000 as a directly responsible person; in 2025 he was fined ¥2.5 million for indirectly acquiring 29.91% of Haoli Technology (好利科技) through others' names and concealing the actual-control relationship.</p>
+<p class="fact"><span class="badge b-allegation">Alleged / Under Investigation</span> Shortly before the 2026 Spring Festival he was placed under criminal coercive measures by Shanghai police on suspicion of manipulating listed-company shares (reported by <i>Caixin</i>), and the WSJ later reported he had been released; the <i>New York Times</i> reported he was detained by Chinese police in early 2026.</p>
+<p><b>Current status:</b> reported by the WSJ to have been released; at his peak he was linked to more than 800 companies with combined registered capital of about US$2.1 billion, and WireScreen estimated his fortune at about US$90 million (a media figure).</p></div>
+
+<div class="card"><h3>Huang Yu / 黄瑜</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Huang Le's sister · The meeting point for equity reshuffles</p>
+<p><b>Identity:</b> Huang Le's sister, a shareholder and proxy holder in several companies.</p>
+<p><b>Role:</b> she repeatedly took over equity transferred out by Huang Le and then exited: she took the North Lake No. 9 company shares in 2014; took the core holding company's equity in 2017; was connected to Shanghai Yunxi (in which Huang Le once held a stake); and in January 2026 exited her 51% stake in Longteng Zhisuan, taken over by Shanghai Lingyi Xiangxian.</p>
+<p class="fact"><span class="badge b-allegation">Media investigation</span> The outlets describe the kinship slightly differently, but they point to the same family network; Kang Wei used at least nine proxies to hold shares on his behalf, including Huang Yu.</p>
+<p><b>Current status:</b> she exited her 51% stake in Longteng Zhisuan in January 2026.</p></div>
+
+<div class="card"><h3>Huang Guobin / 黄国斌</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Huang Le's father · Clerk at State-owned Factory 282</p>
+<p><b>Identity:</b> a resident of "Aiguo Wucun", Nanzhushan town, Xiangtan, Hunan; a clerk at State-owned Factory 282 (part of Jiangnan Industries Group under the China North Industries Group, making everything from hand grenades to missile gyroscope parts).</p>
+<p><b>Role:</b> when Huang Le and Huang Yu registered their company at North Lake No. 9 in 2010, their retired father Huang Guobin was listed as supervisor.</p>
+<p class="fact"><span class="badge b-allegation">Media investigation</span> Villagers gossiped about her family, but no one could point out which flat was hers; local officials gave conflicting accounts of her mother's background.</p></div>
+
+<div class="card"><h3>Jensen Huang / 黄仁勋</h3>
+<figure class="pfig"><img src="img/jensen-huang.jpg" alt="Jensen Huang in a black leather jacket holding a chip while speaking"><figcaption>Source: Sohu article (www.sohu.com)<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">NVIDIA CEO · The point of contention over the relationship</p>
+<p><b>Identity:</b> president, CEO and director of NVIDIA; resigned as CEO on 12 November 2026, was reinstated by a unanimous board vote on 23 November, and testified publicly before the Senate on 3 December.</p>
+<p><b>Role:</b> Huang Le pitched investors on her "personal friendship with Jensen Huang and ability to get cards" as a sales calling card; at the 2024 Taipei trade show Huang Le said in public, "I bet I can get Jensen to come", and Jensen Huang did appear.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> In his Senate testimony Jensen Huang said the two met in late 2023, that a sexual relationship began in the second half of 2024 and ended around the end of 2025 to early 2026; he denied providing NVIDIA sensitive information to Huang Le and denied helping her obtain chips; he acknowledged that "computers are being smuggled with our chips in it", but denied that NVIDIA knowingly sold to diverters.</p>
+<p class="fact"><span class="badge b-unverified">Unverified</span> "An espionage operation tasked with approaching Jensen Huang" — the congressional intelligence briefing said there was no evidence; the Attorney General said there was no evidence Jensen Huang had broken the law, and the DOJ has not opened a case against him. Both share the English surname Huang, but multiple reports state explicitly that they are not related.</p>
+<p><b>Current status:</b> reinstated; Senate testimony complete; the SEC investigation and the board's independent investigation still have no public conclusions.</p></div>
+
+<div class="card"><h3>Chen Yujian / 陈宇剑</h3>
+<figure class="pfig"><img src="img/chen-yujian.jpg" alt="ID photo of Chen Yujian on a grey background"><figcaption>Source: Sina News, 1 August 2017, 'Chen Yujian appointed acting governor of Songjiang District, Shanghai'<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">Songjiang district party leader · Later vice-mayor of Shanghai</p>
+<p><b>Identity:</b> former Songjiang district party leader in Shanghai, later promoted to vice-mayor of Shanghai.</p>
+<p><b>Role:</b> the local leader Kang Wei cultivated in Songjiang; more than a dozen affiliated companies are registered in Songjiang; the Yangtze River Delta AI Advanced Computing Centre advanced with local government support.</p>
+<p class="fact"><span class="badge b-allegation">Media investigation</span> Placed under investigation in June 2026.</p>
+<p><b>Current status:</b> under investigation since June 2026 (per the <i>New York Times</i> investigation).</p></div>
+
+<div class="card"><h3>Meng Shuqi / 孟书奇</h3>
+<figure class="pfig"><img src="img/meng-shuqi.jpg" alt="Meng Shuqi at the HKEX bell-ringing ceremony (wide shot)"><figcaption>Source: Baijiahao article (HKEX bell-ringing ceremony)<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">Founder of 7Road</p>
+<p><b>Identity:</b> originally named Meng Zhiyun (孟治昀), born in 1978 in Mudanjiang; co-founded 7Road in Shenzhen in 2008, making <i>DDTank</i> (2009) and <i>Wartune / Shensong</i> (2011).</p>
+<p><b>Role:</b> 7Road's "old owner"; in 2015 he bought the company back with capital partners for US$205 million (the buyback vehicle was Shanghai Yongchong, into which Hexi Fund No. 8 put ¥53 million); listed in Hong Kong in July 2018.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> The largest shareholder holds 21.17% (a media figure, as of December 2026); 7Road's share price is about HK$1.02, market capitalisation about HK$2.6 billion, up 109% year to date (media figures).</p></div>
+
+<div class="card"><h3>Wang Ji / 王佶</h3>
+<figure class="pfig"><img src="img/wang-ji.jpg" alt="Frontal ID photo of Wang Ji on a red background"><figcaption>Source: Baijiahao article<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">Founder of Tianyu · Later CEO of Century Huatong</p>
+<p><b>Identity:</b> founder of Tianyu (天游); in 2014 Century Huatong acquired Tianyu and Qiku (七酷) through a private placement to transform into gaming, with Hexi among the placement subscribers; Wang Ji thereby became CEO of Century Huatong, and later chairman.</p>
+<p><b>Role:</b> the key figure in Century Huatong's transformation into gaming; he has equity and gaming-IP cooperation ties with Hu Xiaowei (background reporting).</p>
+<p class="fact"><span class="badge b-verified">Verified</span> In 2024 the CSRC found Century Huatong had falsified its annual reports for five consecutive years, fining the company ¥8 million and chairman Wang Ji ¥1.9 million.</p></div>
+
+<div class="card"><h3>Chen Yongbang / Tan Yong Pong (陈永邦)</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Actual controller of Singapore's Swiftdata</p>
+<p><b>Identity:</b> Singaporean Tan Yong Pong, actual controller of Swiftdata.</p>
+<p><b>Role:</b> in November 2023 he took over Megaspeed's shares; Huang Le resigned as registered director and the equity passed into Swiftdata's name — but multiple media outlets and Singapore's Ministry of Home Affairs all state that Huang Le remained CEO, chairperson and one of the key controllers. Leaving the register of directors ≠ leaving actual control.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> Singapore's Ministry of Home Affairs says Huang Le was still one of Megaspeed's actual controllers as of June 2025.</p></div>
+
+<div class="card"><h3>Hu Xiaowei / 胡小伟</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Alleged "No. 2" of the Prince Group · Chip-shipping claims unverified</p>
+<p><b>Identity:</b> described by the US side as the Prince Group's "No. 2", in charge of smuggling and gambling operations; early involvement in a Chinese <i>Legend</i> private-server case (supervised by Yinchuan police in Ningxia in 2016), later amassing funds through online games and gambling.</p>
+<p><b>Role (as alleged):</b> the FT says the chip chain needed a third kind of role — someone to move the goods into China and the money out — and that this was "at least partly" undertaken by Hu Xiaowei; it says he used a fleet of private / business jets bought through a Hong Kong aircraft-leasing company to fly chips from Southeast Asia into China.</p>
+<p class="fact"><span class="badge b-unverified">Unverified</span> The shipping claims rest only on the FT's citing of people familiar with the matter; a Prince Group spokesperson denies Hu Xiaowei ever worked for the group, calls the US allegations "baseless" and the aircraft-shipping claim "without any factual basis"; no public DOJ indictment makes Hu Xiaowei the central figure in a chip-smuggling charge.</p>
+<p><b>Current status:</b> Wikipedia says he was arrested in Osaka on 14 June 2026 and later extradited to the US; the original charges concerned immigration / false registration, and the specific charges against him in the US and the status of proceedings await verification against DOJ official documents.</p></div>
+
+<div class="card"><h3>Chen Zhi / 陈志</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Head / chairman of the Prince Group</p>
+<p><b>Identity:</b> chairman of Cambodia's Prince Group.</p>
+<p><b>Role:</b> head of a network of scam compounds, forced labour and money laundering; the group's "grey infrastructure" (layers of shell companies, underground banks, cryptocurrency channels, aircraft) is identified by the FT as reusable for chip smuggling.</p>
+<p class="fact"><span class="badge b-verified">Verified</span> On 14 October 2025, the US Treasury's OFAC, together with the UK, designated the Prince Group a transnational criminal organisation and sanctioned 146 targets; on the same day the DOJ unsealed an indictment charging Chen Zhi with wire-fraud conspiracy and money-laundering conspiracy; US authorities seized and began forfeiting about US$15 billion in Bitcoin, described as the largest cryptocurrency seizure in history; in January 2026 Chen Zhi was stripped of his Cambodian citizenship and titles.</p>
+<p class="fact"><span class="badge b-unverified">Unverified</span> The group's involvement in chip smuggling itself — only the FT's allegations; no public indictment confirms it.</p></div>
+
+<div class="card"><h3>Shuwei "Sam" Shao / 舒维·邵</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Defendant in the DOJ superseding indictment of 8 December 2026</p>
+<p><b>Identity:</b> a defendant alleged to have acted on behalf of Megaspeed.</p>
+<p><b>Role:</b> the DOJ superseding indictment alleges he worked with Supermicro co-founder Wally Liaw and others to divert servers containing Nvidia chips to China, on orders of about US$2.5 billion, of which at least US$510 million is alleged to have been diverted to China.</p>
+<p class="fact"><span class="badge b-allegation">Alleged / Under Investigation</span> Charged, not convicted; reported to be at large. The indictment does not name Huang Le and does not charge her.</p></div>
+
+<div class="card"><h3>Wally Liaw</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract silhouette placeholder — no real portrait">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>No public-domain photo available</figcaption></figure><p class="role">Supermicro co-founder · Defendant in the DOJ superseding indictment</p>
+<p><b>Identity:</b> Yih-Shyan "Wally" Liaw, co-founder of Supermicro (Super Micro).</p>
+<p><b>Role:</b> the DOJ alleges he used his position inside Supermicro to have the Southeast Asian transit company Company-1 place orders for about US$2.5 billion of servers in 2024–2025.</p>
+<p class="fact"><span class="badge b-allegation">Alleged / Under Investigation</span> Pleaded not guilty; the case is pending; Supermicro itself has not been charged and describes itself as a victim cooperating with the investigation.</p></div>
+
+</div>
+</section>
+
+<section id="rumours">
+<h2>Rumours &amp; Gossip (Unverified)</h2>
+<div class="callout">
+<p>Everything in this section comes from rumours and anecdotes reported in the media. None of it has been independently verified, and none of it should be cited as fact. Claims about private lives have been denied by the parties concerned or lack supporting evidence.</p>
+</div>
+<ol>
+<li><b>Alleged affair with Jensen Huang.</b> Reported by the <i>New York Times</i> and others; but the congressional intelligence briefing of 24 November 2026 said there was no evidence the Ministry of State Security directed Huang Le to approach Jensen Huang or that she leaked material intelligence. The Attorney General said there was no evidence Jensen Huang broke the law, and on 3 December 2026 Huang testified in the Senate denying that NVIDIA knowingly sold chips for diversion. <span class="badge b-unverified">Unverified</span></li>
+<li><b>Kang Wei.</b> The NYT reports that the two presented themselves publicly as spouses, that whether they are legally married is unknown, and that they have two children born via surrogacy — all per NYT reporting, unverified. <span class="badge b-unverified">Unverified</span></li>
+<li><b>Hong Kong Baptist University anecdote.</b> Classmates recalled that she often wore designer clothes and skipped class, and that people suspected mainland connections kept her enrolled — classmate recollections as reported by the NYT, unverified. <span class="badge b-unverified">Unverified</span></li>
+<li><b>Beijing Beihu No. 9 golf club.</b> The NYT describes it as a gathering place for officials and favour-seekers — shark fin on the menu, a chef from the state guesthouse, a senior official disciplined for accepting more than 50 free rounds of golf — media scene-setting, not evidence about this case. <span class="badge b-allegation">Media account</span></li>
+<li><b>The recurring "transfer to her sister".</b> In 2014 the golf-club company shares went to Huang Yu; in 2017 core holding-company equity went to her sister; in January 2026 Huang Yu exited her 51% stake in Longteng Zhisuan. The transfers themselves are on the record; reading a motive ("scrubbing traces") into them is media inference. <span class="badge b-unverified">Unverified</span></li>
+<li><b>2024 Taipei expo anecdote.</b> Media reports say she said in public, "I bet I can get Jensen to come" — and Jensen Huang did show up. <span class="badge b-unverified">Unverified</span></li>
+<li><b>Reporting in Nanzhushan.</b> NYT reporters who went to interview people in her hometown of Nanzhushan, Xiangtan, were taken away by police for questioning — the paper's own account of its reporting trip. <span class="badge b-allegation">Media account</span></li>
+<li><b>Village gossip.</b> The NYT says villagers gossiped about her family, but no one could point out which flat was hers; local officials gave conflicting accounts of her mother's background. <span class="badge b-unverified">Unverified</span></li>
+</ol>
+</section>
+
+<section id="timeline">
+<h2>Chronology and Latest Developments</h2>
+<p class="secnote">The complete timeline of the whole affair, in order, from Huang Le's origins to the latest developments. One sentence per node, with the date and the type of source; approximate dates are marked "c.".</p>
+<div class="illo">
+<svg viewBox="0 0 980 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline decoration: 1982 to 2026">
+<rect width="980" height="90" fill="#f8fafc"/>
+<line x1="60" y1="45" x2="920" y2="45" stroke="#d1d5db" stroke-width="3"/>
+<g font-family="inherit" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">
+<circle cx="80" cy="45" r="8" fill="#b91c1c"/><text x="80" y="75">1982</text>
+<circle cx="240" cy="45" r="8" fill="#b91c1c"/><text x="240" y="75">2010</text>
+<circle cx="400" cy="45" r="8" fill="#b91c1c"/><text x="400" y="75">2015</text>
+<circle cx="560" cy="45" r="8" fill="#b91c1c"/><text x="560" y="75">2019</text>
+<circle cx="720" cy="45" r="8" fill="#b91c1c"/><text x="720" y="75">2023</text>
+<circle cx="880" cy="45" r="10" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/><text x="880" y="75">2026</text>
+</g>
+</svg>
+
+</div>
+<p class="small">Timeline: from Huang Le’s birth in 1982 to the DOJ superseding indictment in 2026.</p>
+<div class="timeline">
+<div class="tl-node"><span class="date">1982</span><p>Huang Le is born in "Aiguo Wucun", Nanzhushan town, Xiangtan, Hunan.</p><p class="src">Source: media investigation (<i>New York Times</i>)</p></div>
+<div class="tl-node"><span class="date">2006</span><p>She graduates with a master's in media management from Hong Kong Baptist University (a newly launched programme).</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">2010</span><p>She and Huang Yu register a company at the Beijing North Lake No. 9 golf course address, with their father Huang Guobin listed as supervisor.</p><p class="src">Source: media investigation (<i>New York Times</i>)</p></div>
+<div class="tl-node"><span class="date">2014</span><p>She transfers the North Lake No. 9 company shares to her sister Huang Yu.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">November 2015</span><p>She joins Hexi Capital as vice-president and presents herself publicly with founder Kang Wei as husband and wife.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">2017</span><p>Century Huatong sells Hangzhou Shengfeng for ¥500 million to Ningbo Jingxuan (GP Jiujin, LP Hexi).</p><p class="src">Source: listed-company announcement</p></div>
+<div class="tl-node"><span class="date">2018</span><p>Hexi is fined ¥17.7 million for holding Huigiu Technology above the disclosure threshold without disclosing and for trading during a lock-up period; Kang Wei is fined ¥400,000 as a directly responsible person.</p><p class="src">Source: regulatory penalty</p></div>
+<div class="tl-node"><span class="date">2019</span><p>7Road pays ¥1 billion to Huang Le's wholly-owned Maple Vale for gaming assets (Hangzhou Shengfeng and 11 other companies); in the same year Feiye and Songjiang state capital found Shanghai Longrui.</p><p class="src">Source: HKEX announcement / listed-company announcement</p></div>
+<div class="tl-node"><span class="date">2020</span><p>Century Huatong issues ¥4 billion in convertible bonds to acquire 78.6% of Longrui; it wins Tencent's AI computing centre project in Shanghai.</p><p class="src">Source: SZSE announcement / media investigation</p></div>
+<div class="tl-node"><span class="date">March 2021</span><p>50.10% of Longrui is transferred to GLP for ¥4 billion, at a 100% valuation of ¥11.984 billion; 7Road gives up 1.73% and takes ¥207 million.</p><p class="src">Source: SZSE announcement</p></div>
+<div class="tl-node"><span class="date">April 2021</span><p>The Cayman-based GLP THOR FUND I platform fund is set up; Century Huatong is LP at 49.90% / GLP at 50.10%; it is deconsolidated and goodwill is cut by ¥5.44 billion.</p><p class="src">Source: SZSE announcement</p></div>
+<div class="tl-node"><span class="date">November 2022</span><p>Announcement of a proposed ¥8.2 billion investment to build the Wuhu Longteng Intelligent Computing Industrial Park.</p><p class="src">Source: listed-company announcement</p></div>
+<div class="tl-node"><span class="date">March 2023</span><p>7Road International is acquired and renamed Megaspeed; four days later it obtains NVIDIA cloud partner status.</p><p class="src">Source: media investigation / Singapore Ministry of Home Affairs</p></div>
+<div class="tl-node"><span class="date">June 2023</span><p>Litong Electronics injects ¥450 million to take a 90% stake in Century Litong.</p><p class="src">Source: listed-company announcement</p></div>
+<div class="tl-node"><span class="date">November 2023</span><p>Megaspeed's shares pass to Singapore's Swiftdata (actual controller Chen Yongbang); Huang Le resigns as registered director.</p><p class="src">Source: media investigation / Singapore Ministry of Home Affairs</p></div>
+<div class="tl-node"><span class="date">December 2023</span><p>Litong Electronics acquires a further 5.1% of Century Litong, rising to 95.1%.</p><p class="src">Source: listed-company announcement</p></div>
+<div class="tl-node"><span class="date">2024</span><p>At the Taipei trade show Huang Le says in public, "I bet I can get Jensen to come", and Jensen Huang appears.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">Late 2024</span><p>A site inspection by US Commerce Department officials finds some of Megaspeed's equipment still in boxes, not installed in a data centre.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">February 2025</span><p>The Singapore Police Force and Customs open separate cases into false declarations in server procurement; Huang Le's passport is seized.</p><p class="src">Source: Singapore Ministry of Home Affairs official statement</p></div>
+<div class="tl-node"><span class="date">24 June 2025</span><p>BIS carries out a voluntary post-shipment verification at Megaspeed, with Huang Le present; on the same day Singapore police interview her and retain her passport.</p><p class="src">Source: Singapore Ministry of Home Affairs official statement</p></div>
+<div class="tl-node"><span class="date">14 October 2025</span><p>US Treasury OFAC, together with the UK, designates the Prince Group a transnational criminal organisation and sanctions 146 targets; Chen Zhi is charged and about US$15 billion in Bitcoin is seized.</p><p class="src">Source: US Treasury / DOJ</p></div>
+<div class="tl-node"><span class="date">January 2026</span><p>Huang Yu exits her 51% stake in Longteng Zhisuan, taken over by Shanghai Lingyi Xiangxian; Kang Wei is detained by Chinese police.</p><p class="src">Source: media investigation (<i>New York Times</i> / <i>Caixin</i>)</p></div>
+<div class="tl-node"><span class="date">February 2026</span><p>After consulting the Attorney-General's Chambers, Singapore police conclude the evidence is insufficient to prosecute Huang Le for false-declaration offences, but give her a stern warning and bar her from re-entering Singapore for providing false information to the police; her passport is returned on 26 February and she leaves the country the same day.</p><p class="src">Source: Singapore Ministry of Home Affairs official statement</p></div>
+<div class="tl-node"><span class="date">June 2026</span><p>Chen Yujian (former Songjiang district party leader, later vice-mayor of Shanghai) is placed under investigation.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">24 August 2026</span><p>Taiwan B300 case: 9 people charged; 130 servers, 74 of which reached China.</p><p class="src">Source: Keelung District Prosecutors Office, Taiwan / Reuters</p></div>
+<div class="tl-node"><span class="date">1 October 2026</span><p>DOJ charges the Earthmade case: over US$300 million of servers alleged to have been diverted to China.</p><p class="src">Source: DOJ press release</p></div>
+<div class="tl-node"><span class="date">10 November 2026</span><p>The scandal breaks; Century Longteng's official account is renamed and its content wiped, and Century Huatong urgently distances itself.</p><p class="src">Source: media investigation</p></div>
+<div class="tl-node"><span class="date">12 November 2026</span><p>Jensen Huang resigns as NVIDIA CEO; Singapore's Ministry of Home Affairs issues its official statement on the investigations into Huang Le and Megaspeed.</p><p class="src">Source: mainstream media / Singapore Ministry of Home Affairs official statement</p></div>
+<div class="tl-node"><span class="date">19 November 2026</span><p>US Commerce Department BIS issues a new rule: closing the remote-compute-rental loophole, with destination licensing requirements for advanced-chip exports to Indonesia, Malaysia, Singapore, Thailand and Brazil.</p><p class="src">Source: Federal Register official document</p></div>
+<div class="tl-node"><span class="date">21 November 2026</span><p>The <i>Financial Times</i> investigation is published: the Inspur Aivres → Megaspeed → Speedmatrix chain.</p><p class="src">Source: FT investigation (via second-hand reporting)</p></div>
+<div class="tl-node"><span class="date">23 November 2026</span><p>The board votes unanimously to restore Jensen Huang as president, CEO and director; BIS places Megaspeed and six others on the Entity List.</p><p class="src">Source: mainstream media / BIS official document</p></div>
+<div class="tl-node"><span class="date">24 November 2026</span><p>Congressional intelligence briefing: intelligence officials say there is no evidence that the Ministry of State Security directed Huang Le to approach Jensen Huang, and no evidence that she leaked significant intelligence.</p><p class="src">Source: WSJ / NPR, citing the briefing</p></div>
+<div class="tl-node"><span class="date">25 November 2026</span><p>Reuters investigation published: combing People's Bank of China credit-registry filings, it finds Huang Le family-linked companies pledged AI equipment for financing covering at most 764 units, declared at US$270 million; five Century Litong leases covered 512 units, declared at RMB 1.42 billion.</p><p class="src">Source: Reuters investigation</p></div>
+<div class="tl-node"><span class="date">3 December 2026</span><p>Jensen Huang testifies publicly before the Senate: he acknowledges the relationship with Huang Le, denies providing sensitive information or helping her obtain chips, and acknowledges that "computers are being smuggled".</p><p class="src">Source: AP / WSJ hearing coverage</p></div>
+<div class="tl-node"><span class="date">4 December 2026</span><p>Max Fisher's video <i>China pulled off something huge</i> is published, naming Alice Huang.</p><p class="src">Source: YouTube</p></div>
+<div class="tl-node"><span class="date">7 December 2026</span><p>The <i>New York Times</i> piece on Kang Wei is published: Hexi Capital is the financial engine of the "rise to fortune" machine.</p><p class="src">Source: <i>New York Times</i> investigation</p></div>
+<div class="tl-node"><span class="date">8 December 2026</span><p>DOJ superseding indictment: orders of about US$2.5 billion, of which at least US$510 million is alleged to have been diverted to China; Huang Le is not named and not charged.</p><p class="src">Source: DOJ press release / indictment</p></div>
+</div>
+<div class="callout">
+<p><b>Latest developments (as of 8 December 2026):</b> the criminal investigations of Megaspeed and Huang Le are ongoing, and no indictment of Huang Le herself has been announced; the BIS Entity List designations and the remote-compute rule have taken effect; Litong Electronics denied the relevant reports on 18 November; Century Huatong and Century Longteng have taken steps to cut ties. This page is current as of 8 December 2026; for later developments, rely on official documents.</p>
+</div>
+</section>
+
+<section id="route">
+<h2>Smuggling Routes and Methods: How the Goods Got In</h2>
+<p class="secnote">The mainstream pattern is not "ants moving house" — people carrying goods by hand — but industrial-scale whole-machine diversion plus remote compute rental. This investigation found no publicly reported case confirming large-scale smuggling of high-end AI servers into China concealed in luggage or carried on the person.</p>
+<h3>Three routes, not one</h3>
+<div class="table-wrap"><table>
+<tr><th>Route</th><th>Did the goods enter China?</th><th>Scale / evidence</th><th>Already targeted by the new rules?</th></tr>
+<tr><td><b>A. Whole-machine diversion (physical smuggling)</b></td><td>Yes. Whole servers went to Southeast Asia first, then were diverted to China</td><td>Largest; several DOJ prosecutions already</td><td>Yes — BIS's 19 November 2026 licensing requirement for five countries</td></tr>
+<tr><td><b>B. Remote compute rental ("compute smuggling")</b></td><td>No. The chips stay in data centres in Malaysia and elsewhere; Chinese companies log in remotely to use them</td><td>Large; the WSJ, citing an Institute for Progress report of October 2026, says about 24% of China's AI compute, with Malaysia as the largest hub</td><td>Yes — the core target of the BIS rule of 19 November 2026</td></tr>
+<tr><td><b>C. Loose parts / individual cards via Hong Kong, Europe and elsewhere</b></td><td>Yes. Individual GPUs / graphics cards are split up and routed through Hong Kong warehouses before crossing the border</td><td>Smaller; the FT reported on 8 December 2026 that the tightening in Southeast Asia has pushed the trade towards Europe, and individual-card prices have soared</td><td>Indirectly, as circumvention</td></tr>
+</table></div>
+
+<h3>Route A, step by step (evidence chain from DOJ indictments and the FT investigation)</h3>
+<ol>
+<li><b>Getting the goods from the US / Taiwan — the server makers are the point of shipment, not direct sales from NVIDIA.</b> NVIDIA does not sell data-centre GPUs directly to most end users; they go out through distributors and server makers (such as Supermicro, Dell, Inspur / Aivres). Supermicro case: Liaw, Chang and others used their positions inside Supermicro to have the Southeast Asian transit company Company-1 place orders for about US$2.5 billion of servers in 2024–2025. <span class="badge b-verified">Verified</span></li>
+<li><b>Creating a "clean" buyer — a shell company / new cloud provider (neocloud).</b> Take a ready-made offshore shell, rename it, swap in Singaporean directors, transfer the equity into a Singapore company, and package it as a new cloud provider with a three-year track record and non-Chinese-led management, to pass NVIDIA's customer screening. That is how Megaspeed came about: 7Road International (registered in 2015) → transferred to Huang Le's name in March 2023 and renamed Megaspeed → in November 2023 Huang Le leaves the register of directors, Singaporean Tan Yong Pong takes over, and the equity passes to Swiftdata; in the same month Megaspeed gains NVIDIA partner status. <span class="badge b-verified">Verified</span></li>
+<li><b>Forging documents to fool vendor compliance and US export controls.</b> Forged end-user statements, contracts and shipping documents falsely claiming the end user was a Southeast Asian company that would not divert to unauthorised third parties; falsely declaring destinations such as Malaysia, Thailand and Singapore — countries that needed no licence. The specific methods (from the DOJ indictments): <b>fake servers</b> (placing non-working replicas where Supermicro was told the servers were stored, for inspection, while the real machines had already gone to China); <b>hair-dryer label swapping</b> (using hair dryers the day before a BIS inspection to peel off server serial-number labels and re-stick them); <b>re-labelling and misdeclaring the goods</b> (Gatekeeper case: tearing off Nvidia labels and sticking on labels for the non-existent fake brand "SANDKYAN", and declaring the goods as generic computer parts); <b>re-boxing</b> (using a logistics company to repack servers into unmarked boxes before sending them to China); and <b>forging export licences</b> (Taiwan B300 case: 56 servers declared for export to Japan; when customs demanded a strategic high-tech export licence, a forged one was produced and spotted, and the goods were seized). <span class="badge b-verified">Verified</span></li>
+<li><b>Transit through Southeast Asia — bonded zones / free-trade zones, ports and airports are the key nodes.</b> Malaysia: goods shipped from Los Angeles to Kuala Lumpur; transited through Port Klang; transited through warehouses in the KLIA free-trade zone, falsely declared as "electronic components" before re-export (seizure case of 15 October 2026: 30 units, about US$12.2 million). Singapore: goods "exported via Singapore to Malaysia, without entering the Singapore market" — Singapore used as a paper transit point, its trusted trade identity laundering the paperwork. Thailand / Indonesia: a Thai front company placed orders, and OBON was alleged to be a transit party; in the Taiwan case 50 units were transited through Indonesia. The role of bonded / free-trade zones: goods inside the zone do not enter the local market and need no local licence, making it easy to "stop on paper and divert in reality". From 14 July 2025 Malaysia has required a licence, applied for 30 days in advance, for the export / re-export / transit of high-performance AI chips — precisely to close this gap. <span class="badge b-verified">Verified</span></li>
+<li><b>Getting the goods into mainland China.</b> Whole machines re-exported by sea / air: in the DOJ cases above the end point was always "re-exported to China", arranged through freight forwarders in Malaysia and Singapore. Private / business jets (FT allegation, unverified): the FT says the Prince Group used aircraft bought through Hu Xiaowei's Hong Kong aircraft-leasing company to move goods; the Prince Group denies this, and no DOJ indictment confirms it. Hong Kong warehouse transit (FT, 8 December 2026, via second-hand reporting, on the Europe route): chips are ordered in Europe or bought on the US second-hand market, shipped to a Hong Kong warehouse for storage, and cross the border only once the mainland buyer has paid; these are mostly individual GPUs rather than whole machines, which must then be assembled on the mainland. High-temperature de-soldering after declaring HBM as a bonded import (industry analysis, not a confirmed individual case): one of the grey methods listed in an AseanBess overview — it cannot be treated as a confirmed case method. <span class="badge b-allegation">Partly alleged / under investigation</span></li>
+<li><b>How the money moved — wire transfers, shell companies, cryptocurrency.</b> Wire transfers from Chinese buyers: in the Gatekeeper case Hao Global received over US$50 million in wire transfers originating in China; in the Janford case US$3.89 million in Chinese wire transfers was received; in the Earthmade case over US$176 million was received from two Malaysian shipping companies (January–October 2024). Underground banks / cryptocurrency: the FT says the Prince Group's underground financing channels ran through online games and cryptocurrency; the US Treasury says Huione Group was a key node for moving and consolidating the Prince Group's scam proceeds. Cryptocurrency money laundering is a confirmed part of the Prince Group scam case; whether it was also a channel for chip payments, the FT has not provided transaction-by-transaction evidence. <span class="badge b-verified">Verified</span></li>
+<li><b>How the goods were "laundered" for use once in China.</b> Servers deployed directly in Chinese data centres / company server rooms; or entering the financing chain as "collateral"; or stripped down and reassembled as individual cards. Smuggled equipment has no official after-sales service, no firmware updates and no software ecosystem support — once damaged, it is scrap, becoming a "compute island". Price premiums: the FT, via second-hand reporting, says an 8-GPU Nvidia B300 server cost about US$1 million in China in April 2026 versus about US$550,000 in the US; the RTX 5090 black-market price rose from ¥20,000 to ¥50,000 in five months (up 150%). The price figures are from industry sources / second-hand reporting, not official statistics. <span class="badge b-allegation">Media investigation</span></li>
+</ol>
+
+<h3>Route B: remote compute rental — the chips never enter, the compute does</h3>
+<p>The pattern: companies such as Megaspeed deploy Nvidia chips in Malaysia (at the YTL Power data centre in Johor and elsewhere), and Chinese companies log in remotely to rent compute for training models. The chips are physically overseas, but the compute serves Chinese customers. Scale: the WSJ reported on 1 December 2026, citing an Institute for Progress report of October 2026, that remote rental accounts for about 24% of China's AI compute, with Malaysia as the largest hub. The regulatory response: BIS's interim final rule of 19 November 2026 requires overseas data centres providing large-scale remote compute to companies headquartered in China / Macau / D:5 countries to obtain a licence; those already providing such services must apply within 90 days; at the same time, destination licensing requirements were imposed on advanced-chip exports to Indonesia, Malaysia, Singapore, Thailand and Brazil. <span class="badge b-verified">Verified</span></p>
+
+<h3>The weak points in the chain: why it worked</h3>
+<ol>
+<li><b>Paper compliance relies on end users' own declarations</b>, and vendors struggle to verify the true end user after multiple layers of resale (Jensen Huang told the Senate about "the customer of the customer of the customer").</li>
+<li><b>The Southeast Asian data-centre boom provided a legitimate cover</b>: with large numbers of genuine data centres being built, it is hard to tell real demand from front purchases.</li>
+<li><b>Enforcement standards differ by country</b>: Singapore states explicitly that it does not enforce other countries' unilateral export controls and only investigates local fraud; Malaysia required no licence to import AI chips before July 2025; the US depends on other countries for end-user records, and Malaysia's trade minister said in parliament on 1 December 2026 that he "did not know who the importers were, so how could he enforce" — and asked the US to provide a list.</li>
+<li><b>Inspections can be stage-managed</b>: fake servers, label swapping, and renting server rooms for photo shoots recur throughout the indictments.</li>
+</ol>
+
+<h3>Division of labour across Southeast Asian countries / regions (only what has a source)</h3>
+<div class="table-wrap"><table>
+<tr><th>Country / region</th><th>Role in the chain (public evidence)</th><th>Strength of evidence</th></tr>
+<tr><td><b>Singapore</b></td><td>Registration and procurement hub. Megaspeed's place of registration; home to many shell companies; servers "exported via Singapore to Malaysia"; Singapore police opened cases in February 2025 and charged 4 people and 4 companies; BIS listed it as a high diversion-risk country on 19 November 2026.</td><td>Strong</td></tr>
+<tr><td><b>Malaysia</b></td><td>The largest landing / transit hub. Speedmatrix has data centres in Johor and elsewhere; declared imports from Aivres of about US$4.6 billion from December 2024 to December 2025; Port Klang recurs in DOJ case narratives; the KLIA free-trade-zone seizure; from 14 July 2025 a licence has been required for the export / re-export / transit of US-made high-performance AI chips.</td><td>Strong</td></tr>
+<tr><td><b>Thailand</b></td><td>Transit front and cloud-services hub. Megaspeed (Thailand) was placed on the Entity List; there is also a Thai front-company case (March 2026, an attempt to order 750 servers in a Thai customer's name); Bloomberg said the unnamed Southeast Asian Company-1 in the Supermicro case was Bangkok's OBON (unverified).</td><td>Medium</td></tr>
+<tr><td><b>Indonesia</b></td><td>Data centres and a transit point. Megaspeed has a subsidiary in Indonesia, PT Megaspeed International; in the Taiwan B300 case 50 servers were transited through Indonesia to China; a BIS high-risk country.</td><td>Medium</td></tr>
+<tr><td><b>Vietnam</b></td><td>Appears only in a think tank's combined statistics, with no separate case. C4ADS report of 9 September 2026: 50 shipments of restricted Nvidia GPUs, about US$13.4 million, were diverted via Vietnam, India and Malaysia to Hong Kong / China in 2023–2025, with no separate figure for Vietnam and no Vietnamese company named.</td><td>Weak</td></tr>
+<tr><td><b>Hong Kong</b></td><td>A logistics, warehousing, finance and identity hub. Huang Le is a Hong Kong resident; Hu Xiaowei opened an aircraft-leasing company in Hong Kong (per the FT); logistics companies in several cases are based in Hong Kong; the FT reported on 8 December 2026 that chips on the Europe route go first to a Hong Kong warehouse and cross the border once the mainland buyer has paid.</td><td>Medium</td></tr>
+<tr><td><b>Cambodia</b></td><td>Home base of the Prince Group: scam compounds, money laundering, cryptocurrency. Chen Zhi has been charged in the US and about US$15 billion in Bitcoin seized. The only link to the chip chain is the FT's claim that Hu Xiaowei took part in shipping goods.</td><td>Strong (scam part); weak (chip part)</td></tr>
+<tr><td><b>Philippines</b></td><td>No chip-smuggling enforcement case has been found. Only a CBS report of 7 December 2026 (via a second-hand summary): distributor VSTECS has NVIDIA partner distributors in Singapore, Thailand, Indonesia and the Philippines, and its Philippine subsidiary once promoted Blackwell chips on LinkedIn — that is not evidence of smuggling.</td><td>None found / weak</td></tr>
+<tr><td><b>Myanmar, Laos</b></td><td>Home to scam compounds, but this investigation found no public case or indictment directly linking them to AI chip smuggling.</td><td>None found</td></tr>
+</table></div>
+</section>
+<section id="cases">
+<h2>Enforcement Cases, Indictments and Sanctions</h2>
+<p class="secnote">An allegation ≠ a conviction; guilty pleas are the exception. Scale figures are written on the indictment / official basis; figures on different bases are not added together.</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a courthouse, legal documents and the scales of justice">
+<rect width="980" height="170" fill="#f8fafc"/>
+<g>
+<path d="M80,52 L240,20 L400,52 Z" fill="#1e3a5f"/>
+<circle cx="240" cy="38" r="9" fill="#f8fafc"/>
+<rect x="80" y="52" width="320" height="10" fill="#1e3a5f"/>
+<g fill="#ffffff" stroke="#1e3a5f" stroke-width="2"><rect x="100" y="62" width="26" height="66"/><rect x="160" y="62" width="26" height="66"/><rect x="220" y="62" width="26" height="66"/><rect x="280" y="62" width="26" height="66"/><rect x="340" y="62" width="26" height="66"/></g>
+<rect x="80" y="128" width="320" height="8" fill="#1e3a5f"/>
+<rect x="70" y="136" width="340" height="8" fill="#1e3a5f"/>
+</g>
+<g>
+<rect x="480" y="40" width="130" height="104" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2" transform="rotate(-4 545 92)"/>
+<g stroke="#94a3b8" stroke-width="2.5"><line x1="500" y1="66" x2="590" y2="58"/><line x1="502" y1="82" x2="592" y2="74"/><line x1="504" y1="98" x2="594" y2="90"/><line x1="506" y1="114" x2="570" y2="108"/></g>
+<circle cx="586" cy="122" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<path d="M578,122 L584,128 L596,114" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+</g>
+<g stroke="#92400e" stroke-width="3" fill="none">
+<line x1="730" y1="34" x2="730" y2="140"/>
+<line x1="660" y1="52" x2="800" y2="52"/>
+<line x1="700" y1="140" x2="760" y2="140"/>
+<line x1="680" y1="52" x2="660" y2="92"/><line x1="680" y1="52" x2="700" y2="92"/><path d="M650,92 Q680,108 710,92 Z" fill="#fde68a" stroke="#92400e"/>
+<line x1="780" y1="52" x2="760" y2="92"/><line x1="780" y1="52" x2="800" y2="92"/><path d="M750,92 Q780,108 810,92 Z" fill="#fde68a" stroke="#92400e"/>
+</g>
+<circle cx="730" cy="30" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+</svg>
+
+</div>
+<p class="small">Illustration: the courthouse, legal documents and the scales of justice — an indictment is not a conviction.</p>
+<div class="table-wrap"><table>
+<tr><th>Case</th><th>Date / authority</th><th>Defendants / companies involved</th><th>Alleged method</th><th>Scale (indictment / official basis)</th><th>Status</th></tr>
+<tr><td><b>Supermicro–Megaspeed case</b></td><td>First charged 19 March 2026; superseding indictment 8 December 2026; SDNY</td><td>Yih-Shyan "Wally" Liaw (Supermicro co-founder), Ruei-Tsang "Steven" Chang (Supermicro Taiwan general manager), Ting-Wei "Willy" Sun (broker, pleaded guilty), Shuwei "Sam" Shao (new defendant, said to act on behalf of Megaspeed)</td><td>Southeast Asian transit company Company-1 places orders, false documents, fake servers for inspections, re-boxing, hair-dryer swapping of serial numbers</td><td>Orders of about <b>US$2.5 billion</b>; at least <b>US$510 million</b> alleged diverted to China</td><td>Liaw pleads not guilty, case pending; Chang and Shao at large; Sun has pleaded guilty</td></tr>
+<tr><td><b>Operation Gatekeeper</b></td><td>Announced 8 December 2025; SDTX</td><td>Alan Hao Hsu / Hao Global LLC (pleaded guilty), Benlin Yuan (Canadian national), Fanyue "Tom" Gong</td><td>Straw buyers, a US warehouse, tearing off labels and re-sticking "SANDKYAN", misdeclaring as generic parts, fake inspections</td><td>At least <b>US$160 million</b> of H100 / H200; over US$50 million received in Chinese wire transfers; over US$50 million seized</td><td>Hsu pleaded guilty, awaiting sentencing; Yuan and Gong in custody awaiting trial</td></tr>
+<tr><td><b>Earthmade case</b></td><td>Arrests 1 October 2026; CDCA</td><td>Greg Lui (Yiu Kong Lui) / Earthmade Computer Inc.</td><td>False documents claiming end users in Malaysia / Singapore, then re-export to China; via freight forwarders</td><td>Over <b>US$300 million</b> of servers; over US$176 million received from Malaysian shipping companies</td><td>Charged, not convicted</td></tr>
+<tr><td><b>Singapore $390M case</b></td><td>Charged 27 February 2025; Singapore</td><td>Aaron Woon Guo Jie, Alan Wei Zhaolun, Li Ming (Chinese national); later expanded to 4 people and 4 companies (Aperia International, A-Speed Infotech, Aperia Cloud Services (II), Luxuriate Your Life)</td><td>Defrauding Dell and Supermicro by falsely claiming the end user was Luxuriate Your Life / that there would be no diversion; goods shipped to Malaysia</td><td>About <b>US$390 million</b></td><td>Charged, not convicted</td></tr>
+<tr><td><b>Tampa Janford case</b></td><td>Charged 20 November 2025; MDFL</td><td>Hon Ning Ho, Cham Li and two others / Janford Realtor LLC</td><td>A real-estate company as a front, false contracts and documents, transit via Malaysia and Thailand</td><td>US$3.89 million received in Chinese wire transfers; 400 A100s already exported, 50 H200s intercepted</td><td>Charged, not convicted</td></tr>
+<tr><td><b>Thai front-company case</b></td><td>Charged 26 March 2026; NDCA</td><td>Stanley Yi Zheng (Chinese national, Hong Kong), Matthew Kelly, Tommy Shad English (US national)</td><td>Ordering in a Thai customer's name, falsely claiming no export to controlled countries</td><td>Attempted order of 750 servers for about US$170 million, of which 600 contained controlled GPUs, <b>never completed</b></td><td>Charged, not convicted</td></tr>
+<tr><td><b>Taiwan B300 case</b></td><td>Charged 24 August 2026; Keelung District Prosecutors Office</td><td>9 people, including Nvidia Taiwan manager Chang, Supermicro Taiwan employees Lin and Wang, and personnel linked to Albatron and Chief Telecom</td><td>Forged end-user documents, a rented server room staged for inspection, forged export licences, transit via Indonesia and Japan–Hong Kong</td><td>130 B300 servers, <b>74 of which reached China</b> (50 via Indonesia, 16 shipped directly, 8 via Japan–Hong Kong), 56 seized; illicit proceeds of about US$21.2 million (FT figure)</td><td>Charged, not convicted</td></tr>
+<tr><td><b>Malaysia KLIA seizure</b></td><td>Seized 15 October 2026, announced 28 October; Malaysian Customs</td><td>No company / names disclosed (under investigation)</td><td>Falsely declared as "electronic components", intended for re-export to another Asian country</td><td>30 servers, about US$12.2 million; the fifth such seizure that year, after 72 units worth about US$12.9 million were seized in June</td><td>Seized, no charges announced</td></tr>
+<tr><td><b>C4ADS think-tank tracking</b></td><td>Report of 9 September 2026</td><td>No specific company named</td><td>Diversion via Vietnam, India and Malaysia to Hong Kong / China</td><td>50 shipments of restricted GPUs, about US$13.4 million (2023–2025)</td><td>Research report, not an enforcement case</td></tr>
+</table></div>
+<p class="small"><b>A note on bases:</b> the DOJ joint statement of 16 November 2026 says that since the start of the Trump administration, six separate investigations have charged 17 defendants with smuggling semiconductors worth billions of dollars — that is the DOJ's overall characterisation, not a simple sum of the case figures above. Ai Lately's summary of 29 November 2026 put four federal cases at about US$974 million in total — that is that outlet's own addition of four cases, on a different basis from the DOJ's, and the two should not be mixed. The FT / US officials' figure of about 240,000 chips and about US$7.5 billion for one network is on a different basis from Speedmatrix's US$4.6 billion declared-import figure: the former is an "alleged diversion volume", the latter a "customs-declared import value", and neither is a smuggling figure established in an indictment.</p>
+
+<h3>Sanctions and the Entity List</h3>
+<div class="table-wrap"><table>
+<tr><th>Measure</th><th>Date</th><th>Target</th><th>Grounds / scope</th></tr>
+<tr><td>OFAC designation as a transnational criminal organisation</td><td>14 October 2025</td><td>Prince Group (Prince Group TCO), 146 targets; Chen Zhi</td><td>Scam compounds, forced labour, money laundering; about US$15 billion in Bitcoin seized</td></tr>
+<tr><td>OFAC follow-up actions</td><td>2026</td><td>9 people and 26 entities linked to the Prince Group; H-Pay, linked to Huione Group</td><td>Further dismantling of scam operations targeting Americans</td></tr>
+<tr><td>BIS Entity List</td><td>23 November 2026</td><td>Megaspeed International, Swiftdata, Apex Enterprise Solutions (Singapore); MSFusion, Speedmatrix, PT Megaspeed International (under Malaysian names); Megaspeed (Thailand) — 7 in total</td><td>Significant risk of involvement in diverting advanced computing products to unauthorised end users / end uses; licence applications subject to a presumption of denial; goods in transit to be completed by 23 December 2026</td></tr>
+<tr><td>BIS interim final rule</td><td>Effective 19 November 2026</td><td>Indonesia, Malaysia, Singapore, Thailand and Brazil as high diversion-risk countries; global remote-compute licensing requirement</td><td>Repeals the Biden-era AI Diffusion Rule</td></tr>
+<tr><td>NVIDIA internal no-sale action</td><td>June 2025</td><td>Megaspeed and its subsidiaries; later restrictions on Aivres</td><td>A company compliance measure, not a government sanction</td></tr>
+</table></div>
+<p class="small">Note: placement on the Entity List is a regulatory measure, not a criminal conviction; among the listed companies, Alibaba says Apex was listed in error and will appeal, and the Malaysian government says PT Megaspeed International is not a Malaysian entity.</p>
+</section>
+
+<section id="verified">
+<h2>Verified vs Unverified</h2>
+<h3>Verified (official documents or corroboration by multiple mainstream media outlets)</h3>
+<div class="table-wrap"><table>
+<tr><th>Fact</th><th>Evidence</th></tr>
+<tr><td>Huang Le = Alice Huang, former Megaspeed CEO / chairperson / key controller</td><td>Singapore Ministry of Home Affairs official statement, 12 November 2026; Reuters, 10 November 2026</td></tr>
+<tr><td>Singapore opened a case against Megaspeed in February 2025 over false declarations; Huang Le's passport was seized, and she was later not prosecuted for insufficient evidence, but was warned and barred from entry for providing false information to the police</td><td>Singapore Ministry of Home Affairs, 12 November 2026</td></tr>
+<tr><td>The US Commerce Department opened a case against Megaspeed in 2024; NVIDIA placed it on its no-sale list in June 2025; the DOJ is leading a criminal investigation</td><td>Commerce Department / DOJ joint statement, 16 November 2026</td></tr>
+<tr><td>The Supermicro case, Gatekeeper case, Earthmade case, Singapore $390M case, Taiwan B300 case and others involve real diversion of chips to China, using false documents, re-labelling, re-boxing and fake servers</td><td>DOJ indictments / press releases; Singapore prosecutors; Keelung District Prosecutors Office, Taiwan; Reuters</td></tr>
+<tr><td>The Prince Group is a transnational scam criminal organisation; Chen Zhi has been charged and about US$15 billion in Bitcoin seized</td><td>US Treasury OFAC, 14 October 2025; DOJ indictment</td></tr>
+<tr><td>The BIS rule of 19 November 2026 and the Entity List designations of 23 November 2026 covering 7 Megaspeed-linked companies</td><td>Federal Register; BIS documents</td></tr>
+<tr><td>Jensen Huang acknowledged in the Senate on 3 December 2026 that "computers are being smuggled with our chips in it", while denying that NVIDIA knowingly sold to diverters and denying that Megaspeed diversion has been proven</td><td>AP / WSJ, 3 December 2026 hearing coverage</td></tr>
+<tr><td>Jensen Huang and Huang Le had an extramarital affair, from the second half of 2024 to the end of 2025 / early 2026; Jensen Huang resigned on 12 November 2026 and was reinstated on 23 November</td><td>Jensen Huang's Senate testimony; multiple mainstream media outlets</td></tr>
+</table></div>
+
+<h3>Alleged, unverified (must be labelled "Unverified")</h3>
+<div class="table-wrap"><table>
+<tr><th>Allegation</th><th>Who says so</th><th>Why it is unverified</th></tr>
+<tr><td><b>Huang Le is a "Chinese spy / Ministry of State Security asset", tasked with approaching Jensen Huang</b></td><td><i>New York Times</i> and CNN, citing US intelligence officials; WSJ, 30 October 2026, said Singapore had once suspected her</td><td>Singapore's Ministry of Home Affairs explicitly denies ever saying so and says it did not investigate her for espionage; at the congressional intelligence briefing of 24 November 2026, intelligence officials said there was no evidence the Ministry of State Security directed her to approach Jensen Huang, and no evidence that she leaked significant intelligence; the Attorney General said there was no evidence Jensen Huang broke the law and the DOJ has not opened a case against him; the Chinese government denies it. Conclusion: reports that she was in contact with Ministry of State Security officials exist, but a "tasked espionage operation" is unverified.</td></tr>
+<tr><td><b>Huang Le personally took part in / directed chip smuggling</b></td><td>The FT investigation calls her the network's "public face"; the DOJ superseding indictment of 8 December 2026 says Shao acted "on behalf of Megaspeed"</td><td>The DOJ superseding indictment does not name Huang Le and does not charge her; Singapore police found the evidence insufficient to prosecute her; the DOJ says the investigation of her role is ongoing. Conclusion: she is a former Megaspeed executive and a subject of investigation, but personal involvement in smuggling has not been charged or proven.</td></tr>
+<tr><td><b>The Prince Group / Hu Xiaowei flew chips into China by aircraft</b></td><td>FT, 21 November 2026, citing people familiar with the matter</td><td>A Prince Group spokesperson denies it; no public DOJ indictment makes Hu Xiaowei the central figure in a chip-smuggling charge; the original charges in Hu Xiaowei's arrest in Japan concerned immigration / false registration. Unverified.</td></tr>
+<tr><td><b>OBON (Thailand) was Company-1 in the Supermicro case, and the end customer was Alibaba</b></td><td>Bloomberg, 8 May 2026, citing people familiar with the matter</td><td>Reuters says it cannot independently verify this; OBON and Alibaba both deny it and neither has been charged; the DOJ indictment does not name them. Unverified.</td></tr>
+<tr><td><b>The Megaspeed network diverted about 240,000 chips in total, about US$7.5 billion</b></td><td>FT, citing US officials (via AIWeekly and other second-hand accounts)</td><td>The figure does not appear in the DOJ indictment; different sources also give different figures for Speedmatrix's purchases (US$4.6 billion vs US$4.8 billion, over different time windows). An alleged figure, not a judicial finding.</td></tr>
+<tr><td><b>A company of Huang Le's younger sister pledged 193 servers for a loan, including H800 / H100 / H200 chips</b></td><td>Bloomberg found the pledge registration (via a Chinese-language blog's account)</td><td>The Bloomberg original has not been directly verified; a pledge in itself is not smuggling. Low confidence; the original needs to be checked.</td></tr>
+<tr><td><b>Novagate Cloud is a restructured Megaspeed entity that received over US$300 million of goods in the first five months of 2026</b></td><td>A <i>Washington Examiner</i> opinion piece</td><td>A single source; no confirmation from the DOJ / BIS / mainstream media. Unverified.</td></tr>
+</table></div>
+
+<h3>Three points that are easily misread</h3>
+<ol>
+<li><b>"Singapore 22% vs 1%"</b>: in February 2025 Singapore officials told parliament that NVIDIA's revenue booked in Singapore accounted for 22% of its quarterly revenue, but chips actually shipped into Singapore accounted for only 1% of its total revenue — meaning large amounts of revenue were booked in Singapore while the goods were not there. That is a red flag for diversion, not evidence that Singapore locally consumed 22% of the chips.</li>
+<li><b>"Megaspeed bought US$4.6 billion" ≠ "US$4.6 billion was smuggled"</b>: the former is a customs-declared import value; the latter would require proving the final destination was China and that there was no licence. The DOJ's criminal investigation of Megaspeed has not yet produced a published indictment.</li>
+<li><b>"Jensen Huang admitted smuggling" ≠ "NVIDIA took part in smuggling"</b>: Jensen Huang acknowledged that smuggling exists downstream in the supply chain, while denying that NVIDIA knowingly sold to diverters; the DOJ likewise says there is no evidence Jensen Huang broke the law. The two must be stated separately.</li>
+</ol>
+
+<h3>Where the Max Fisher video stands</h3>
+<p>The video was published on 4 December 2026, one day after the Senate hearing (3 December) and four days before the DOJ superseding indictment (8 December). Its timeline overlaps with the FT (21 November), NYT, WSJ, Senate hearing and other public reporting; it is an explanatory synthesis of reporting that already existed, not an independent first-hand investigation. Its description says China circumvented the AI chip war through "hacking, smuggling and espionage". The video's "espionage" narrative should be treated as "Unverified" and must not be upgraded to fact because of the video's narrative tone; the "smuggling" part is consistent in broad direction with multiple DOJ indictments (smuggling did occur), but the video does not provide court filing numbers case by case, and specific figures and personal relationships must be taken from DOJ / Singapore Ministry of Home Affairs / BIS documents, not from the video.</p>
+
+<h3>Not verified / open questions</h3>
+<ul>
+<li>The full text of the FT investigation of 21 November 2026 could not be read directly; citations of the FT rely on multiple reprints / summaries, and while the core chain is consistent across summaries, details (such as the precise basis of the 240,000 chips / US$7.5 billion figure, and the specific flights / dates for Hu Xiaowei's alleged aircraft shipments) cannot be checked word for word.</li>
+<li>A verbatim transcript of the full Max Fisher video could not be checked word for word; each specific allegation in the video cannot be individually sourced.</li>
+<li>"Ants moving house" — smuggling high-end AI servers into China concealed in luggage or carried on the person: no public case was found to confirm this, so it cannot be written into the chain.</li>
+<li>The roles of the Philippines, Myanmar and Laos in the chip chain: no chip-smuggling enforcement case or indictment concerning these countries was found.</li>
+<li>Vietnam's separate share: the C4ADS figure of 50 shipments / US$13.4 million is a combined figure for Vietnam, India and Malaysia, with no separate figure for Vietnam and no Vietnamese company named.</li>
+<li>Huang Le's current whereabouts: Reuters, citing people familiar with the matter, says she now lives in Beijing (Singapore's Ministry of Home Affairs says she left Singapore on 26 February 2026), but Reuters says it could not reach her for comment; whether she is in Beijing and whether she is cooperating with investigations are not officially confirmed.</li>
+<li>The status of Hu Xiaowei's case in the US: Wikipedia says he was arrested in Osaka on 14 June 2026 and later extradited to the US, but no DOJ chip-smuggling indictment with him as the central figure has been found; the specific charges against him in the US and the status of proceedings await verification against DOJ official documents.</li>
+<li>Public cases of mainland Chinese customs seizing smuggled AI chips: this investigation focused on English-language official / mainstream media sources from the US, Singapore, Malaysia and Taiwan, and did not systematically search public notices from the General Administration of Customs of China.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<p class="secnote">Principal sources. Official documents come first; the FT investigation is behind a paywall, so citations of it rely on multiple reprints / summaries, as noted.</p>
+<h3>Official documents</h3>
+<ul class="src-list">
+<li>Singapore Ministry of Home Affairs: <i>Singapore's Investigations into Alice Huang (Huang Le) and Megaspeed International Pte Ltd</i>, 12 November 2026 — https://www.mha.gov.sg/media-room/newsroom/singapore-investigations-into-alice-huang-huang-le-and-megaspeed-international-pte-ltd/</li>
+<li>Singapore Ministry of Home Affairs: <i>Clarification Statement on Wall Street Journal's Article</i> — https://www.mha.gov.sg/media-room/newsroom/clarification-statement-on-wall-street-journals-article/</li>
+<li>US Department of Justice: <i>Three Defendants Charged in Superseding Indictment with Conspiring to Divert U.S. Technology to China</i>, 8 December 2026 — https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china</li>
+<li>US Department of Justice: <i>U.S. Authorities Shut Down Major China-Linked AI Tech Smuggling Network</i> (Operation Gatekeeper), 8 December 2025 — https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network</li>
+<li>US Department of Justice: <i>California Man Arrested for Smuggling More Than $300 Million in Export-Controlled Computer Servers to China</i> (Earthmade), 1 October 2026 — https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china</li>
+<li>US Department of Commerce / Department of Justice: <i>Joint Statement on Megaspeed Investigation</i>, 16 November 2026 — https://www.justice.gov/opa/media/1472536/dl</li>
+<li>US Department of Commerce, BIS: <i>Addressing Remote Access to Advanced Semiconductors</i>, Federal Register Vol. 91, No. 222, 19 November 2026 — https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf</li>
+<li>US Department of the Treasury: <i>Treasury Further Dismantles Overseas Scam Operations Targeting Americans</i> — https://home.treasury.gov/news/press-releases/sb0538</li>
+<li>SDNY indictment: United States v. Liaw et al., Case 1:26-cr-00100-ER — https://storage.courtlistener.com/recap/gov.uscourts.nysd.660027/gov.uscourts.nysd.660027.2.0.pdf</li>
+<li>US Department of Justice: <i>Three Charged with Conspiring to Unlawfully Divert U.S. Artificial Intelligence Technology to China</i> (first Supermicro case charges), 19 March 2026 — https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china</li>
+<li>NVIDIA: <i>NVIDIA Announces Expanded National Security and Export Controls Compliance Programs</i>, 30 November 2026 — https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs</li>
+<li>US Department of Commerce, BIS: <i>Preventing Advanced Computing Integrated Circuits from Being Diverted</i> (anti-diversion industry guidance), 13 May 2025 — https://www.bis.gov/media/documents/ai-counter-diversion-industry-guidance-may-13-2025.pdf</li>
+<li>NVIDIA: <i>Requirements for AI Clouds</i> v2.4, 1 September 2026 — https://docs.nvidia.com/dsx/ncp/nvidia-requirements-for-ai-clouds/v2.4</li>
+<li>US District Court, Middle District of Florida order: United States v. Hon Ning Ho, Case 8:25-cr-530 — https://ecf.flmd.uscourts.gov/cgi-bin/show_public_doc?2025-00530-69-8-cr</li>
+</ul>
+<h3>Mainstream media</h3>
+<ul class="src-list">
+<li>Reuters: 《What we know about Chinese businesswoman Alice Huang》, 10 November 2026; 《Malaysia asks US for names of firms importing advanced Nvidia chips》, 1 December 2026 — https://www.reuters.com/world/asia-pacific/malaysia-asks-us-names-firms-importing-advanced-nvidia-chips-2026-12-01/ ; 《Taiwan indicts 9 over alleged illegal export of AI servers to China》, 24 August 2026; 《US suspects Nvidia chips smuggled to Alibaba via Thailand, Bloomberg News reports》, 8 May 2026</li>
+<li>《华尔街日报》 (Wall Street Journal): 《U.S. Accuses Chinese Executive of Helping Megaspeed Divert Nvidia Chips》, 8 December 2026; 《The Six Key Takeaways From Jensen Huang's Capitol Hill Grilling》, 3 December 2026; 《A Game-Changing Move Just Gave America the Edge Over China in AI》, 1 December 2026</li>
+<li>CNN: 《Executive 'worked on behalf of Megaspeed' to funnel servers with Nvidia chips to China, indictment says》, 8 December 2026; 《Co-founder of tech company charged with diverting $2.5 billion in Nvidia AI chips to China》, 19 March 2026</li>
+<li>Associated Press: Malaysia server-seizure report, 28 October 2026; Taiwan B300 case report, 24 August 2026; Senate hearing report, 3 December 2026</li>
+<li>《纽约时报》 (New York Times): Huang Le profile, 11 November 2026; military-industry piece, 23 November 2026; rise-to-fortune piece, 25 November 2026; Kang Wei piece, 7 December 2026 (the main sources for the biography and business-network sections); Aivres investigation, 6 September 2026 (source of the US$5.6 billion / over US$3 billion figures in the GPU chain section; the original is paywalled, checked against reprints / summaries)</li>
+<li>《华尔街日报》 (Wall Street Journal): Li Ming / Megaspeed report, 21 November 2026 (source of the US$12 billion order figure in the GPU chain section; the original is paywalled, based on second-hand accounts)</li>
+<li>TechCrunch: 《Singapore grants bail for Nvidia chip smugglers in alleged $390M fraud》, 13 March 2025; Senate hearing report, 3 December 2026 (Jensen Huang's explanation of the Megaspeed no-sale action, questions about the hearing's credibility)</li>
+</ul>
+<h3>FT investigation (second-hand reprints / summaries, as the original was not read directly behind the paywall)</h3>
+<ul class="src-list">
+<li>Silicon Report: 《Alice Huang network supplied Nvidia chips to China, FT reports》, 21 November 2026</li>
+<li>BigGo Finance: 《Inside Nvidia's chip route to China, linking Megaspeed and Cambodian capital》</li>
+<li>Seoul Economic Daily: 《Cambodian Scam Network Tied to Nvidia Chip Smuggling Into China》, 22 November 2026</li>
+<li>AIWeekly: 《FT Ties Huang's $7.5B Nvidia Chip Route to Prince Group》, 22 November 2026</li>
+<li>ForkLog: 《FT: Smugglers Route Nvidia Chips to China via Europe》, 8 December 2026</li>
+</ul>
+<h3>Think tanks / industry analysis</h3>
+<ul class="src-list">
+<li>C4ADS: 《Covert Compute: How Advanced AI Chips Reach China》, 9 September 2026</li>
+<li>Baker McKenzie: 《Asia Pacific: New US Rules Reshape Digital Infrastructure Financings》, November 2026</li>
+<li>AseanBess: 《Undercurrents in Computing Power: The Chip Contest Reaching Across Oceans》, 20 November 2026 — https://aseanbess.com/chip-undercurrents.html</li>
+<li>《黄乐·利通电子·算力链深挖合集》 (Huang Le · Litong Electronics · Deep Dive into the Compute Chain), 9 December 2026 (a collation of public sources; the source for the five sections on Litong Electronics fundamentals, Century Litong, the rise to fortune, 7Road, and the compute-line timeline)</li>
+</ul>
+<h3>Video (trigger point, not evidence)</h3>
+<ul class="src-list">
+<li>Max Fisher / The Bigger Picture: 《China pulled off something huge》, YouTube, 4 December 2026 — https://www.youtube.com/watch?v=Z0Ubfm9CkUo</li>
+</ul>
+<h3>Listed-company announcements and regulatory filings (business network and timeline sections)</h3>
+<ul class="src-list">
+<li>SZSE announcements: Century Huatong on the Shanghai Longrui equity transfer (March 2021, 50.10% for ¥4 billion, valuation ¥11.984 billion) and the risk disclosure (December 2022, guarantee principal of about ¥2.195 billion)</li>
+<li>Litong Electronics announcements: the 2023 capital injection taking 90% of Century Litong, the further acquisition to 95.1%, the ¥5 billion private placement of August 2026; the clarification response on the SSE e-Interaction platform of 18 November 2026</li>
+<li>HKEX announcements: 7Road's ¥1 billion acquisition of Osmanthus in August 2019, and the March 2023 spin-off of 7Road International</li>
+<li>Regulatory penalties: the Hexi Huigiu Technology case (2018, fine of ¥17.7 million) and the Kang Wei Haoli Technology case (2025, fine of ¥2.5 million)</li>
+</ul>
+</section>
+
+<section id="support">
+<h2>Support Us</h2>
+<p>If you found this investigation useful, you can support our continued work. Donation links are coming soon — the site owner will add the real links here.</p>
+<p class="small">We do not accept sponsorships that would affect editorial independence; donations do not influence our reporting.</p>
+</section>
+
+</div>
+<!-- AdSense slot: footer — paste ad code here after approval -->
+<div class="ad-slot">Advertisement</div>
+<footer>
+<div class="wrap">
+<p>This page is a collation of public sources, current as of 8 December 2026; allegations are not convictions, and amounts are labelled separately by source basis. It is not investment advice.</p>
+<p>This site is a purely static page, with no analytics code and no external link tracking. NVIDIA's Southeast Asia Trail · 2026-12-09</p>
+</div>
+</footer>
+</body>
+</html>

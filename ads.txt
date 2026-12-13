@@ -1,0 +1,2 @@
+# ads.txt placeholder — AdSense publisher ID to be added here after approval.
+# AdSense 发布商 ID 获批后填在这里。
