@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英伟达的东南亚迷踪 — 黄乐、Megaspeed 与芯片走私链条调查</title>
+<meta name="description" content="英伟达的东南亚迷踪：基于公开资料的调查整理——黄乐（Alice Huang）的发家轨迹、商业网络、AI 芯片非正规入境中国的链条与执法案例。事实与指控严格区分。">
+<meta property="og:title" content="英伟达的东南亚迷踪 / NVIDIA's Southeast Asia Trail">
+<meta property="og:description" content="黄乐、Megaspeed 与芯片走私链条调查：基于公开资料的整理，事实与指控严格区分。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="http://ascs.baobai.de5.net/zh/">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="zh" href="http://ascs.baobai.de5.net/zh/">
+<link rel="alternate" hreflang="en" href="http://ascs.baobai.de5.net/">
+<link rel="alternate" hreflang="fr" href="http://ascs.baobai.de5.net/fr/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f6f4ef;color:#1f2937;line-height:1.75;font-size:16px}
+a{color:#1d4ed8}
+header{background:#111827;color:#f9fafb;padding:34px 0 26px}
+header h1{margin:0 0 8px;font-size:26px;line-height:1.4}
+header .sub{color:#9ca3af;font-size:14px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e7eb;overflow-x:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:4px;padding:0 8px}
+nav a{display:block;padding:11px 10px;font-size:14px;color:#374151;text-decoration:none}
+nav a:hover{color:#b91c1c}
+section{background:#fff;margin:18px auto;padding:22px 20px;border:1px solid #e7e5e0;border-radius:10px}
+h2{font-size:21px;margin:0 0 6px;padding-left:12px;border-left:5px solid #b91c1c;line-height:1.4}
+h3{font-size:17px;margin:22px 0 8px}
+h4{font-size:15px;margin:16px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:22px}
+li{margin:5px 0}
+.secnote{color:#6b7280;font-size:13px;margin:0 0 10px}
+.badge{display:inline-block;font-size:12px;line-height:1.6;padding:1px 9px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.b-verified{background:#dcfce7;color:#166534}
+.b-allegation{background:#fef3c7;color:#92400e}
+.b-unverified{background:#fee2e2;color:#991b1b}
+.b-source{background:#e0e7ff;color:#3730a3}
+.callout{background:#fef9f3;border:1px solid #f0c9a8;border-left:5px solid #b45309;border-radius:8px;padding:14px 16px;margin:12px 0}
+.callout p{margin:6px 0}
+.keybox{background:#f8fafc;border:1px solid #dbeafe;border-radius:8px;padding:12px 16px;margin:12px 0}
+.table-wrap{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6;min-width:640px}
+th,td{border:1px solid #d1d5db;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f1f5f9}
+.tl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.tl-grid{grid-template-columns:1fr}}
+.tl-col{border-radius:8px;padding:14px 16px}
+.tl-blue{background:#eff6ff;border:1px solid #93c5fd}
+.tl-orange{background:#fff7ed;border:1px solid #fdba74}
+.tl-grey{background:#f9fafb;border:1px solid #d1d5db}
+.tl-col h3{margin-top:0}
+.tl-item{margin:10px 0;padding-left:14px;border-left:3px solid #2563eb}
+.tl-orange .tl-item{border-left-color:#ea580c}
+.tl-item b{font-size:14px}
+.tl-item p{margin:2px 0;font-size:14px}
+.graph-wrap{overflow-x:auto;margin:12px 0;border:1px solid #e5e7eb;border-radius:8px;background:#fff}
+.graph-wrap svg{display:block;min-width:920px;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:#4b5563;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{display:inline-block;width:26px;height:0;border-top:3px solid #2563eb}
+.sw-red{border-top-color:#dc2626}
+.sw-green{border-top:3px dashed #16a34a}
+.sw-orange{border-top:3px dotted #ea580c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:720px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;background:#fff}
+.card h3{margin:0 0 2px;font-size:16px}
+.card .role{color:#6b7280;font-size:13px;margin:0 0 8px}
+.card p{font-size:14px;margin:6px 0}
+.card .fact{font-size:13px;color:#374151}
+.timeline{position:relative;margin:10px 0 0;padding-left:26px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:#d1d5db}
+.tl-node{position:relative;margin:0 0 14px}
+.tl-node:before{content:"";position:absolute;left:-24px;top:7px;width:10px;height:10px;border-radius:50%;background:#b91c1c;border:2px solid #fff;box-shadow:0 0 0 2px #b91c1c}
+.tl-node .date{font-weight:700;font-size:14px}
+.tl-node p{margin:2px 0;font-size:14px}
+.tl-node .src{font-size:12px;color:#6b7280}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+@media(max-width:720px){.kv{grid-template-columns:1fr}}
+.kv div{background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:12px}
+.kv b{display:block;font-size:13px;color:#6b7280;margin-bottom:4px}
+.kv span{font-size:15px}
+footer{color:#6b7280;font-size:13px;padding:20px 0 40px}
+footer p{margin:4px 0}
+.src-list{font-size:14px}
+.src-list li{margin:7px 0;word-break:break-all}
+.small{font-size:13px;color:#6b7280}
+.ad-slot{margin:18px auto;padding:14px;border:1px dashed #d1d5db;border-radius:8px;text-align:center;color:#9ca3af;font-size:12px;background:#f9fafb}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero .sub{text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.illo{margin:6px 0 12px;border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#f8fafc}
+.illo svg{display:block;width:100%;height:auto}
+.pfig{margin:0 0 8px}
+.pfig img{display:block;width:120px;height:auto;border-radius:8px;border:1px solid #e5e7eb}
+.pfig figcaption{font-size:12px;color:#6b7280;margin-top:4px;line-height:1.5}
+.silh{display:block;width:120px;height:140px;border-radius:8px;border:1px solid #e5e7eb;background:#f3f4f6}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<svg class="hero-bg" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: server racks, a GPU chip, shipping containers and a stylised map of Southeast Asia">
+<defs>
+<linearGradient id="hbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<radialGradient id="hglow" cx="0.45" cy="0.45" r="0.55"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="340" fill="url(#hbg)"/>
+<rect width="1200" height="340" fill="url(#hglow)"/>
+<g stroke="#ffffff" stroke-opacity="0.05"><line x1="100" y1="0" x2="100" y2="340"/><line x1="300" y1="0" x2="300" y2="340"/><line x1="500" y1="0" x2="500" y2="340"/><line x1="700" y1="0" x2="700" y2="340"/><line x1="900" y1="0" x2="900" y2="340"/><line x1="1100" y1="0" x2="1100" y2="340"/></g>
+<!-- server racks, left -->
+<g>
+<g><rect x="36" y="56" width="96" height="228" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="46" y="68" width="76" height="14" rx="2"/><rect x="46" y="90" width="76" height="14" rx="2"/><rect x="46" y="112" width="76" height="14" rx="2"/><rect x="46" y="134" width="76" height="14" rx="2"/><rect x="46" y="156" width="76" height="14" rx="2"/><rect x="46" y="178" width="76" height="14" rx="2"/><rect x="46" y="200" width="76" height="14" rx="2"/><rect x="46" y="222" width="76" height="14" rx="2"/><rect x="46" y="244" width="76" height="14" rx="2"/></g><g fill="#22c55e"><circle cx="52" cy="75" r="2.5"/><circle cx="52" cy="119" r="2.5"/><circle cx="52" cy="163" r="2.5"/><circle cx="52" cy="207" r="2.5"/><circle cx="52" cy="251" r="2.5"/></g><g fill="#f59e0b"><circle cx="62" cy="97" r="2.5"/><circle cx="62" cy="141" r="2.5"/><circle cx="62" cy="185" r="2.5"/><circle cx="62" cy="229" r="2.5"/></g></g>
+<g><rect x="148" y="56" width="96" height="228" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="158" y="68" width="76" height="14" rx="2"/><rect x="158" y="90" width="76" height="14" rx="2"/><rect x="158" y="112" width="76" height="14" rx="2"/><rect x="158" y="134" width="76" height="14" rx="2"/><rect x="158" y="156" width="76" height="14" rx="2"/><rect x="158" y="178" width="76" height="14" rx="2"/><rect x="158" y="200" width="76" height="14" rx="2"/><rect x="158" y="222" width="76" height="14" rx="2"/><rect x="158" y="244" width="76" height="14" rx="2"/></g><g fill="#22c55e"><circle cx="164" cy="75" r="2.5"/><circle cx="164" cy="119" r="2.5"/><circle cx="164" cy="163" r="2.5"/><circle cx="164" cy="207" r="2.5"/><circle cx="164" cy="251" r="2.5"/></g><g fill="#38bdf8"><circle cx="174" cy="97" r="2.5"/><circle cx="174" cy="141" r="2.5"/><circle cx="174" cy="185" r="2.5"/><circle cx="174" cy="229" r="2.5"/></g></g>
+</g>
+<!-- GPU chip, centre -->
+<g>
+<g stroke="#38bdf8" stroke-width="3"><line x1="330" y1="120" x2="360" y2="120"/><line x1="330" y1="145" x2="360" y2="145"/><line x1="330" y1="170" x2="360" y2="170"/><line x1="330" y1="195" x2="360" y2="195"/><line x1="470" y1="120" x2="500" y2="120"/><line x1="470" y1="145" x2="500" y2="145"/><line x1="470" y1="170" x2="500" y2="170"/><line x1="470" y1="195" x2="500" y2="195"/><line x1="385" y1="80" x2="385" y2="110"/><line x1="410" y1="80" x2="410" y2="110"/><line x1="435" y1="80" x2="435" y2="110"/><line x1="385" y1="205" x2="385" y2="235"/><line x1="410" y1="80" x2="410" y2="110"/><line x1="435" y1="205" x2="435" y2="235"/></g>
+<rect x="360" y="110" width="110" height="110" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+<rect x="382" y="132" width="66" height="66" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+<g fill="#38bdf8" opacity="0.85"><rect x="394" y="144" width="42" height="8" rx="2"/><rect x="394" y="158" width="42" height="8" rx="2"/><rect x="394" y="172" width="28" height="8" rx="2"/></g>
+</g>
+<!-- stylised SE Asia map, right -->
+<g>
+<path d="M640,90 L700,70 L760,80 L800,120 L780,170 L720,200 L660,180 L630,140 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.9"/>
+<path d="M700,210 L760,190 L830,200 L860,240 L800,270 L730,260 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.7"/>
+<path d="M880,90 L960,70 L1040,90 L1020,150 L940,160 L890,130 Z" fill="#134e4a" stroke="#2dd4bf" stroke-width="1.5" opacity="0.55"/>
+<path d="M700,200 L742,282 L742,300 L700,300 Z" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+<g fill="#f59e0b"><circle cx="742" cy="282" r="5"/><circle cx="700" cy="200" r="4"/><circle cx="800" cy="240" r="4"/><circle cx="940" cy="120" r="4"/></g>
+<g stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 4" fill="none"><path d="M470,165 L640,150"/><path d="M742,282 L800,240"/><path d="M800,240 L940,120"/></g>
+</g>
+<!-- container ship, bottom right -->
+<g>
+<path d="M880,300 L1140,300 L1110,328 L910,328 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/>
+<g><rect x="920" y="276" width="52" height="24" rx="2" fill="#b45309"/><rect x="976" y="276" width="52" height="24" rx="2" fill="#0e7490"/><rect x="1032" y="276" width="52" height="24" rx="2" fill="#166534"/><rect x="948" y="252" width="52" height="24" rx="2" fill="#9d174d"/><rect x="1004" y="252" width="52" height="24" rx="2" fill="#b45309"/></g>
+<rect x="1090" y="252" width="8" height="48" fill="#475569"/>
+</g>
+</svg>
+
+<div class="wrap">
+<h1>英伟达的东南亚迷踪</h1>
+<div class="sub">黄乐、Megaspeed 与芯片走私链条调查<br>
+基于公开资料的调查整理：官方文件、法庭记录、主流媒体调查与上市公司公告。内容截至 2026 年 12 月 8 日。</div>
+</div>
+</header>
+<!-- AdSense slot: header — paste ad code here after approval -->
+<div class="ad-slot">广告位</div>
+<nav><div class="wrap">
+<a href="../">English</a><a href="../fr/">Français</a>
+<a href="#conclusion">结论先行</a>
+<a href="#bio">发家轨迹</a>
+<a href="#network">商业网络</a>
+<a href="#intersect">各线交汇</a>
+<a href="#money">资金链</a>
+<a href="#gpu-chain">英伟达的卡链条</a>
+<a href="#people">人物</a>
+<a href="#rumours">传闻与花边</a>
+<a href="#timeline">时间脉络</a>
+<a href="#route">走私链条</a>
+<a href="#cases">执法案例</a>
+<a href="#verified">证实与未证实</a>
+<a href="#sources">来源清单</a>
+</div></nav>
+<div class="wrap">
+
+<section id="conclusion">
+<h2>结论先行</h2>
+<p class="secnote">先说最重要的三句话，下面所有章节都是这三句话的展开与证据。</p>
+<div class="callout">
+<p><b>1. 黄乐就是 Alice Huang。</b> <span class="badge b-verified">已证实</span><br>
+新加坡内政部 2026 年 11 月 12 日官方声明明确写道：“Alice Huang (otherwise known as Huang Le)”。她是湖南人、香港居民，前 Megaspeed 首席执行官、主席与关键控制人之一。Max Fisher 视频（2026-12-04）点名的 Alice Huang 与“黄乐”是同一人。</p>
+<p><b>2. 最强的一条链，是浪潮美国子公司 Aivres 经 Megaspeed 与马来西亚 Speedmatrix 中转。</b> <span class="badge b-allegation">指控调查中</span><br>
+《金融时报》2026 年 11 月 21 日调查称，该网络通过浪潮美国子公司 Aivres 拿货、经 Megaspeed / 马来西亚子公司 Speedmatrix 中转，2024 年 12 月至 2025 年 12 月自 Aivres 进口申报约 46 亿美元。注意：这是海关申报进口额，不是已证实的走私额。</p>
+<p><b>3. 美国司法部 2026 年 12 月 8 日的追加起诉书，没有点名黄乐，也没有指控她。</b> <span class="badge b-verified">已证实</span><br>
+起诉书称 Shuwei “Sam” Shao“代表 Megaspeed”与超微联合创始人 Wally Liaw 等人把含 Nvidia 芯片的服务器转运中国，订单约 25 亿美元、其中至少 5.1 亿美元被指转运中国。但起诉书未以姓名点名黄乐、未指控她有罪；对 Megaspeed 与黄乐本人的刑事调查仍在进行中。新加坡方面则认定证据不足以起诉她虚假申报罪。</p>
+</div>
+<div class="kv">
+<div><b>最强链条（FT 调查口径）</b><span>Aivres 拿货 → Megaspeed → 马来西亚 Speedmatrix → 中国</span></div>
+<div><b>最大刑事指控（DOJ 起诉书）</b><span>订单约 25 亿美元，其中至少 5.1 亿美元被指转运中国</span></div>
+<div><b>主流模式（非“蚂蚁搬家”）</b><span>工业级整机转运 + 远程租算力；未找到行李夹带大规模运高端 AI 服务器的公开案例</span></div>
+</div>
+<p class="small">证据分级说明：本页每个关键事实都标注 <span class="badge b-verified">已证实</span>（官方文件或主流媒体多方印证）、<span class="badge b-allegation">指控调查中</span>（有调查或起诉，但未定罪、未结案）或 <span class="badge b-unverified">未证实</span>（单一信源、媒体说法或已被官方否认）。指控不等于定罪。不同来源、不同口径的金额数字分开标注，不相加。</p>
+</section>
+
+<section id="bio">
+<h2>人物与发家轨迹：黄乐是怎样起来的</h2>
+<p class="secnote">以下按《纽约时报》四篇调查报道（11/11 人物篇、11/23 军工篇、11/25 发迹史篇、12/7 丈夫康伟篇）与路透社人物稿整理；其中含大量美方官员的指控与媒体说法，中方已否认间谍指控，黄乐、康伟均未回应——看脉络，别当铁案。</p>
+
+<h3>一、起点：军工大院的女儿（1982 年—2000 年代）</h3>
+<ul>
+<li>1982 年生于<b>湖南湘潭楠竹山镇“爱国五村”</b>，一排四层黄楼。父亲黄国斌（音）在<b>国营 282 厂</b>当文员——该厂隶属兵器工业集团旗下的江南工业集团，造手榴弹到导弹陀螺仪零件，全镇生活都围着它转。家离毛泽东出生地约 20 分钟车程。 <span class="badge b-allegation">媒体调查</span></li>
+<li>读厂里子弟学校，居委会干部说她成绩不错但不是尖子；后来读了湘潭一所<b>护理学校</b>。2000 年代中期国企下岗潮，年轻人外流，她也走了。 <span class="badge b-allegation">媒体调查</span></li>
+<li>村民对她家议论纷纷，但没人能指出她家到底是哪套房；母亲背景地方官员说法不一。记者去采访后被警方带走问话——早年痕迹至今模糊。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+
+<h3>二、洗白履历：从护士到传媒金领（20 多岁—2006 年）</h3>
+<ul>
+<li>在线简历与前同学证实：她在中国<b>国家级广电机构的旗舰频道做了四年记者/工作</b>。湖南卫视方面称无其任职记录，存疑。 <span class="badge b-unverified">未证实</span></li>
+<li>2006 年去<b>香港浸会大学读传媒管理硕士</b>（课程刚开设）。同学回忆：别人穿牛仔裤 T 恤，她常穿名牌、经常翘课，大家怀疑她在内地的关系网保住了学籍。一个前教授说，这类内地学生“往往有教育以外的目的”。 <span class="badge b-allegation">媒体调查</span></li>
+<li>之后履历跳到<b>汇丰私人银行、中信证券</b>（国资背景投行）——从军工小镇到顶级金融圈，这段跃迁是关键跳板，但中间怎么接上的，报道没给细节。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+
+<h3>三、第一桶金与政商入口：高尔夫球场里的公司（2010—2014 年）</h3>
+<ul>
+<li>2010 年，她和姐姐<b>黄瑜</b>用<b>北京北湖九号会员制高尔夫球场</b>里一栋楼的地址注册了一家“体育休闲俱乐部”公司，退休父亲黄国斌挂监事。这球场是官员和攀附者的聚集地——餐厅有鱼翅、厨师出自国宾馆，还有高官因在这里接受 50 多次免费打球被处分。 <span class="badge b-allegation">媒体调查</span></li>
+<li>公司业务不明，<b>2012 年收入仅约 4500 美元</b>。2014 年她把股份转给姐姐——“转给姐姐”这个动作她后来反复用（2017 年核心控股公司股权也转给姐姐），像是在一步步洗掉痕迹。 <span class="badge b-allegation">媒体调查</span></li>
+<li>同期她通过<b>加勒比海空壳公司</b>在一家中国医疗器械商上市前入股，同批投资人里有<b>前副总理刘鹤之子创的基金</b>——这是她政商层级的硬指标。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+
+<h3>四、真正的引擎：搭上康伟（2015—2022 年）</h3>
+<ul>
+<li><b>康伟</b>：1975 年生于上海南市区普通家庭，上海交大经济学，<b>32 岁做到中海油系公募基金最年轻总经理</b>，号称顶尖策略分析师。2010 年创立私募<b>和熙资本</b>，钱来自高净值客户、中信/平安证券、地方政府。早期成名案例是<b>世纪华通</b>。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>2015 年 11 月黄乐加入和熙任副总</b>，两人对外以夫妻相称（是否合法结婚未知，有两个代孕所生的孩子）。分工很清楚：<b>黄乐负责官员和英伟达的人脉，康伟负责想项目、搞钱</b>。 <span class="badge b-allegation">媒体调查</span></li>
+<li>康伟 2018 年接盘了<b>斐讯</b>——100 万人被骗近 125 亿的集资骗局，他被当地国资请去“接管”，安静听完投资者哭诉一言不发，最后全身而退，自己转身做数据中心。 <span class="badge b-allegation">媒体调查</span></li>
+<li>康伟在<b>松江</b>搭上区委领导<b>陈宇剑</b>（后升上海市副市长，2026 年 6 月被查），十多家关联公司注册在松江。到 2020—2024 年鼎盛期，两人关联<b>800 多家公司、注册资本合计约 21 亿美元</b>，WireScreen 估康伟身家约<b>9000 万美元</b>；但纸面上他几乎无资产——用至少 <b>9 名白手套代持</b>（包括黄瑜），2025 年有代持人因隐瞒他的控制权被罚。<b>2026 年初康伟被中国警方拘留</b>。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+
+<h3>五、算力变现：从 G60 高速到英伟达核心圈（2020—2023 年）</h3>
+<ul>
+<li>她家乡楠竹山紧邻 <b>G60 高速</b>，往东北 1200 公里直通上海松江——她就是沿这条公路布局算力的。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>2020 年</b>两人拿下腾讯在上海的 AI 计算中心项目；疫情期间在地方政府支持下搞<b>长三角 AI 先进计算中心</b>，配英伟达芯片出租算力，配套公司就是<b>世纪利通</b>。报道称芯片流向中航工业等军工承包商和一个解放军关联 AI 实验室。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>2023 年 3 月</b>，她用 BVI 空壳公司收购游戏公司第七大道的新加坡子公司，改名 <b>Megaspeed</b>；股权变更<b>四天后</b>就拿到英伟达云合作伙伴资质——从此有了采购抢手芯片的管道。 <span class="badge b-verified">已证实</span></li>
+<li><b>2022 年英伟达销售团队把她介绍给阿里巴巴</b>；此后她向投资者兜售“与黄仁勋有私人交情、能搞到卡”，Megaspeed 最终拿到<b>超 40 亿美元</b>英伟达先进硬件（媒体口径）。2024 年台北展会上她当众说“我打赌能把杰森叫来”，黄仁勋真就现身——这层关系是她最好的销售名片。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+
+<h3>六、崩塌（2026 年）</h3>
+<ul>
+<li>美方指她自 2025 年春起与国安部官员接触（中方否认），叠加婚外情曝光——黄仁勋 11 月 12 日辞 CEO、11 天后复职，12 月 3 日参议院受质询。她本人因涉嫌走私禁运芯片在美受查；新加坡 2025 年曾因虚假进口申报调查限制她出境（后因证据不足结束对她的个人调查，Megaspeed 仍在查中）。康伟被拘、陈宇剑被查，这张网正在收。 <span class="badge b-allegation">指控调查中</span></li>
+</ul>
+
+<div class="keybox">
+<p><b>一句话总结她的发家逻辑：</b>军工家庭给了她体制内轨道的起点，传媒/金融履历完成身份洗白，高尔夫球场和地方政府给了政商入口，康伟提供金融发动机，最后押注英伟达芯片这一“时代红利”完成惊险一跃——每一步都踩在中国政商关系的灰色地带，也每一步都留下了“转给姐姐”“白手套”的痕迹。</p>
+</div>
+</section>
+<section id="timeline-longteng">
+<h2>两条算力线：上海珑睿与世纪珑腾</h2>
+<p class="secnote">以下数字来自深交所/上交所公告原文与公开媒体报道，股权数字是硬事实；“谁实际控制、私人关系如何影响交易”仍是媒体推断。</p>
+<div class="tl-grid">
+<div class="tl-col tl-blue">
+<h3>蓝线：上海珑睿 —— “买进来，一年后转手卖出去”</h3>
+<div class="tl-item"><b>2019 年</b><p>飞叶投资 + 松江国资（良辰投资）合资设立上海珑睿，腾讯长三角超算中心主体，总投资 450 亿。</p></div>
+<div class="tl-item"><b>2020 年</b><p>世纪华通发 40 亿可转债收购并增资，取得 <b>78.6%</b>，第七大道同步入股。</p></div>
+<div class="tl-item"><b>2021 年 3 月</b><p>世纪华通 + 吉六零 + 第七大道把 <b>50.10%</b> 作价 <b>40 亿</b>转让普洛斯；100% 估值 <b>119.84 亿</b>（比投资估值 104 亿高 15.84 亿）；第七大道让出 1.73% 拿走 <b>2.07 亿</b>；世纪华通降到 49.9%，不再控制。</p></div>
+<div class="tl-item"><b>2021 年 4 月</b><p>开曼设 GLP THOR FUND I 平台基金：世纪华通 LP 49.90% / 普洛斯 50.10%，不再并表、减少商誉 54.4 亿。</p></div>
+<div class="tl-item"><b>分项对价（公告原文）</b><p>世纪华通 31.06% → 37.22 亿（其中 17.18 亿现金 + 20.04 亿债务减少）、吉六零 17.31% → 20.74 亿、第七大道 1.73% → 2.07 亿。</p></div>
+<div class="tl-item"><b>2022 年 12 月 ⚠️ 值得注意的坑</b><p>世纪华通自己发风险提示：为上海数据中心项目担保本金约 <b>21.95 亿</b>、担保额不超 27 亿；普洛斯在协议里有优先分配和退出权，项目没达标可要求处置股权或推动 IPO。<b>卖掉控制权，但债务担保还挂在上市公司身上</b>——资产出了表、风险没出干净。</p></div>
+</div>
+<div class="tl-col tl-orange">
+<h3>橙线：世纪珑腾 —— “留下来做运营的那条线”</h3>
+<div class="tl-item"><b>2021 年</b><p>世纪珑腾成立（利通电子 2023 公告原文确认）：浙江世纪华通企业管理 <b>63%</b> / 无锡飞叶 <b>27%</b> / 上海松江创投 <b>10%</b>。</p></div>
+<div class="tl-item"><b>2022 年 11 月</b><p>公告拟投 <b>82 亿</b>建芜湖珑腾智算产业园。实际主体芜湖世纪珑腾：上海珑腾 80% / 飞叶 20%；后几经腾挪落到<b>上海韵禧（黄乐曾参股）+ 中植系上海丹佳</b>。</p></div>
+<div class="tl-item"><b>2023 年 6 月</b><p><b>利通电子增资 4.5 亿</b>入股世纪利通：利通 <b>90%</b> / 世纪珑腾 <b>10%</b>；部署在腾讯长三角超算中心 + 深圳弈峰数据中心。</p></div>
+<div class="tl-item"><b>2023 年 12 月</b><p>利通再收购世纪利通 5.1%，升至 <b>95.1%</b>；此后陆续收购，现利通电子 100% 持股。</p></div>
+<div class="tl-item"><b>这条线才是跟利通电子直接相关的</b><p>世纪珑腾是世纪利通的原股东和引流方，把利通电子带进算力赛道。</p></div>
+</div>
+</div>
+<div class="tl-col tl-grey" style="margin-top:16px">
+<h3>灰线：收尾与切割</h3>
+<ul>
+<li><b>2025 年 9 月</b>：上海韵禧更名“上海珑腾智算数据集团”，经营范围从投资咨询改成大数据/算力——那张网把名字都换成了算力。</li>
+<li><b>2026 年 1 月</b>：黄瑜（黄乐姐姐）退出珑腾智算 51% 股权，由上海零一象限承接——继续“转给姐姐再退出”的老套路。</li>
+<li><b>2026 年 11 月 10 日</b>：风波爆发第三天，世纪珑腾公众号更名、内容清空，世纪华通紧急撇清。</li>
+</ul>
+</div>
+<h3>三条线看下来的核心洞察</h3>
+<ol>
+<li><b>飞叶（和熙系）在两条线里都在场</b>：上海珑睿的设立方之一、世纪珑腾的 27% 股东、芜湖主体的 20% 股东——它是贯穿两条线的那根线，背后是康伟。</li>
+<li><b>两条线分工明确</b>：上海珑睿是“资本运作线”——上市公司出钱、和熙系出项目、普洛斯接盘，最后上市公司留 49.9% 但丢控制权；世纪珑腾是“运营线”——留下来实际做数据中心，然后把利通电子这家上市公司拉进来当出资方。</li>
+<li><b>风险承接的层级很清楚</b>：上市公司（世纪华通、利通电子）出钱出信用出担保，和熙—飞叶出项目和关系，普洛斯做财务接盘方，黄乐家族通过韵禧/珑腾在旁边承接芜湖这类主体。<b>赚的时候大家分，出事的时候担保留在上市公司报表里</b>。</li>
+</ol>
+</section>
+
+<section id="network">
+<h2>商业网络：这张网是怎么织起来的</h2>
+<p class="secnote">下图依据公开报道与上市公司公告绘制。红色实线 = 亲属关系；蓝色实线 = 控股/参股（标百分比）；绿色虚线 = 任职；橙色点线 = 合作 / 供货 / 资金。亲属关系表述各家略有出入，虚线/点线关系为媒体说法或合作关系，非股权事实。</p>
+<div class="graph-wrap">
+<svg viewBox="0 0 1080 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="黄乐商业网络关系图">
+<style>
+.nd{font-family:inherit}
+.nd rect{stroke-width:1.5}
+.nd .nm{font-size:14px;font-weight:700;fill:#111827;text-anchor:middle}
+.nd .sb{font-size:11px;fill:#4b5563;text-anchor:middle}
+.el{font-size:11.5px;fill:#374151;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+.p{fill:#fef3c7;stroke:#d97706}
+.c{fill:#dbeafe;stroke:#2563eb}
+.g{fill:#dcfce7;stroke:#16a34a}
+.x{fill:#ede9fe;stroke:#7c3aed}
+.core rect{stroke-width:3}
+</style>
+<!-- edges -->
+<g fill="none" stroke-width="1.8">
+<!-- 亲属 red -->
+<line x1="110" y1="104" x2="110" y2="186" stroke="#dc2626"/>
+<line x1="190" y1="80" x2="240" y2="80" stroke="#dc2626"/>
+<!-- 任职 green dashed -->
+<line x1="190" y1="104" x2="240" y2="186" stroke="#16a34a" stroke-dasharray="6 4"/>
+<line x1="320" y1="104" x2="320" y2="186" stroke="#16a34a" stroke-dasharray="6 4"/>
+<path d="M30,80 L15,80 L15,610 L240,610" stroke="#16a34a" stroke-dasharray="6 4"/>
+<!-- 控股/参股 blue -->
+<line x1="400" y1="210" x2="460" y2="169" stroke="#2563eb"/>
+<line x1="600" y1="169" x2="710" y2="286" stroke="#2563eb"/>
+<line x1="540" y1="169" x2="770" y2="436" stroke="#2563eb"/>
+<line x1="770" y1="104" x2="770" y2="286" stroke="#2563eb"/>
+<path d="M850,80 L870,80 L870,436 L850,436" stroke="#2563eb"/>
+<line x1="690" y1="460" x2="620" y2="460" stroke="#2563eb"/>
+<line x1="400" y1="460" x2="460" y2="460" stroke="#2563eb"/>
+<line x1="850" y1="310" x2="880" y2="310" stroke="#2563eb"/>
+<path d="M470,334 L470,360 L440,360 L440,586 L400,586" stroke="#2563eb"/>
+<path d="M460,310 L210,310 L210,104 L190,104" stroke="#2563eb"/>
+<line x1="620" y1="310" x2="690" y2="310" stroke="#2563eb"/>
+<line x1="710" y1="104" x2="620" y2="286" stroke="#2563eb"/>
+<path d="M190,210 L190,760 L860,760 L860,484" stroke="#2563eb"/>
+<line x1="850" y1="460" x2="880" y2="460" stroke="#2563eb"/>
+<!-- 合作/供货/资金 orange dotted -->
+<line x1="540" y1="484" x2="540" y2="586" stroke="#ea580c" stroke-dasharray="2 4"/>
+<line x1="620" y1="484" x2="690" y2="586" stroke="#ea580c" stroke-dasharray="2 4"/>
+<path d="M580,484 L580,545 L1010,545 L1010,676 L960,676" stroke="#ea580c" stroke-dasharray="2 4"/>
+<line x1="400" y1="610" x2="460" y2="610" stroke="#ea580c" stroke-dasharray="2 4"/>
+</g>
+<!-- edge labels -->
+<g class="el">
+<text x="116" y="150">姐妹</text>
+<text x="192" y="72">夫妻相称</text>
+<text x="192" y="150">2015 任副总</text>
+<text x="326" y="150">创始人</text>
+<text x="404" y="176">同一资本系</text>
+<text x="606" y="226">2019 合资设立</text>
+<text x="620" y="300">持股 27%</text>
+<text x="776" y="200">2020 收 78.6%</text>
+<text x="876" y="260">持股 63%</text>
+<text x="628" y="452">原全资母公司</text>
+<text x="404" y="452">90%→100%</text>
+<text x="852" y="302">50.10% / 40亿</text>
+<text x="446" y="480">2023/3 剥离子公司</text>
+<text x="300" y="300">2019 10亿收购游戏资产</text>
+<text x="622" y="300">2020 入股</text>
+<text x="700" y="200">持股 5.35%</text>
+<text x="520" y="752">曾参股；2026/1 退出 51%</text>
+<text x="856" y="452">芜湖主体腾挪</text>
+<text x="546" y="540">DGX 经销商 + Preferred</text>
+<text x="640" y="540">部署/出租算力</text>
+<text x="700" y="537">5700万美元融资租赁</text>
+<text x="404" y="602">NCP 资质 2023/3</text>
+<text x="22" y="350">2023/3 控股</text>
+</g>
+<!-- nodes -->
+<g class="nd">
+<g class="p core"><rect x="30" y="56" width="160" height="48" rx="8"/><text class="nm" x="110" y="76">黄乐 / Alice Huang</text><text class="sb" x="110" y="94">核心人物</text></g>
+<g class="p"><rect x="30" y="186" width="160" height="48" rx="8"/><text class="nm" x="110" y="206">黄瑜</text><text class="sb" x="110" y="224">姐姐</text></g>
+<g class="p"><rect x="240" y="56" width="160" height="48" rx="8"/><text class="nm" x="320" y="76">康伟</text><text class="sb" x="320" y="94">和熙创始人</text></g>
+<g class="c"><rect x="240" y="186" width="160" height="48" rx="8"/><text class="nm" x="320" y="206">和熙资本</text><text class="sb" x="320" y="224">私募基金</text></g>
+<g class="c"><rect x="460" y="121" width="160" height="48" rx="8"/><text class="nm" x="540" y="141">飞叶投资</text><text class="sb" x="540" y="159">资本系</text></g>
+<g class="c"><rect x="690" y="56" width="160" height="48" rx="8"/><text class="nm" x="770" y="76">世纪华通</text><text class="sb" x="770" y="94">A股 002602</text></g>
+<g class="c"><rect x="460" y="286" width="160" height="48" rx="8"/><text class="nm" x="540" y="306">第七大道</text><text class="sb" x="540" y="324">港股 00797</text></g>
+<g class="g"><rect x="690" y="286" width="160" height="48" rx="8"/><text class="nm" x="770" y="306">上海珑睿</text><text class="sb" x="770" y="324">超算中心主体</text></g>
+<g class="c"><rect x="880" y="286" width="160" height="48" rx="8"/><text class="nm" x="960" y="306">普洛斯 GLP</text><text class="sb" x="960" y="324">财务接盘方</text></g>
+<g class="g"><rect x="690" y="436" width="160" height="48" rx="8"/><text class="nm" x="770" y="456">世纪珑腾</text><text class="sb" x="770" y="474">运营线</text></g>
+<g class="g"><rect x="460" y="436" width="160" height="48" rx="8"/><text class="nm" x="540" y="456">世纪利通</text><text class="sb" x="540" y="474">拿卡主体</text></g>
+<g class="g"><rect x="240" y="436" width="160" height="48" rx="8"/><text class="nm" x="320" y="456">利通电子</text><text class="sb" x="320" y="474">A股 603629</text></g>
+<g class="g"><rect x="240" y="586" width="160" height="48" rx="8"/><text class="nm" x="320" y="606">Megaspeed</text><text class="sb" x="320" y="624">新加坡云服务商</text></g>
+<g class="x"><rect x="460" y="586" width="160" height="48" rx="8"/><text class="nm" x="540" y="606">英伟达 NVIDIA</text><text class="sb" x="540" y="624">芯片方</text></g>
+<g class="x"><rect x="690" y="586" width="160" height="48" rx="8"/><text class="nm" x="770" y="606">腾讯长三角超算中心</text><text class="sb" x="770" y="624">数据中心</text></g>
+<g class="g"><rect x="880" y="436" width="160" height="48" rx="8"/><text class="nm" x="960" y="456">上海韵禧 / 珑腾智算</text><text class="sb" x="960" y="474">芜湖主体</text></g>
+<g class="x"><rect x="880" y="676" width="160" height="48" rx="8"/><text class="nm" x="960" y="696">中航工业</text><text class="sb" x="960" y="714">融资方</text></g>
+</g>
+</svg>
+</div>
+<div class="legend">
+<span><i class="sw sw-red"></i>亲属</span>
+<span><i class="sw"></i>控股 / 参股</span>
+<span><i class="sw sw-green"></i>任职</span>
+<span><i class="sw sw-orange"></i>合作 / 供货 / 资金</span>
+<span>黄色节点 = 人物；蓝色节点 = 资本/游戏公司；绿色节点 = 算力线公司；紫色节点 = 外部机构</span>
+</div>
+<p class="small">手机上查看：图可左右滑动。节点位置按“人 → 资本 → 游戏/算力公司 → 芯片与数据中心”排列，黄乐在左上，英伟达与数据中心在底部。</p>
+
+<h3>核心链条（图下面一句话讲清）</h3>
+<p>这张网的核心链条是：<b>黄乐 + 康伟</b>（人）→ <b>和熙—飞叶资本系</b>（钱）→ <b>第七大道</b>（游戏壳，2019 年套现 10 亿、2023 年交出 Megaspeed 的壳）与<b>世纪珑腾 / 上海珑睿</b>（算力线）→ <b>世纪利通</b>（拿英伟达 Preferred 资质、手里有卡的主体）→ <b>利通电子</b>（上市公司出钱）→ <b>英伟达</b>（所有线变现的关键）与<b>腾讯长三角超算中心</b>（落地机房）。海外一头是 <b>Megaspeed</b>（新加坡云服务商，拿 NCP 资质采购芯片），国内一头是<b>世纪利通</b>（拿 Preferred 资质出租算力）——两头都是同一张网的棋子，中间由<b>松江</b>（地理）与<b>和熙—飞叶</b>（资金）串起来。</p>
+
+<h3>世纪利通：真正的“拿卡主体”</h3>
+<p><b>上海世纪利通数据服务有限公司</b>，2023 年 6 月 1 日成立，注册在松江，最初是世纪珑腾的全资子公司，注册资本 5000 万。利通电子 2023 年 6 月增资 4.5 亿拿下 90%，世纪珑腾留 10%；同年 12 月再买 5.1% 到 95.1%；此后陆续收购，现利通电子 100% 持股。法定代表人现在是史旭平（成立时是李佳）。 <span class="badge b-verified">已证实</span></p>
+<p>它是真正的“拿卡主体”——<b>英伟达 DGX 官方经销商 + Preferred 优选级云合作伙伴</b>，GPU 采购配额比普通渠道多约 30%，H100/B100/GB200 优先拿货；利通电子对外宣传的 3.8 万 P 算力、100% 出租率，都装在这个壳里。最初落地的两个机房：上海松江腾讯长三角人工智能超算中心、深圳光明弈峰 5G 大数据中心。 <span class="badge b-allegation">公司宣传口径</span></p>
+<p>黄乐这条线怎么接上的，关键在<b>世纪珑腾</b>：浙江世纪华通 63% / 无锡飞叶 27% / 上海松江创业投资 10%（国资）。无锡飞叶属于“和熙—飞叶”资本系，核心是上海和熙投资，创始人是康伟，黄乐自 2015 年起在该公司任副总，两人对外以夫妻相称。多家外媒（路透、WSJ、The Information）的企业登记调查指向：世纪利通、世纪珑腾、世纪华通这一串，都连着黄乐的姐姐黄瑜和康伟。各家对亲属关系的表述略有出入（有说姐妹、有说配偶），但指向同一个家族网络。 <span class="badge b-allegation">媒体调查</span></p>
+
+<h3>利通电子（603629）：这只票为什么卷进来</h3>
+<p>利通电子 1980 年起家的宜兴老厂，主业原本是液晶电视精密金属结构件，2018 年上交所主板上市。2023 年 6 月增资 4.5 亿控股世纪利通，切入 AI 算力租赁，现为“精密制造 + AI 算力”双主业。2026 年前三季度营收 32.28 亿（+31.1%）、归母净利 9.71 亿（+349.4%）、扣非净利 9.16 亿（+536.8%）、经营现金流 23.12 亿（+193.9%），Q3 单季净利 2.68 亿（+62.6%）；算力规模约 3.8 万 P（自有 1.6 万 + 合作转租 2.2 万），公司称出租率 100%、算力业务毛利率约 49–60%。客户覆盖腾讯、阿里、商汤，传有腾讯云 50 亿 3 年框架，在手订单超 63 亿、排到 2030 年后；8 月抛出 50 亿定增（40 亿建宁夏中卫智算中心，总投 59 亿）。12 月 8 日股价 64.52 元（+2.59%），总市值 236.6 亿，PE(TTM) 约 22.6、市净率 8.5，年内 +246%，但从 52 周高点 171.59 已腰斩六成。 <span class="badge b-allegation">公司公告与市场数据</span></p>
+<p>风险面：6 月从“暴涨 8 倍”到 8 个交易日多次跌停，主力累计净流出 30.66 亿；Q1 资产负债率 75.1%、有息负债率 45.8%；Q3 单季经营现金流转负（每股 -0.71 元、净利润现金含量 -97%）；2021 年证监会曾对涉嫌操纵利通电子股价的账户立案调查。利通电子 11 月 18 日在上证 e 互动回应“与黄乐相关方密切关系、是英伟达 GPU 最大黑市交易方是否属实”时称“相关报道不属实，算力资源均通过合法合规商业渠道获取，供应链稳定”，当天股价涨停。 <span class="badge b-verified">已证实</span></p>
+<p>舆论面：X 上几乎无深度讨论，只有几个小号发“尾盘布局、止损 6%”的打板信息；梦四维公众号没专门写过利通电子，只有一篇蹭名的盘前推演文（8/17）把它列在热搜前 10，归为“算力硬件、存储”主线；股吧是典型短线情绪盘（“生命线 68.59”“放量站稳 72 上方空间打开”），分歧很大。综合来看，它是“业绩兑现的算力租赁龙头”和“高杠杆高波动的题材股”的合成体，两面都真——适合读懂筹码的人做博弈，不适合当“算力长牛”拿着不动。</p>
+<p class="small">以上利通电子基本面来自 2026-12-09 的合编《黄乐·利通电子·算力链深挖合集》（公开资料整理），未经逐项核实；个股内容不构成投资建议。</p>
+</section>
+<section id="intersect">
+<h2>各条线如何交集交汇</h2>
+<p class="secnote">游戏线、算力线、金融线、政商线、芯片线不是五件分开的事，它们在六个点上交汇。下面先讲五条线，再讲六个交汇点。</p>
+<h3>五条线</h3>
+<ul>
+<li><b>游戏线</b>：第七大道（《弹弹堂》《神曲》）→ 搜狐畅游收购 → 2015 年 2.05 亿美元回购 → 2018 年港股上市 → 2019 年 10 亿卖游戏资产 → 2023 年卖出 Megaspeed 的壳。</li>
+<li><b>算力线</b>：上海珑睿（资本运作）与世纪珑腾（运营）两条并行 → 世纪利通（拿卡主体）→ 利通电子（上市公司出资）→ 腾讯长三角超算中心与深圳弈峰机房落地。</li>
+<li><b>金融线</b>：和熙资本（康伟 2010 年创立）→ 飞叶投资 → 世纪华通定增、珑睿设立、珑腾持股、芜湖项目；钱来自高净值客户、中信/平安证券、地方政府。</li>
+<li><b>政商线</b>：北湖九号高尔夫球场（2010 年注册公司）→ 松江区委领导陈宇剑 → 地方政府支持的长三角 AI 先进计算中心 → 松江十多家关联公司注册地。</li>
+<li><b>芯片线</b>：英伟达 Preferred 资质（世纪利通）与 NCP 资质（Megaspeed）→ Aivres 拿货 → Megaspeed / Speedmatrix 中转 → 中国；以及远程租算力。</li>
+</ul>
+<h3>六个交汇点</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:130px">交汇点</th><th>交汇了什么</th></tr>
+<tr><td><b>人：黄乐与康伟</b></td><td>总交汇点。两人一个管人脉（官员、英伟达），一个管钱和项目；2015 年 11 月黄乐加入和熙任副总后分工成型。黄瑜是股权腾挪的交汇点——多次承接股权再退出（2014 年北湖九号公司股份、2017 年核心控股公司股权、2026 年 1 月退出珑腾智算 51% 股权）。</td></tr>
+<tr><td><b>公司枢纽：第七大道</b></td><td>游戏与算力的交汇点。2019 年卖游戏资产套现 10 亿，2023 年卖出 Megaspeed 的壳；同一家公司既是游戏生意的出口，也是算力生意的入口。</td></tr>
+<tr><td><b>公司枢纽：世纪珑腾</b></td><td>世纪华通、飞叶、利通电子三方的交汇点：华通 63%、飞叶 27%、松江创投 10%；2023 年与利通电子合资设立世纪利通，把利通电子带进算力赛道。</td></tr>
+<tr><td><b>地点：上海松江</b></td><td>地理交汇点。G60 沿线、长三角超算中心、十多家关联公司注册地；康伟搭上区委领导陈宇剑，算力版图沿 G60 高速从楠竹山铺到松江。</td></tr>
+<tr><td><b>资金：和熙—飞叶资本系</b></td><td>资金交汇点，贯穿游戏收购、珑睿设立、珑腾持股、芜湖项目；世纪华通、第七大道、珑睿、珑腾的钱都经这条线进出。</td></tr>
+<tr><td><b>芯片：英伟达</b></td><td>所有线的共同交汇点。Preferred 资质（世纪利通）与 NCP 资质（Megaspeed）是各条线变现的关键——没有拿卡渠道，游戏壳、算力园、上市公司出资都转不起来。</td></tr>
+</table></div>
+<h3>两个关键时间交汇</h3>
+<ul>
+<li><b>2023 年 3 月与 2023 年 6 月</b>：3 月 Megaspeed 成立（海外拿卡线落地），6 月世纪利通成立（国内出租线落地）——两条线同时落地。</li>
+<li><b>2026 年 11 月</b>：风波爆发，所有线同时收束——调查、实体清单、股价腰斩、公众号更名清空、紧急切割。</li>
+</ul>
+</section>
+
+<section id="money">
+<h2>资金链：钱是怎么流的</h2>
+<p class="secnote">按时间顺序，金额全部按资料里的口径写，不同口径的数字不相加。抵押融资的金额是资产估值，不等于新增采购。</p>
+<div class="illo">
+<svg viewBox="0 0 980 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Money-flow diagram">
+<defs><marker id="arw" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/></marker></defs>
+<g font-family="inherit" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">
+<rect x="20" y="40" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="110" y="67">投资者与银行</text><text x="110" y="88" font-size="12" font-weight="400" fill="#4b5563">高净值客户 · 地方政府</text>
+<rect x="270" y="40" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/><text x="360" y="67">上市公司</text><text x="360" y="88" font-size="12" font-weight="400" fill="#4b5563">世纪华通 · 利通电子</text>
+<rect x="520" y="40" width="180" height="64" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/><text x="610" y="67">算力运营方</text><text x="610" y="88" font-size="12" font-weight="400" fill="#4b5563">世纪利通 · Megaspeed</text>
+<rect x="770" y="40" width="180" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/><text x="860" y="67">英伟达硬件</text><text x="860" y="88" font-size="12" font-weight="400" fill="#4b5563">GPU · 服务器</text>
+</g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw)"><line x1="200" y1="72" x2="266" y2="72"/><line x1="450" y1="72" x2="516" y2="72"/><line x1="700" y1="72" x2="766" y2="72"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#arw)"><path d="M860,104 L860,150 L360,150 L360,108"/></g>
+<text x="610" y="142" font-family="inherit" font-size="13" fill="#92400e" text-anchor="middle">抵押融资回流：设备抵押 → 银行贷款 → 再投算力</text>
+</svg>
+
+</div>
+<p class="small">资金流向示意图：钱从投资者与银行出发，经上市公司进入算力运营方购买英伟达硬件，设备再抵押融资回流。</p>
+<div class="table-wrap"><table>
+<tr><th style="width:110px">时间</th><th>资金流向</th><th>口径 / 来源</th></tr>
+<tr><td>2010 年</td><td>黄乐与黄瑜在北湖九号高尔夫球场地址注册公司；2012 年收入仅约 4500 美元。同期通过加勒比空壳入股医疗器械商上市前股份。</td><td>媒体调查</td></tr>
+<tr><td>2010 年起</td><td>和熙资本的钱：高净值客户、中信/平安证券、地方政府。和熙 8 号基金 5300 万投永翀（底层资产是第七大道股权）。</td><td>媒体调查</td></tr>
+<tr><td>2017 年</td><td>世纪华通把杭州盛锋以 5 亿卖给宁波镜瑄（GP 九晋投资，LP 和熙）。</td><td>上市公司公告</td></tr>
+<tr><td>2019 年 8 月</td><td>第七大道 10 亿现金向黄乐全资的 Maple Vale 收购 Osmanthus（杭州盛锋等 12 家游戏公司），黄乐套现 10 亿；三年累计 4 亿利润对赌。</td><td>港交所公告</td></tr>
+<tr><td>2020 年</td><td>世纪华通发 40 亿可转债收购珑睿 78.6%。</td><td>深交所公告</td></tr>
+<tr><td>2021 年 3 月</td><td>珑睿 50.10% 作价 40 亿转给普洛斯。分项：世纪华通 37.22 亿、吉六零 20.74 亿、第七大道 2.07 亿。4 月开曼 GLP THOR FUND I 设立。</td><td>深交所公告</td></tr>
+<tr><td>2022 年 11 月</td><td>公告拟投 82 亿建芜湖珑腾智算产业园。</td><td>上市公司公告</td></tr>
+<tr><td>2022 年 12 月</td><td>世纪华通为上海数据中心项目担保本金约 21.95 亿，担保额不超 27 亿。</td><td>上市公司风险提示</td></tr>
+<tr><td>2023 年 6 月</td><td>利通电子 4.5 亿增资入股世纪利通 90%。</td><td>上市公司公告</td></tr>
+<tr><td>2023 年起</td><td>Megaspeed 累计采购至少 48 亿美元英伟达设备、约 13.6 万颗 GPU（过半是 Blackwell 系列）。</td><td>媒体调查口径</td></tr>
+<tr><td>2024 年 5–12 月</td><td>抵押融资线（路透 11/25，人民银行征信登记）：黄乐家族关联企业以 AI 设备抵押融资最多 764 台、申报 2.7 亿美元，另有 3100 万美元联网设备；世纪利通五笔租赁涉 512 台、申报 14.2 亿人民币；单笔 5700 万美元的 128 台由中航工业旗下机构融资租给世纪利通；芜湖 252 组 AI 模块抵押给平安银行贷 7000 万美元。</td><td>路透调查；路透声明无法证实服务器装的是被禁运芯片，金额是融资覆盖的资产估值</td></tr>
+<tr><td>2026 年 8 月</td><td>利通电子 50 亿定增（40 亿建宁夏中卫智算中心，总投 59 亿，号称 6 个月建成）。</td><td>上市公司公告</td></tr>
+</table></div>
+<h3>资金链的三个风险点</h3>
+<ol>
+<li><b>上市公司出钱出担保，资产出了表、风险没出干净</b>：世纪华通卖掉珑睿控制权后，21.95 亿担保本金仍挂在上市公司身上；利通电子的算力扩张同样靠上市公司信用背书。</li>
+<li><b>抵押融资的金额是资产估值，不等于新增采购</b>：路透自己声明，征信登记无法证实服务器里装的是被禁运芯片，也没显示设备何时、如何进入中国。</li>
+<li><b>扩张靠借钱和定增，资产负债率高</b>：利通电子 Q1 资产负债率 75.1%、有息负债率 45.8%；Q3 单季经营现金流转负（每股 -0.71 元、净利润现金含量 -97%）。</li>
+</ol>
+</section>
+
+<section id="gpu-chain">
+<h2>英伟达的卡链条：芯片是怎么从英伟达流到中国去的</h2>
+<p class="secnote">本节依据 2026-12-09 完成的供货链条深度调查报告（公开资料整理）。起诉书内容是“指控”不是定罪；金额按各自口径写，不同口径的数字不相加。</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a GPU chip, a server, a shipping container, a port crane and a cargo ship">
+<defs><marker id="arw2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#2563eb"/></marker></defs>
+<rect width="980" height="170" fill="#f8fafc"/>
+<g stroke="#38bdf8" stroke-width="3"><line x1="52" y1="60" x2="70" y2="60"/><line x1="52" y1="80" x2="70" y2="80"/><line x1="52" y1="100" x2="70" y2="100"/><line x1="130" y1="60" x2="148" y2="60"/><line x1="130" y1="80" x2="148" y2="80"/><line x1="130" y1="100" x2="148" y2="100"/><line x1="85" y1="32" x2="85" y2="50"/><line x1="115" y1="32" x2="115" y2="50"/><line x1="85" y1="110" x2="85" y2="128"/><line x1="115" y1="110" x2="115" y2="128"/></g>
+<rect x="70" y="50" width="60" height="60" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/><rect x="82" y="62" width="36" height="36" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="152" y1="80" x2="196" y2="80"/></g>
+<g><rect x="200" y="48" width="110" height="66" rx="6" fill="#111827" stroke="#334155" stroke-width="1.5"/><g fill="#1f2937"><rect x="210" y="58" width="90" height="12" rx="2"/><rect x="210" y="76" width="90" height="12" rx="2"/><rect x="210" y="94" width="90" height="12" rx="2"/></g><g fill="#22c55e"><circle cx="216" cy="64" r="2.5"/><circle cx="216" cy="82" r="2.5"/><circle cx="216" cy="100" r="2.5"/></g></g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="314" y1="80" x2="358" y2="80"/></g>
+<g><rect x="362" y="52" width="120" height="58" rx="4" fill="#b45309" stroke="#92400e" stroke-width="1.5"/><g stroke="#92400e" stroke-width="1.5"><line x1="392" y1="52" x2="392" y2="110"/><line x1="422" y1="52" x2="422" y2="110"/><line x1="452" y1="52" x2="452" y2="110"/></g></g>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="486" y1="80" x2="530" y2="80"/></g>
+<g stroke="#475569" stroke-width="5" fill="none"><path d="M560,130 L560,40 L660,40 L660,130"/><line x1="560" y1="40" x2="610" y2="80"/><line x1="660" y1="40" x2="610" y2="80"/></g>
+<rect x="585" y="80" width="50" height="26" rx="2" fill="#0e7490" stroke="#155e75"/>
+<g stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arw2)"><line x1="664" y1="80" x2="708" y2="80"/></g>
+<g><path d="M730,118 L940,118 L920,142 L750,142 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/><rect x="770" y="94" width="52" height="24" rx="2" fill="#b45309"/><rect x="826" y="94" width="52" height="24" rx="2" fill="#0e7490"/><rect x="798" y="70" width="52" height="24" rx="2" fill="#166534"/><rect x="884" y="70" width="8" height="48" fill="#475569"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none"><path d="M100,30 L880,30"/></g>
+<g fill="#ea580c"><circle cx="100" cy="30" r="4"/><circle cx="350" cy="30" r="4"/><circle cx="610" cy="30" r="4"/><circle cx="880" cy="30" r="4"/></g>
+</svg>
+
+</div>
+<p class="small">示意图：芯片从英伟达出发，经品牌 OEM 组装成服务器、装箱出海，经东南亚港口中转运往中国。</p>
+
+<h3>1. 正常链条：卡要过几道手才到最终客户</h3>
+<p>英伟达是<b>无晶圆厂设计方</b>，不自己造大多数芯片：晶圆代工是台积电和三星，先进封装是 CoWoS，组装/测试合作方包括鸿海、纬创等。它设计 GPU、HGX 基板参考设计、NVL72 整机柜和 DGX 整机系统，然后通过多通道网络出货——不存在唯一一条“英伟达→经销商→客户”的直线。</p>
+<div class="table-wrap"><table>
+<tr><th style="width:130px">环节</th><th>角色</th><th>代表企业</th></tr>
+<tr><td><b>英伟达</b></td><td>设计 GPU、HGX 基板、NVL 机柜参考设计、DGX 系统、网络与软件</td><td>英伟达</td></tr>
+<tr><td><b>品牌 OEM</b></td><td>围绕 HGX 基板做机箱、散热、供电、固件，以自有品牌卖整机并提供保修</td><td>戴尔、超微（SMCI）、HPE、联想、思科</td></tr>
+<tr><td><b>ODM（直接供货）</b></td><td>为超大规模客户直接设计、组装机柜，常绕过品牌 OEM；“ODM Direct”在服务器市场占最大份额</td><td>鸿海（Ingrasys）、广达云（QCT）、纬创、纬颖、英业达</td></tr>
+<tr><td><b>分销商 / 集成商</b></td><td>向中小集成商、企业客户分销整机或板卡；不在每一笔交易中都出现</td><td>各区域分销商</td></tr>
+<tr><td><b>云厂商 / NCP</b></td><td>买整机建数据中心出租算力；NCP（NVIDIA Cloud Partner）是英伟达合作伙伴网络中“主业是向最终用户提供基于英伟达产品的托管软件/云服务”的 AI 云厂商</td><td>CoreWeave、Lambda、Crusoe、Nebius；本案中的 Megaspeed</td></tr>
+<tr><td><b>最终客户</b></td><td>超大规模云厂商、企业、研究机构、AI 模型公司</td><td>Meta、微软、谷歌、xAI、OpenAI 等（按公开报道）</td></tr>
+</table></div>
+<p><b>NCP 资质的商业价值：</b>带来英伟达的公开背书和优先获得紧俏芯片的机会。2026 年 11 月起，东南亚云厂商若想获得 NCP 资格，现须加入 Fleet Intelligence 追踪计划（见第 6 节）。Megaspeed 在 2023 年 11 月向英伟达称阿里巴巴是其锚定客户后加入了英伟达云合作伙伴计划。注意：<b>“NCP 资格”不等于“英伟达直接供货”</b>——Megaspeed 是通过 Aivres 等 OEM 买服务器，不是直接从英伟达买裸芯片。 <span class="badge b-verified">已证实</span></p>
+<p class="small">监管背景：美国商务部 BIS 自 2022 年 10 月起对先进计算集成电路实施出口管制；2026 年 11 月 19 日新规又对向中国总部企业提供大规模远程算力的第三国数据中心设许可要求，并将印尼、马来西亚、新加坡、泰国、巴西列入相关许可范围。转运有两种形态，法律上都要管：（1）物理再出口——服务器先合法卖到新加坡/马来西亚，再运到中国；（2）远程访问——服务器留在东南亚，算力远程租给中国总部企业。</p>
+
+<h3>2. 超微（Supermicro / SMCI）：品牌 OEM 里的那条线</h3>
+<p>超微（纳斯达克 SMCI，总部加州圣何塞）是品牌 OEM：买英伟达 HGX/MGX 平台，做机箱、液冷、供电、固件和整机柜集成，以自有品牌卖整机和 SuperCluster。它与英伟达是长期合作关系，也是 xAI Colossus 等大型部署的供货方之一，但<b>不是英伟达的独家渠道</b>，戴尔、HPE、联想等同样是英伟达认证 OEM。</p>
+<p><b>DOJ 起诉书的指控（2026 年 3 月 19 日，SDNY，案号 26 Cr. 100）：</b>超微联合创始人、董事、高级副总裁 Yih-Shyan “Wally” Liaw（71 岁）等三人被控 2024–2025 年通过东南亚中间商 Company-1 采购约 <b>25 亿美元</b>含英伟达 GPU 的超微服务器，其中 2025 年 4 月下旬至 5 月中旬至少约 <b>5.1 亿美元</b>被指转运中国。手法：Company-1 谎称自己是最终用户下单、付款、收货；服务器多在美国组装，运至超微台湾设施，再交付 Company-1；物流公司拆掉超微原包装换无标记箱子运往中国；为通过超微内部审批制作虚假文件；在 Company-1 声称存放服务器的地点摆出数千台不能工作的“假服务器”供超微合规团队（2025 年 8 月审计）和美国商务部检查；经纪人 Sun 与另一经纪人用吹风机撕下真服务器箱和假服务器上的标签/序列号贴纸再重新贴上，监控录像拍下了这一过程。 <span class="badge b-allegation">官方指控，未定罪</span></p>
+<p><b>2026 年 12 月 8 日追加起诉书的新增指控：</b>新增被告中国公民 Shuwei “Sam” Shao，被指“代表 Megaspeed”出资采购并协调向中国转运，Megaspeed 及其中国客户（含被指与中国军方有关联的 Conglomerate-1）是下游买方。Liaw 在 2025 年 1 月于超微加州总部结识 Shao；超微在 <b>2025 年 2 月下旬</b>对 Megaspeed 采取合规冻结（compliance hold），但 Liaw 被指继续操作——2025 年 4 月 1 日他短信 Shao“非常感谢带来大生意！”，随后要求“加快测试”Company-1 已有的服务器以便再下单；7 月又指示用 Company-1 下单（谎称目的地为某东南亚国家），另用一名第三方经纪人下单（谎称目的地为另外两个国家），以掩盖真实目的地是中国。 <span class="badge b-allegation">官方指控，未定罪</span></p>
+<p><b>公司与被告现状：</b>超微公司本身<b>未被列为被告</b>，称全面配合调查、被指行为违反公司政策；已将 Liaw 和 Chang 停职，终止与 Sun 的承包商关系。Liaw 已作无罪抗辩，2026 年 3 月 20 日辞去董事会职务；经纪人 Ting-Wei “Willy” Sun 已认罪（承认共谋违反出口管制法）；Chang 与 Shao 在逃。 <span class="badge b-verified">已证实</span></p>
+<p class="small">注意：超微 2024 年的会计争议（Hindenburg 做空报告、安永辞任、特别委员会称未发现欺诈证据）与出口转运指控是两个不同的调查/诉讼轨道，不能用会计争议证明出口指控成立，反之亦然。2024 年特别委员会的结论针对的是当时的会计事项，不覆盖 2026 年才被起诉的出口转运行为。</p>
+
+<h3>3. 浪潮 / Aivres：清单上的母公司，清单外的子公司</h3>
+<p><b>浪潮集团 2023 年 3 月 2 日已被列入美国实体清单</b>，理由是其寻求美国技术用于军事超级计算机。但实体清单针对被点名的具体公司名称和地址，原则上不自动覆盖未被点名的子公司。<b>Aivres 本身不在清单上</b>：它是浪潮在美国加州（圣何塞/米尔皮塔斯一带）的子公司，前身为 Inspur USA / Inspur Systems；2023 年 3 月浪潮集团被列入清单后不久，该硅谷办公室门口的“Inspur”招牌换成了“Aivres”，继续与英伟达交易，被列为英伟达“精英”（elite）计算合作伙伴，还是 GTC 的赞助商。2025 年 3 月 25 日 BIS 又将浪潮的六家子公司列入清单（五家在中国、一家在台湾），Aivres 不在其中；2025 年 9 月 29 日 BIS 发布“关联公司规则”拟将清单限制自动扩展至被列名方合计持股 50% 及以上的公司，但该规则后被暂缓执行，暂缓期延至 2027 年 1 月 10 日。据《华尔街日报》经二手转述，浪潮持有 Aivres <b>33%</b> 股份，低于 50% 门槛。 <span class="badge b-verified">已证实</span></p>
+<div class="table-wrap"><table>
+<tr><th>数字</th><th>口径</th><th>时间窗</th><th>来源</th></tr>
+<tr><td>至少 <b>56 亿美元</b></td><td>Aivres 向东南亚出口的先进技术总额</td><td>2024 年 4 月–2026 年 2 月</td><td>NYT，引 ImportGenius 贸易记录</td></tr>
+<tr><td>其中逾 <b>30 亿美元</b></td><td>上述总额中含 Blackwell 芯片的电脑（子集）</td><td>同上</td><td>NYT</td></tr>
+<tr><td>约 <b>46 亿美元</b></td><td>Speedmatrix 申报自 Aivres 的进口额</td><td>2024 年 12 月–2025 年 12 月</td><td>FT，引 ImportGenius</td></tr>
+<tr><td>约 <b>120 亿美元</b></td><td>Megaspeed 为中国公司“安排”的英伟达芯片订单额（订单，非确认交付）</td><td>2024 年 3 月–2025 年 6 月</td><td>WSJ，引知情人士</td></tr>
+<tr><td>约 <b>25 亿美元 / 5.1 亿美元</b></td><td>超微案 Company-1 采购额 / 被指转运中国额</td><td>2024–2025 / 2025 年 4–5 月</td><td>DOJ 起诉书</td></tr>
+</table></div>
+<p><b>这张表里的数字口径、时间窗都不同，不可相加，也不是已证明进入中国的数量。</b>56 亿美元是“Aivres 出口到东南亚”的金额，不是“已进入中国”的金额；FT 称 Speedmatrix 进口的许多芯片被转运中国，并在黑市以数倍价格出售，但未给出已证明进入中国的分项数字。向东南亚合法出口本身不违法，违法与否取决于最终用户、最终用途和是否获得许可。BIS 已对 Aivres 的业务展开调查（NYT 称），结果未公开。 <span class="badge b-allegation">媒体调查，未证实入华量</span></p>
+<p class="small">FT 2026 年 11 月 21 日调查（本节依据二手转述，FT 原文付费墙未直读）还称：浪潮的一些中国客户转向游戏公司世纪华通，后者成为数据中心投资者；经其牵线设立的离岸空壳演变为 Megaspeed，Alice Huang 是其公开出面的人物。WSJ 2026 年 11 月 21 日另称，Megaspeed 背后的团队在 2025 年设立了新公司 Novagate Cloud，自称英伟达云合作伙伴，在马来西亚的实体 2026 年前五个月收到至少 3 亿美元含英伟达芯片的硬件——未见 Novagate 或官方回应。</p>
+
+<h3>4. 转运手法：五类，同一案件常混合使用</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:150px">手法</th><th>具体做法（公开文件中的例子）</th></tr>
+<tr><td><b>① 假最终用户 / 空壳前台</b></td><td>超微案：Company-1 谎称自己是最终用户下单，Shao 用自己的多家公司作前台，Liaw 还指示用一家日本公司下单逾 1,000 台服务器，下游买方实为 Megaspeed；新加坡案：Aperia 集团公司谎称集团内公司是最终用户，向戴尔、超微、华硕采购；台湾 B300 案：Flying Tiger Technology 2025 年 2 月获得英伟达分销“白名单”地位，提交最终用户文件并接受禁转售条件，随后分三批订购 130 台 B300 服务器；Earthmade 案：用美国前台公司谎称最终用户位于无需许可证的国家。</td></tr>
+<tr><td><b>② 东南亚再出口中转</b></td><td>超微案：美国组装 → 超微台湾设施 → 东南亚 Company-1 → 中国；新加坡案：新加坡采购 → 马来西亚 → （被指）再往第三地/中国；台湾 B300 案：74 台已交付中国的路径为 16 台 2026 年 1 月直接运往中国大陆，50 台经印尼中转，8 台经日本空壳公司再经香港；Earthmade 案：美国 → 马来西亚/新加坡货运代理 → 中国杭州买方。</td></tr>
+<tr><td><b>③ 拆包、换箱、撕标签、改报关</b></td><td>超微案：物流公司拆掉超微原包装换无标记箱子，用吹风机撕贴序列号标签到假服务器上；Gatekeeper 案：在美国仓库撕掉英伟达标签，贴上虚构品牌“SANDKYAN”标签，报关文件将 GPU 称为“适配器”，有的箱子标“台湾制造”，用稻草买家谎称货物供美国客户或无需许可证的第三国客户；Earthmade 案：伪造文件谎称最终用户在许可国家。</td></tr>
+<tr><td><b>④ 假服务器 / 假机房应付检查</b></td><td>超微案：数千台不能工作的复制品摆在仓库冒充已购服务器，供超微合规团队和商务部检查；台湾 B300 案：2025 年 9 月英伟达与超微人员现场检查 Chief Telecom 机房时，发现机房在运转，但缺乏运行 130 台 B300 服务器所需的机架、电力和带宽；起诉书称无人向合规部门上报该发现，英伟达台湾分销经理 Chang 反而发电邮向总部确认检查已完成——此为台湾检方指控，Chang 是否知情存在争议。</td></tr>
+<tr><td><b>⑤ 远程租算力（不运硬件）</b></td><td>服务器留在马来西亚/印尼数据中心，中国公司远程租用算力。FT、WSJ 报道称 Megaspeed/Speedmatrix 在马来西亚 YTL 数据中心为阿里巴巴等提供算力，部分服务器被指送往上海世纪利通。远程租用本身在 2026 年 11 月 19 日 BIS 新规之前存在灰色地带，新规对此设许可要求。</td></tr>
+</table></div>
+<p>一句话：转运不是“偷芯片”，而是<b>先合法买到、再用假文件和再出口掩盖真实目的地</b>。</p>
+
+<h3>5. 其他执法案例小表</h3>
+<div class="table-wrap"><table>
+<tr><th>案例</th><th>时间 / 机关</th><th>被指金额 / 数量</th><th>状态</th></tr>
+<tr><td><b>Operation Gatekeeper</b></td><td>DOJ 南区得州，2025-12-08 公布</td><td>至少 <b>1.6 亿美元</b> H100/H200（认罪文件称 3,872 块 H100 + 3,160 块 H200，共 7,032 块，价值 1.60815 亿美元；查获逾 5,000 万美元英伟达技术和现金）</td><td>Hsu 及 Hao Global <b>已认罪</b>；Gong、Yuan 被捕受审中</td></tr>
+<tr><td><b>Earthmade 案</b></td><td>DOJ 中区加州，起诉书 2026-09-29，10 月 1–2 日公布逮捕</td><td>逾 <b>3 亿美元</b>服务器，含 A100/H100/RTX 4090/5090；2023 年 10 月–2026 年 8 月</td><td>指控阶段，未定罪</td></tr>
+<tr><td><b>新加坡 3.9 亿美元案</b></td><td>新加坡警方/海关 2025 年 2 月突袭 22 处、逮捕 9 人；2025-03-13 检方披露金额</td><td>约 <b>3.9 亿美元</b>；其中 Woon/Wei 被指欺诈戴尔+超微约 <b>2.5 亿美元</b>，Li Ming 被指约 <b>1.4 亿美元</b></td><td>进行中；2026 年 7 月 1 日起诉 4 家公司，11 月 13 日起诉第 5 人 Shi Bingzhe</td></tr>
+<tr><td><b>台湾 B300 案</b></td><td>台湾基隆地检署 2026-08-24 起诉 9 人</td><td><b>130 台</b>订购，<b>74 台</b>已交付中国，涉案所得约 2,121 万美元；56 台被查获</td><td>指控阶段，未定罪；检方对其中 4 人求处最高 5 年</td></tr>
+</table></div>
+<p class="small">详表见本站“执法案例”一节。补充一点：新加坡案中戴尔、超微、华硕是被欺诈的供货方，未被指控有不当行为；新加坡官方只说服务器运往马来西亚、“可能”含英伟达芯片、“可能”受美国管制，最终目的地未确认。WSJ 称 Li Ming 是 Megaspeed 芯片网络的核心操作者，深涉 Megaspeed 决策——此为 WSJ 引知情人士的媒体报道，未经法庭认定；新加坡 2025 年 2 月的起诉书本身未将 Megaspeed 列为涉案公司。</p>
+
+<h3>6. 英伟达的管控：从否认到承认，再到加码</h3>
+<div class="table-wrap"><table>
+<tr><th style="width:120px">时间</th><th>表态 / 措施</th></tr>
+<tr><td>2025 年 5 月</td><td>黄仁勋称“没有芯片被转运的证据”（参议院听证中 Warren 议员引述）。</td></tr>
+<tr><td>2025 年 6 月</td><td>英伟达将 Megaspeed 列入禁售名单；据黄仁勋 12 月 3 日证词，原因是 Megaspeed 拒绝让英伟达检查部分箱子，总法律顾问 Tim Teter 决定列入禁运名单。</td></tr>
+<tr><td>2026 年 11 月 30 日</td><td>英伟达宣布扩大国家安全与出口管制合规计划：<b>强制非美国 neocloud 供应商使用 Fleet Intelligence</b> 追踪 GPU（该工具 2025 年推出，目前覆盖逾 100,000 块数据中心 GPU）；继续发货后核查；全球执行商务部远程访问新规；新设首席合规官（向 CEO 和董事会汇报）、首席安全官直接向 CEO 汇报、新设全球情报/国家安全副总裁。</td></tr>
+<tr><td>2026 年 12 月 3 日</td><td>参议院银行委员会公开听证，黄仁勋承认：“Regretfully, I do believe that computers are being smuggled with our chips in it.”（遗憾的是，我确实认为装有我们芯片的电脑正在被走私。）他同时否认英伟达明知客户会转运仍向其售货；核心辩解是“我们把芯片卖给电脑制造商，电脑制造商再把电脑卖给数据中心和云服务提供商”，英伟达不直接控制下游每一手转售。</td></tr>
+</table></div>
+<p><b>需要打折扣的地方（媒体指出的局限）：</b>Fleet Intelligence 本身不直接向英伟达发送数据，也不能单凭自身识别被走私的库存，其作用是让监管机构（如 BIS）更容易核查数据（TechCrunch 等；The Register 的描述不同，本站无法裁定技术细节）；最先进的追踪/认证功能仅限 Blackwell、Rubin 及之后世代，Hopper 世代是否兼容英伟达未回答；强制范围是“非美国 neocloud”，不是所有海外买方；覆盖的 10 万+ GPU 只是英伟达已安装总量的一小部分。</p>
+<p><b>是否曾暂停或收紧对某些伙伴的供货？</b>已证实的有两起：Megaspeed（2025 年 6 月列入英伟达禁售/禁运名单）；Aivres——FT 报道称英伟达已限制对 Aivres 的销售，NYT 未明确同一说法，<b>Aivres 是否被全面停供未见英伟达官方公告证实，标注为未证实</b>。超微：未见英伟达暂停向超微供货的公开报道；DOJ 案中是超微自己对 Megaspeed 采取合规冻结，不是英伟达对超微断供。 <span class="badge b-verified">已证实</span></p>
+<p class="small">时间点不要混用：超微对 Megaspeed 的合规冻结（2025 年 2 月下旬）≠ 英伟达对 Megaspeed 的禁售（2025 年 6 月）。TechCrunch 2026 年 12 月 8 日报道称“该计划始于英伟达 2025 年 2 月将 Megaspeed 列入供应商冻结名单之后”，可能将两者混淆，本站以 DOJ/商务部官方文件为准。</p>
+
+<h3>7. 事实与指控区分（本节）</h3>
+<div class="table-wrap"><table>
+<tr><th>主张</th><th>分类</th><th>依据</th></tr>
+<tr><td>Liaw、Chang、Sun 被控 2024–2025 年转运约 25 亿美元服务器，其中 5.1 亿美元在 2025 年 4–5 月转运中国</td><td><span class="badge b-allegation">官方指控，未定罪</span>（Sun 已认罪除外）</td><td>DOJ 2026-03-19、2026-12-08 公告</td></tr>
+<tr><td>Shao 代表 Megaspeed 出资、协调转运；其公司涉中国导弹/雷达零部件；下游含与中国军方有关联的 Conglomerate-1</td><td><span class="badge b-allegation">官方指控，未定罪</span>（Shao 在逃，未出庭）</td><td>DOJ 2026-12-08 公告</td></tr>
+<tr><td>超微公司本身参与转运</td><td><span class="badge b-unverified">未证实</span>，且 DOJ 未起诉该公司；公司称配合调查、被指行为违反其政策</td><td>DOJ 公告未将公司列为被告</td></tr>
+<tr><td>Aivres 向东南亚出口 56 亿美元（含 30 亿美元 Blackwell 电脑）</td><td><span class="badge b-allegation">媒体调查（NYT）</span>；出口到东南亚是事实陈述，进入中国未证明</td><td>NYT 2026-09-06</td></tr>
+<tr><td>Speedmatrix 自 Aivres 进口 46 亿美元，其中许多芯片转运中国</td><td><span class="badge b-allegation">媒体调查（FT）</span>；进口额有贸易数据支撑，转运中国是 FT 引述的说法</td><td>FT 2026-11-21</td></tr>
+<tr><td>浪潮集团在实体清单上；Aivres 不在清单上</td><td><span class="badge b-verified">已证实（官方清单）</span></td><td>BIS 实体清单记录，经 NYT/FT 报道确认</td></tr>
+<tr><td>Megaspeed 将芯片转运中国</td><td><span class="badge b-allegation">官方调查中 + DOJ 指控 Shao 代表 Megaspeed</span>；Megaspeed 公司本身未被刑事起诉，仅被列入实体清单（监管措施，非定罪）；Megaspeed 否认违法</td><td>商务部/DOJ 2026-11-16 声明；DOJ 12-08 公告</td></tr>
+<tr><td>Alice Huang 是中国情报资产 / 间谍</td><td><span class="badge b-unverified">未证实</span></td><td>NYT 称美国情报机构得出此结论；司法部长称 DOJ 未得出结论；新加坡警方认定就其调查的虚假申报事项证据不足，且明确未就间谍问题调查她；2026-11-24 国会闭门简报据称称无“确凿证据”</td></tr>
+<tr><td>Jensen Huang 明知芯片被转运仍售货 / 参与间谍活动</td><td><span class="badge b-unverified">未证实</span></td><td>无 DOJ 起诉；黄仁勋本人否认明知故犯；国会质询其此前公开表态的可信度，但质询不是定罪</td></tr>
+<tr><td>Hu Xiaowei 是 Prince Group 二号人物并参与向中国运芯片</td><td><span class="badge b-unverified">未证实</span></td><td>FT 引知情人士；Prince Group 否认胡曾在该集团工作，称指控无根据</td></tr>
+<tr><td>Li Ming 是 Megaspeed 芯片网络的核心操作者</td><td><span class="badge b-allegation">媒体报道（WSJ 引知情人士），未证实</span>；其在新加坡被控的是欺诈罪，不是走私罪定罪</td><td>WSJ 2026-11-21；新加坡检方 2025-03 披露</td></tr>
+<tr><td>Hsu / Hao Global 走私 1.6 亿美元 H100/H200</td><td><span class="badge b-verified">已认罪的事实</span>，以认罪文件为准</td><td>DOJ 2025-12-08 公告</td></tr>
+</table></div>
+<p class="small">容易混淆的三点：（1）“25 亿美元”不是“已证明进入中国的金额”——它是 Company-1 在 2024–2025 年的采购总额，DOJ 明确指出的转运额是 2025 年 4 月下旬至 5 月中旬“至少约 5.1 亿美元”；（2）“46 亿美元 / 56 亿美元”不是“走私额”——它们是贸易申报的进口/出口额，时间窗和统计口径不同，且目的地是东南亚；（3）实体清单 ≠ 刑事定罪——Megaspeed、浪潮集团被列入清单是监管措施，理由是“重大风险”，不需要达到刑事证明标准。</p>
+</section>
+
+<!-- AdSense slot: in-article — paste ad code here after approval -->
+<div class="ad-slot">广告位</div>
+
+<section id="people">
+<h2>人物：每个人单独理清楚</h2>
+<p class="secnote">每个人一张卡片：身份、角色、在这个网络里起什么作用、关键事实、当前状态。事实与指控分开写——已证实的标“已证实”，指控、媒体说法标“指控 / 未证实”。</p>
+<div class="cards">
+
+<div class="card"><h3>黄乐 / Alice Huang</h3>
+<figure class="pfig"><img src="../img/huang-le.jpg" alt="黄乐（红衣）与黄仁勋合影"><figcaption>来源：搜狐八卦文章《多次同框不避人！黄乐身材高挑，和黄仁勋夫妻关系亲密，网友：好登对》（仅作人物辨认，不佐证任何传闻）<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">核心人物 · 前 Megaspeed CEO、主席与关键控制人</p>
+<p><b>身份：</b>1982 年生于湖南湘潭楠竹山，香港居民；曾在广电机构工作，2006 年香港浸会大学传媒管理硕士，后进汇丰私人银行、中信证券；2015 年 11 月加入和熙资本任副总。</p>
+<p><b>作用：</b>整张网的总交汇点之一，管官员与英伟达的人脉；2023 年 3 月控股 Megaspeed，拿到采购抢手芯片的管道。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 新加坡内政部确认她即 Alice Huang；新加坡警方认定证据不足以起诉她虚假申报罪，但因向警方提供不实信息被严厉警告并禁止再入境，2026 年 2 月 26 日护照归还、当日离境；未因间谍罪被调查。</p>
+<p class="fact"><span class="badge b-unverified">未证实</span> “中国间谍 / 国安部资产、受命接近黄仁勋”——2026 年 11 月 24 日国会情报简报称无证据表明国安部指使她接近黄仁勋、无证据表明她泄露重大情报；本人参与芯片走私——DOJ 追加起诉书未点名、未指控她。</p>
+<p><b>当前状态：</b>路透引述知情人称现居北京（未获官方证实）；对 Megaspeed 与她本人的刑事调查仍在进行。 <span class="badge b-allegation">指控调查中</span></p></div>
+
+<div class="card"><h3>康伟</h3>
+<figure class="pfig"><img src="../img/kang-wei.jpg" alt="康伟黑西装证件照风格照片"><figcaption>来源：百度百科“康伟”词条配图<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">和熙资本创始人 · 黄乐伴侣 · 金融引擎</p>
+<p><b>身份：</b>1975 年生于上海南市区普通家庭，上海交大经济学，32 岁做到中海油系公募基金最年轻总经理；2010 年创立私募和熙资本，钱来自高净值客户、中信/平安证券、地方政府。</p>
+<p><b>作用：</b>“发家”这台机器的真正引擎，管想项目、搞钱；早期成名案例是世纪华通；2018 年接盘斐讯后全身而退转做数据中心；松江布局搭上区委领导陈宇剑。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 2018 年和熙超比例持有慧球科技未披露、限售期买卖，被罚 1770 万，康伟作为直接责任人罚 40 万；2025 年借他人名义间接受让好利科技 29.91% 股份、隐瞒实控关系，被罚 250 万。</p>
+<p class="fact"><span class="badge b-allegation">指控调查中</span> 2026 年春节前因涉嫌操纵上市公司股票被上海警方采取刑事强制措施（《财新》报道），后据 WSJ 已获释；2026 年初被中国警方拘留（《纽约时报》）。</p>
+<p><b>当前状态：</b>据 WSJ 已获释；鼎盛期关联 800 多家公司、注册资本合计约 21 亿美元，WireScreen 估身家约 9000 万美元（媒体口径）。</p></div>
+
+<div class="card"><h3>黄瑜</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">黄乐姐姐 · 股权腾挪的交汇点</p>
+<p><b>身份：</b>黄乐的姐姐，多家公司股东与代持人之一。</p>
+<p><b>作用：</b>多次承接黄乐转出的股权再退出：2014 年接手北湖九号公司股份；2017 年接手核心控股公司股权；上海韵禧（黄乐曾参股）相关；2026 年 1 月退出珑腾智算 51% 股权，由上海零一象限承接。</p>
+<p class="fact"><span class="badge b-allegation">媒体调查</span> 各家对亲属关系表述略有出入，但指向同一个家族网络；康伟至少用 9 名白手套代持，包括黄瑜。</p>
+<p><b>当前状态：</b>2026 年 1 月已退出珑腾智算 51% 股权。</p></div>
+
+<div class="card"><h3>黄国斌</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">黄乐父亲 · 国营 282 厂文员</p>
+<p><b>身份：</b>湖南湘潭楠竹山镇“爱国五村”居民，在国营 282 厂（兵器工业集团下属江南工业集团，造手榴弹到导弹陀螺仪零件）当文员。</p>
+<p><b>作用：</b>2010 年黄乐与黄瑜在北湖九号注册公司时，退休父亲黄国斌挂监事。</p>
+<p class="fact"><span class="badge b-allegation">媒体调查</span> 村民对她家议论纷纷，但没人能指出她家到底是哪套房；母亲背景地方官员说法不一。</p></div>
+
+<div class="card"><h3>黄仁勋</h3>
+<figure class="pfig"><img src="../img/jensen-huang.jpg" alt="黄仁勋黑皮夹克手持芯片演讲"><figcaption>来源：搜狐文章<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">英伟达 CEO · 关系争议点</p>
+<p><b>身份：</b>英伟达总裁、CEO 及董事；2026 年 11 月 12 日辞去 CEO，11 月 23 日董事会一致投票恢复职务；12 月 3 日参议院公开作证。</p>
+<p><b>作用：</b>黄乐向投资者兜售“与黄仁勋有私人交情、能搞到卡”的销售名片；2024 年台北展会上黄乐当众说“我打赌能把杰森叫来”，黄仁勋真就现身。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 黄仁勋在参议院作证称两人 2023 年底相识，性关系始于 2024 年下半年、结束于 2025 年底至 2026 年初；他否认向黄乐提供英伟达敏感信息，否认帮助其获得芯片；承认“电脑正被走私，里面装着我们的芯片”，但否认英伟达明知故犯。</p>
+<p class="fact"><span class="badge b-unverified">未证实</span> “受命接近黄仁勋的间谍行动”——国会情报简报称无证据；司法部长称无证据表明黄仁勋违法，DOJ 未对黄仁勋立案。两人英文姓氏同为 Huang，但多家报道明确说明无亲属关系。</p>
+<p><b>当前状态：</b>已复职；参议院作证已完成，SEC 调查与董事会独立调查仍无公开结论。</p></div>
+
+<div class="card"><h3>陈宇剑</h3>
+<figure class="pfig"><img src="../img/chen-yujian.jpg" alt="陈宇剑灰底证件照"><figcaption>来源：新浪新闻 2017-08-01《陈宇剑任上海松江区代区长》<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">松江区委领导 · 后任上海市副市长</p>
+<p><b>身份：</b>原上海松江区委领导，后升任上海市副市长。</p>
+<p><b>作用：</b>康伟在松江搭上的地方领导；十多家关联公司注册在松江；长三角 AI 先进计算中心在地方政府支持下推进。</p>
+<p class="fact"><span class="badge b-allegation">媒体调查</span> 2026 年 6 月被查。</p>
+<p><b>当前状态：</b>2026 年 6 月被查（《纽约时报》调查）。</p></div>
+
+<div class="card"><h3>孟书奇</h3>
+<figure class="pfig"><img src="../img/meng-shuqi.jpg" alt="孟书奇港交所敲锣仪式远景照"><figcaption>来源：百家号文章（港交所敲锣仪式）<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">第七大道创始人</p>
+<p><b>身份：</b>原名孟治昀，1978 年生于牡丹江；2008 年在深圳联合创立第七大道，做《弹弹堂》（2009）和《神曲》（2011）。</p>
+<p><b>作用：</b>第七大道的“老东家”；2015 年联合资本方以 2.05 亿美元回购（回购平台上海永翀，和熙 8 号基金投 5300 万）；2018 年 7 月港股上市。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 大股东持股 21.17%（媒体口径，截至 2026 年 12 月）；第七大道股价约 1.02 港元、市值约 26 亿港元，年初至今涨 109%（媒体口径）。</p></div>
+
+<div class="card"><h3>王佶</h3>
+<figure class="pfig"><img src="../img/wang-ji.jpg" alt="王佶红底正面证件照"><figcaption>来源：百家号文章<br><span class="small">Photos: public web sources, copyright belongs to original owners / 图片来自公开网络，版权归原作者所有</span></figcaption></figure><p class="role">天游创始人 · 后任世纪华通 CEO</p>
+<p><b>身份：</b>天游创始人；2014 年世纪华通定增收购天游、七酷转型游戏，和熙是定增方之一，王佶由此当上世纪华通 CEO，后任董事长。</p>
+<p><b>作用：</b>世纪华通游戏转型的关键人物；与胡小伟有股权与游戏 IP 合作关系（背景性报道）。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 2024 年证监会认定世纪华通连续五年年报造假，罚款 800 万元、董事长王佶 190 万元。</p></div>
+
+<div class="card"><h3>陈永邦</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">新加坡 Swiftdata 实控人</p>
+<p><b>身份：</b>新加坡人 Tan Yong Pong（陈永邦），Swiftdata 公司实控人。</p>
+<p><b>作用：</b>2023 年 11 月接手 Megaspeed 股份，黄乐辞去登记董事，股权转入 Swiftdata 名下——但多家媒体与新加坡内政部通报都指黄乐仍是 CEO、主席与关键控制人之一。退出登记职位 ≠ 退出实际控制。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 新加坡内政部称至 2025 年 6 月黄乐仍是 Megaspeed 实际控制人之一。</p></div>
+
+<div class="card"><h3>胡小伟</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">太子集团被指的“二号人物” · 芯片运货说法未证实</p>
+<p><b>身份：</b>美方称为太子集团“二号人物”，负责走私与博彩业务；早年涉中国《传奇》私服案（2016 年宁夏银川警方督办），后通过网络游戏、博彩积累资金。</p>
+<p><b>作用（被指）：</b>FT 称芯片链需要的第三类角色——把货运进中国并把钱运出来的人，“至少部分”由胡小伟承担；称其用香港飞机租赁公司购买的私人/公务机机队把芯片从东南亚空运中国。</p>
+<p class="fact"><span class="badge b-unverified">未证实</span> 上述运货说法只有 FT 引用的知情人说法，太子集团发言人否认胡小伟曾在该集团工作，称美方指控“无依据”、飞机运货“毫无事实依据”；无公开 DOJ 起诉书以胡小伟为主角指控芯片走私。</p>
+<p><b>当前状态：</b>维基百科称 2026 年 6 月 14 日在大阪被捕，后引渡美国；最初罪名与移民/虚假登记有关，在美国被控的具体罪名与审理状态有待 DOJ 官方文件核实。</p></div>
+
+<div class="card"><h3>陈志</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">太子集团头目 / 主席</p>
+<p><b>身份：</b>柬埔寨太子集团（Prince Group）主席。</p>
+<p><b>作用：</b>诈骗园区、强迫劳动、洗钱网络的头目；其集团的“灰色基础设施”（多层空壳公司、地下钱庄、加密货币通道、飞机）被 FT 指认为可复用于芯片走私。</p>
+<p class="fact"><span class="badge b-verified">已证实</span> 2025 年 10 月 14 日，美国财政部 OFAC 会同英国指定太子集团为跨国犯罪组织，制裁 146 个目标；同日 DOJ 解封起诉书，指控陈志电信诈骗共谋与洗钱共谋；美方扣押并启动没收约 150 亿美元比特币，称其为史上最大加密货币扣押；2026 年 1 月陈志被剥夺柬埔寨国籍与头衔。</p>
+<p class="fact"><span class="badge b-unverified">未证实</span> 其集团参与芯片走私本身——只有 FT 的指控，尚无公开起诉书证实。</p></div>
+
+<div class="card"><h3>舒维·邵 Shuwei “Sam” Shao</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">DOJ 2026-12-08 追加起诉书被告</p>
+<p><b>身份：</b>被指代表 Megaspeed 行事的被告。</p>
+<p><b>作用：</b>DOJ 追加起诉书称其与超微联合创始人 Wally Liaw 等人把含 Nvidia 芯片的服务器转运中国，订单约 25 亿美元、其中至少 5.1 亿美元被指转运中国。</p>
+<p class="fact"><span class="badge b-allegation">指控调查中</span> 已被起诉，未定罪；据报道在逃。起诉书未点名黄乐、未指控她。</p></div>
+
+<div class="card"><h3>Wally Liaw</h3>
+<figure class="pfig"><svg class="silh" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="抽象剪影占位图，无真实肖像">
+<rect width="120" height="140" fill="#e5e7eb"/>
+<circle cx="60" cy="48" r="24" fill="#9ca3af"/>
+<path d="M14,140 C14,104 34,88 60,88 C86,88 106,104 106,140 Z" fill="#9ca3af"/>
+</svg>
+<figcaption>暂无公开照片</figcaption></figure><p class="role">超微联合创始人 · DOJ 追加起诉书被告</p>
+<p><b>身份：</b>Yih-Shyan “Wally” Liaw，超微（Super Micro）联合创始人。</p>
+<p><b>作用：</b>DOJ 指控其利用在超微内部的职位，让东南亚过境公司 Company-1 下单，2024–2025 年订购约 25 亿美元服务器。</p>
+<p class="fact"><span class="badge b-allegation">指控调查中</span> 不认罪，案件待审；超微公司本身未被起诉，自称受害者并配合调查。</p></div>
+
+</div>
+</section>
+
+<section id="rumours">
+<h2>传闻与花边（未经证实）</h2>
+<div class="callout">
+<p><b>声明：本节内容全部来自媒体报道的传闻与轶事，未经独立证实，不得当作事实引用。</b>涉及私人生活的说法，各方均已否认或无证据支持。下文每条均注明来源媒体，并标注“未证实”。</p>
+</div>
+<ul>
+<li><b>与黄仁勋的所谓婚外情传闻。</b>《纽约时报》等媒体报道了两人婚外情的说法；但 2026 年 11 月 24 日国会情报简报称，无证据表明国安部指使黄乐接近黄仁勋、无证据表明她泄露重大情报；司法部长称无证据表明黄仁勋违法；黄仁勋 2026 年 12 月 3 日在参议院作证时否认英伟达明知故犯。 <span class="badge b-unverified">未证实</span></li>
+<li><b>与康伟“对外以夫妻相称”。</b>《纽约时报》称两人对外以夫妻相称，但是否合法结婚未知，另称两人有两个代孕所生的孩子——均为该报报道口径，未经证实。 <span class="badge b-unverified">未证实</span></li>
+<li><b>香港浸会大学时期的轶事。</b>同学回忆她常穿名牌、经常翘课，大家怀疑她在内地的关系网保住了学籍——这是同学回忆的转述，未经证实。 <span class="badge b-unverified">未证实</span></li>
+<li><b>北京北湖九号高尔夫球场。</b>《纽约时报》将其描述为官员和攀附者的聚集地：餐厅有鱼翅、厨师出自国宾馆，还有高官因在这里接受 50 多次免费打球被处分——这是媒体的环境描述，不是本案事实。 <span class="badge b-unverified">媒体描述</span></li>
+<li><b>“转给姐姐”这个反复出现的动作。</b>2014 年北湖九号公司股份转给黄瑜；2017 年核心控股公司股权也转给姐姐；2026 年 1 月黄瑜退出珑腾智算 51% 股权。股权转让本身有登记记录，但“洗掉痕迹”的动机解读属于媒体推断。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>2024 年台北展会轶事。</b>媒体报道称她当众说“我打赌能把杰森叫来”，黄仁勋随后真就现身——这是展会现场的轶事转述。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>楠竹山老家的采访。</b>《纽约时报》记者去湘潭楠竹山采访后被警方带走问话——这是该报的采访经历记述。 <span class="badge b-allegation">媒体调查</span></li>
+<li><b>村民议论纷纷。</b>《纽约时报》称村民对她家议论纷纷，但没人能指出她家到底是哪套房；母亲背景地方官员说法不一。 <span class="badge b-allegation">媒体调查</span></li>
+</ul>
+</section>
+
+<section id="timeline">
+<h2>时间脉络与最新进展</h2>
+<p class="secnote">按时间顺序列出整个事件的完整时间线，从黄乐出身一直到最新进展。每个节点一句话，标清日期和来源类型；写不确定的标注“约”。</p>
+<div class="illo">
+<svg viewBox="0 0 980 90" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Timeline decoration: 1982 to 2026">
+<rect width="980" height="90" fill="#f8fafc"/>
+<line x1="60" y1="45" x2="920" y2="45" stroke="#d1d5db" stroke-width="3"/>
+<g font-family="inherit" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">
+<circle cx="80" cy="45" r="8" fill="#b91c1c"/><text x="80" y="75">1982</text>
+<circle cx="240" cy="45" r="8" fill="#b91c1c"/><text x="240" y="75">2010</text>
+<circle cx="400" cy="45" r="8" fill="#b91c1c"/><text x="400" y="75">2015</text>
+<circle cx="560" cy="45" r="8" fill="#b91c1c"/><text x="560" y="75">2019</text>
+<circle cx="720" cy="45" r="8" fill="#b91c1c"/><text x="720" y="75">2023</text>
+<circle cx="880" cy="45" r="10" fill="#b91c1c" stroke="#ffffff" stroke-width="2"/><text x="880" y="75">2026</text>
+</g>
+</svg>
+
+</div>
+<p class="small">时间轴：1982 年黄乐出生 → 2026 年 DOJ 追加起诉。</p>
+<div class="timeline">
+<div class="tl-node"><span class="date">1982 年</span><p>黄乐生于湖南湘潭楠竹山镇“爱国五村”。</p><p class="src">来源：媒体调查（《纽约时报》）</p></div>
+<div class="tl-node"><span class="date">2006 年</span><p>香港浸会大学传媒管理硕士毕业（课程刚开设）。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2010 年</span><p>与黄瑜在北京北湖九号高尔夫球场地址注册公司，父亲黄国斌挂监事。</p><p class="src">来源：媒体调查（《纽约时报》）</p></div>
+<div class="tl-node"><span class="date">2014 年</span><p>把北湖九号公司股份转给姐姐黄瑜。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2015 年 11 月</span><p>加入和熙资本任副总，与创始人康伟对外以夫妻相称。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2017 年</span><p>世纪华通把杭州盛锋以 5 亿卖给宁波镜瑄（GP 九晋、LP 和熙）。</p><p class="src">来源：上市公司公告</p></div>
+<div class="tl-node"><span class="date">2018 年</span><p>和熙超比例持有慧球科技未披露、限售期买卖，被罚 1770 万，康伟作为直接责任人罚 40 万。</p><p class="src">来源：监管处罚</p></div>
+<div class="tl-node"><span class="date">2019 年</span><p>第七大道 10 亿向黄乐全资的 Maple Vale 收购游戏资产（杭州盛锋等 12 家公司）；同年飞叶 + 松江国资设立上海珑睿。</p><p class="src">来源：港交所公告 / 上市公司公告</p></div>
+<div class="tl-node"><span class="date">2020 年</span><p>世纪华通发 40 亿可转债收购珑睿 78.6%；拿下腾讯在上海的 AI 计算中心项目。</p><p class="src">来源：深交所公告 / 媒体调查</p></div>
+<div class="tl-node"><span class="date">2021 年 3 月</span><p>珑睿 50.10% 作价 40 亿转给普洛斯，100% 估值 119.84 亿；第七大道让 1.73% 得 2.07 亿。</p><p class="src">来源：深交所公告</p></div>
+<div class="tl-node"><span class="date">2021 年 4 月</span><p>开曼设 GLP THOR FUND I 平台基金，世纪华通 LP 49.90% / 普洛斯 50.10%，不再并表、减商誉 54.4 亿。</p><p class="src">来源：深交所公告</p></div>
+<div class="tl-node"><span class="date">2022 年 11 月</span><p>公告拟投 82 亿建芜湖珑腾智算产业园。</p><p class="src">来源：上市公司公告</p></div>
+<div class="tl-node"><span class="date">2023 年 3 月</span><p>收购 7Road International 改名 Megaspeed，四天后获英伟达云合作伙伴资质。</p><p class="src">来源：媒体调查 / 新加坡内政部</p></div>
+<div class="tl-node"><span class="date">2023 年 6 月</span><p>利通电子增资 4.5 亿入股世纪利通 90%。</p><p class="src">来源：上市公司公告</p></div>
+<div class="tl-node"><span class="date">2023 年 11 月</span><p>Megaspeed 股份转给新加坡 Swiftdata（实控人陈永邦），黄乐辞去登记董事。</p><p class="src">来源：媒体调查 / 新加坡内政部</p></div>
+<div class="tl-node"><span class="date">2023 年 12 月</span><p>利通电子再收购世纪利通 5.1%，升至 95.1%。</p><p class="src">来源：上市公司公告</p></div>
+<div class="tl-node"><span class="date">2024 年</span><p>台北展会上黄乐当众说“我打赌能把杰森叫来”，黄仁勋现身。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2024 年底</span><p>美国商务部官员实地检查发现 Megaspeed 部分设备还装在箱子里、没在数据中心安装。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2025 年 2 月</span><p>新加坡警察部队与海关独立立案，查服务器采购中的虚假申报；黄乐护照被扣。</p><p class="src">来源：新加坡内政部官方声明</p></div>
+<div class="tl-node"><span class="date">2025 年 6 月 24 日</span><p>美国 BIS 在 Megaspeed 做自愿装运后核查，黄乐在场；同日新加坡警方约谈她并扣留护照。</p><p class="src">来源：新加坡内政部官方声明</p></div>
+<div class="tl-node"><span class="date">2025 年 10 月 14 日</span><p>美国财政部 OFAC 会同英国指定太子集团为跨国犯罪组织，制裁 146 个目标；陈志被起诉，约 150 亿美元比特币被扣。</p><p class="src">来源：美国财政部 / DOJ</p></div>
+<div class="tl-node"><span class="date">2026 年 1 月</span><p>黄瑜退出珑腾智算 51% 股权，由上海零一象限承接；康伟被中国警方拘留。</p><p class="src">来源：媒体调查（《纽约时报》/《财新》）</p></div>
+<div class="tl-node"><span class="date">2026 年 2 月</span><p>新加坡警方与总检察署协商后认定证据不足以起诉黄乐虚假申报罪，但因她向警方提供不实信息予以严厉警告并禁止再入境；2 月 26 日护照归还、当日离境。</p><p class="src">来源：新加坡内政部官方声明</p></div>
+<div class="tl-node"><span class="date">2026 年 6 月</span><p>陈宇剑（原松江区委领导，后任上海市副市长）被查。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2026 年 8 月 24 日</span><p>台湾 B300 案起诉 9 人：130 台服务器，74 台抵达中国。</p><p class="src">来源：台湾基隆地检 / 路透社</p></div>
+<div class="tl-node"><span class="date">2026 年 10 月 1 日</span><p>DOJ 起诉 Earthmade 案：逾 3 亿美元服务器被指转运中国。</p><p class="src">来源：DOJ 新闻稿</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 10 日</span><p>风波爆发；世纪珑腾公众号更名、内容清空，世纪华通紧急撇清。</p><p class="src">来源：媒体调查</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 12 日</span><p>黄仁勋辞去英伟达 CEO；新加坡内政部发表关于黄乐与 Megaspeed 调查的官方声明。</p><p class="src">来源：主流媒体 / 新加坡内政部官方声明</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 19 日</span><p>美国商务部 BIS 出新规：堵远程租算力，对印尼、马来西亚、新加坡、泰国、巴西的先进芯片出口设目的地许可要求。</p><p class="src">来源：Federal Register 官方文件</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 21 日</span><p>《金融时报》调查发表：浪潮 Aivres → Megaspeed → Speedmatrix 链条。</p><p class="src">来源：FT 调查（经二手报道）</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 23 日</span><p>董事会一致投票恢复黄仁勋总裁、CEO 及董事职务；BIS 把 Megaspeed 等 7 家列入实体清单。</p><p class="src">来源：主流媒体 / BIS 官方文件</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 24 日</span><p>国会情报简报：情报官员称无证据表明国安部指使黄乐接近黄仁勋、无证据表明她泄露重大情报。</p><p class="src">来源：WSJ / NPR 引述简报</p></div>
+<div class="tl-node"><span class="date">2026 年 11 月 25 日</span><p>路透调查发表：翻查人民银行征信登记，黄乐家族关联企业以 AI 设备抵押融资最多 764 台、申报 2.7 亿美元；世纪利通五笔租赁涉 512 台、申报 14.2 亿人民币。</p><p class="src">来源：路透社调查</p></div>
+<div class="tl-node"><span class="date">2026 年 12 月 3 日</span><p>黄仁勋参议院公开作证：承认与黄乐的关系，否认提供敏感信息、否认帮助获得芯片；承认“电脑正被走私”。</p><p class="src">来源：美联社 / WSJ 听证报道</p></div>
+<div class="tl-node"><span class="date">2026 年 12 月 4 日</span><p>Max Fisher 视频《China pulled off something huge》发布，点名 Alice Huang。</p><p class="src">来源：YouTube</p></div>
+<div class="tl-node"><span class="date">2026 年 12 月 7 日</span><p>《纽约时报》康伟篇发表：和熙资本是“发家”这台机器的金融引擎。</p><p class="src">来源：《纽约时报》调查</p></div>
+<div class="tl-node"><span class="date">2026 年 12 月 8 日</span><p>DOJ 追加起诉书：订单约 25 亿美元，其中至少 5.1 亿美元被指转运中国；未点名黄乐、未指控她。</p><p class="src">来源：DOJ 新闻稿 / 起诉书</p></div>
+</div>
+<div class="callout">
+<p><b>最新进展（截至 2026 年 12 月 8 日）：</b>对 Megaspeed 与黄乐的刑事调查仍在进行，尚未公布针对黄乐本人的起诉书；BIS 实体清单与远程算力新规已生效；利通电子 11 月 18 日否认相关报道；世纪华通与世纪珑腾已做切割动作。本页内容截至 2026 年 12 月 8 日，后续进展请以官方文件为准。</p>
+</div>
+</section>
+
+<section id="route">
+<h2>芯片走私链条与手法：货是怎么进来的</h2>
+<p class="secnote">主流模式不是“蚂蚁搬家”式人肉带货，而是工业级整机转运 + 远程租算力。本次调查未找到公开报道证实以行李夹带、人体携带等方式大规模运高端 AI 服务器入境中国的案例。</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: shipping containers, a port crane, a customs checkpoint and a cargo ship">
+<rect width="980" height="170" fill="#f8fafc"/>
+<g stroke="#475569" stroke-width="5" fill="none"><path d="M60,140 L60,30 L170,30 L170,140"/><line x1="60" y1="30" x2="115" y2="80"/><line x1="170" y1="30" x2="115" y2="80"/></g>
+<rect x="92" y="80" width="46" height="24" rx="2" fill="#0e7490" stroke="#155e75"/>
+<g><rect x="200" y="100" width="120" height="40" rx="3" fill="#b45309" stroke="#92400e" stroke-width="1.5"/><rect x="200" y="58" width="120" height="40" rx="3" fill="#166534" stroke="#14532d" stroke-width="1.5"/><rect x="230" y="16" width="120" height="40" rx="3" fill="#9d174d" stroke="#831843" stroke-width="1.5"/><g stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"><line x1="240" y1="58" x2="240" y2="98"/><line x1="280" y1="58" x2="280" y2="98"/><line x1="240" y1="100" x2="240" y2="140"/><line x1="280" y1="100" x2="280" y2="140"/><line x1="270" y1="16" x2="270" y2="56"/><line x1="310" y1="16" x2="310" y2="56"/></g></g>
+<g><rect x="420" y="48" width="150" height="92" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/><rect x="420" y="48" width="150" height="26" rx="8" fill="#2563eb"/><circle cx="495" cy="61" r="7" fill="#ffffff"/><path d="M495,54 L497,59 L502,59 L498,62 L499,67 L495,64 L491,67 L492,62 L488,59 L493,59 Z" fill="#2563eb"/><g stroke="#94a3b8" stroke-width="2"><line x1="440" y1="88" x2="550" y2="88"/><line x1="440" y1="102" x2="550" y2="102"/><line x1="440" y1="116" x2="530" y2="116"/></g><circle cx="540" cy="124" r="14" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/><path d="M533,124 L538,129 L548,119" stroke="#dc2626" stroke-width="2.5" fill="none"/></g>
+<g><path d="M640,118 L940,118 L920,142 L660,142 Z" fill="#1f2937" stroke="#475569" stroke-width="1.5"/><rect x="680" y="94" width="52" height="24" rx="2" fill="#b45309"/><rect x="736" y="94" width="52" height="24" rx="2" fill="#0e7490"/><rect x="708" y="70" width="52" height="24" rx="2" fill="#166534"/><rect x="794" y="70" width="52" height="24" rx="2" fill="#9d174d"/><rect x="884" y="70" width="8" height="48" fill="#475569"/></g>
+<g stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4" fill="none"><path d="M380,40 L640,40 L640,66"/></g>
+<g fill="#ea580c"><circle cx="380" cy="40" r="4"/><circle cx="640" cy="40" r="4"/></g>
+</svg>
+
+</div>
+<p class="small">示意图：集装箱在港口装卸，海关检查单证，货船把货运往中国。</p>
+<h3>三条路线，不是同一条</h3>
+<div class="table-wrap"><table>
+<tr><th>路线</th><th>货是否入境中国</th><th>规模 / 证据</th><th>是否已被新规针对</th></tr>
+<tr><td><b>A. 整机转运（物理走私）</b></td><td>是。整机服务器先到东南亚，再转运中国</td><td>最大，已有多起 DOJ 起诉</td><td>是，BIS 2026-11-19 对五国设许可</td></tr>
+<tr><td><b>B. 远程租算力（算力走私）</b></td><td>否。芯片留在马来西亚等地数据中心，中国公司远程登录使用</td><td>规模大；WSJ 引 Institute for Progress 2026-10 报告称约占中国 AI 算力的 24%，其中马来西亚为最大枢纽</td><td>是，BIS 2026-11-19 新规核心目标</td></tr>
+<tr><td><b>C. 散件 / 单卡经香港、欧洲等地</b></td><td>是。单颗 GPU / 显卡拆散后经香港仓库再过境</td><td>较小；FT 2026-12-08 称东南亚收紧后转向欧洲，单卡价格飙升</td><td>间接，属规避行为</td></tr>
+</table></div>
+
+<h3>A 路线分步骤（以 DOJ 起诉书与 FT 调查为证据链）</h3>
+<ol>
+<li><b>从美国 / 台湾拿到货——服务器厂商是出货口，不是英伟达直销。</b>英伟达不直接向多数终端用户卖数据中心 GPU，而是通过分销商与服务器厂商（如超微、戴尔、浪潮 / Aivres）出货。超微案：Liaw、Chang 等人利用在超微内部的职位，让东南亚过境公司 Company-1 下单，2024–2025 年订购约 25 亿美元服务器。 <span class="badge b-verified">已证实</span></li>
+<li><b>造一个“干净”的买家——空壳公司 / 新云服务商（neocloud）。</b>用现成离岸壳公司改名、换新加坡籍董事、股权转入新加坡公司，包装成有三年记录、管理层非中国人主导的新型云服务商，以通过英伟达的客户审查。Megaspeed 即由此而来：7Road International（2015 年注册）→ 2023 年 3 月转至黄乐名下并更名 Megaspeed → 2023 年 11 月黄乐退出董事名册、换新加坡人 Tan Yong Pong，股权转入 Swiftdata；同月 Megaspeed 获得英伟达合作伙伴资格。 <span class="badge b-verified">已证实</span></li>
+<li><b>伪造文件，骗过厂商合规与美国出口管制。</b>伪造最终用户声明、合同、装运文件，谎称货物最终用户为东南亚某公司、不会转运给未经授权的第三方；谎报目的地为马来西亚、泰国、新加坡等无需许可的国家。具体手法（DOJ 起诉书原文）：<b>假服务器</b>（在超微被告知存放服务器的地点摆放不工作的复制品应付检查，真机已运往中国）、<b>吹风机换标</b>（BIS 检查前一天用吹风机撕下服务器序列号标签、换贴）、<b>改标与错报品名</b>（Gatekeeper 案撕掉 Nvidia 标签，改贴不存在的假品牌“SANDKYAN”，报关为通用电脑零件）、<b>换箱</b>（用物流公司把服务器重新包装进无标记箱子再发往中国）、<b>伪造出口许可证</b>（台湾 B300 案 56 台服务器申报出口日本，海关要求提供战略高科技出口许可证时出示伪造件，被识破扣留）。 <span class="badge b-verified">已证实</span></li>
+<li><b>经东南亚中转——保税区 / 自贸区、港口、机场是关键节点。</b>马来西亚：货从洛杉矶运往吉隆坡；经 Port Klang（巴生港）中转；在 KLIA 自贸区仓库中转，伪报为“电子元件”再出口（2026-10-15 查扣案，30 台，约 1220 万美元）。新加坡：货“经新加坡出口到马来西亚，未进入新加坡市场”，即新加坡被用作纸面过境地，利用其可信的贸易身份洗白文件。泰国 / 印尼：泰国幌子公司下单、OBON 被指为过境方；台湾案 50 台经印尼转运。保税区 / 自贸区的作用：货物在区内不进入当地市场、无需当地许可，便于“纸面停留、实际转运”。马来西亚 2025 年 7 月 14 日起要求高性能 AI 芯片的出口 / 再出口 / 过境须提前 30 天申请许可，正是为了堵这个口子。 <span class="badge b-verified">已证实</span></li>
+<li><b>把货运进中国大陆。</b>整机海运 / 空运再出口：上述 DOJ 案件的终点均为“再出口到中国”，经马来西亚、新加坡的货运代理安排。私人 / 公务机（FT 指控，未证实）：FT 称太子集团用胡小伟香港飞机租赁公司购买的飞机运货，太子集团否认，无 DOJ 起诉书证实。香港仓库中转（FT 2026-12-08 欧洲路线，经二手报道）：芯片在欧洲订货或从美国二手市场购入，运至香港仓库存放，待大陆买家付款后再由买家安排过境；多为单颗 GPU 而非整机，需在大陆自行组装。HBM 合封报关后高温拆解（行业分析，非个案证实）：AseanBess 综述列出的灰色手法之一，不能当作已证实的个案手法。 <span class="badge b-allegation">部分指控调查中</span></li>
+<li><b>钱怎么走——电汇、空壳公司、加密货币。</b>中国买家电汇：Gatekeeper 案中 Hao Global 收到逾 5000 万美元源自中国的电汇；Janford 案收到 389 万美元中国电汇；Earthmade 案从两家马来西亚航运公司收到逾 1.76 亿美元（2024 年 1–10 月）。地下钱庄 / 加密货币：FT 称太子集团的地下融资通道经网络游戏与加密货币；美国财政部称 Huione Group 为太子集团转移、整合诈骗所得的关键节点。加密货币洗钱是太子集团诈骗案的证实部分；其是否为芯片款的通道，FT 未提供逐笔证据。 <span class="badge b-verified">已证实</span></li>
+<li><b>货到中国后如何“洗白”使用。</b>服务器直接部署于中国数据中心 / 企业机房；或以“抵押物”形式进入融资链条；或拆出单卡重新组装。走私设备无官方售后、无固件更新、无软件生态支持，损坏即报废，成为“算力孤岛”。价格溢价：FT 经二手报道称，8 GPU 的 Nvidia B300 服务器 2026 年 4 月在中国约 100 万美元、美国约 55 万美元；RTX 5090 黑市价 5 个月内从 2 万元涨至 5 万元（涨 150%）。价格数字为行业人士 / 二手报道口径，非官方统计。 <span class="badge b-allegation">媒体调查</span></li>
+</ol>
+
+<h3>B 路线：远程租算力——芯片不入境，算力入境</h3>
+<p>模式：Megaspeed 等公司在马来西亚（柔佛 YTL Power 数据中心等地）部署 Nvidia 芯片，中国公司远程登录租用算力训练模型。芯片物理上在境外，但算力服务于中国客户。规模：WSJ 2026 年 12 月 1 日报道引 Institute for Progress 2026 年 10 月报告称，远程租用约占中国 AI 算力的 24%，最大枢纽为马来西亚。监管回应：BIS 2026 年 11 月 19 日临时最终规则要求，向总部位于中国 / 澳门 / D:5 国家的公司提供大额远程算力的海外数据中心须获得许可；已提供此类服务的须在 90 天内申请许可；同时对印尼、马来西亚、新加坡、泰国、巴西的先进芯片出口设目的地许可要求。 <span class="badge b-verified">已证实</span></p>
+
+<h3>链条的薄弱点：为什么能走通</h3>
+<ol>
+<li><b>纸面合规依赖最终用户自我声明</b>，厂商难以核查多层转售后的真实终端用户（黄仁勋在参议院称“客户的客户的客户”）。</li>
+<li><b>东南亚数据中心热潮提供了合法外衣</b>：大量真实数据中心在建，难以区分真实需求与幌子采购。</li>
+<li><b>各国执法口径不一</b>：新加坡明确不执行他国单边出口管制，只查本地欺诈；马来西亚 2025 年 7 月前进口 AI 芯片无需许可；美国需依赖他国提供最终用户记录，马来西亚贸易部长 2026 年 12 月 1 日在国会称“不知进口商是谁，如何执法”，要求美国提供名单。</li>
+<li><b>检查可被应付</b>：假服务器、换标、租用机房摆拍等手法在起诉书中反复出现。</li>
+</ol>
+
+<h3>东南亚各国 / 地区分工（只写有来源的）</h3>
+<div class="table-wrap"><table>
+<tr><th>国家 / 地区</th><th>在链条中的角色（公开证据）</th><th>证据强度</th></tr>
+<tr><td><b>新加坡</b></td><td>注册与采购枢纽。Megaspeed 注册地；多家空壳公司注册地；服务器“经新加坡出口到马来西亚”；新加坡警方 2025-02 立案，起诉 4 人 4 公司；BIS 2026-11-19 将其列为高转运风险国。</td><td>强</td></tr>
+<tr><td><b>马来西亚</b></td><td>最大落地 / 中转枢纽。Speedmatrix 在柔佛等地设数据中心；2024-12 至 2025-12 自 Aivres 进口申报约 46 亿美元；Port Klang 多次出现在 DOJ 案件叙事中；KLIA 自贸区查扣案；2025-07-14 起要求美产高性能 AI 芯片出口 / 再出口 / 过境须许可。</td><td>强</td></tr>
+<tr><td><b>泰国</b></td><td>过境幌子与云服务枢纽。Megaspeed (Thailand) 被列实体清单；另有泰国幌子公司案（2026-03，企图以泰国客户名义订 750 台服务器）；Bloomberg 称超微案中未具名的东南亚 Company-1 为曼谷 OBON（未证实）。</td><td>中</td></tr>
+<tr><td><b>印尼</b></td><td>数据中心与转运点。Megaspeed 在印尼有子公司 PT Megaspeed International；台湾 B300 案中 50 台服务器经印尼转运中国；BIS 高风险国。</td><td>中</td></tr>
+<tr><td><b>越南</b></td><td>仅见于智库的合并统计，无单独案例。C4ADS 2026-09-09 报告：2023–2025 年经越南、印度、马来西亚向香港 / 中国转运受限 Nvidia GPU 共 50 批、约 1340 万美元，未给出越南单独数字、未点名越南公司。</td><td>弱</td></tr>
+<tr><td><b>香港</b></td><td>物流、仓储、资金与身份枢纽。黄乐为香港居民；胡小伟在香港开飞机租赁公司（FT 称）；多起案件的物流公司在香港；FT 2026-12-08 称欧洲路线芯片先运至香港仓库，待大陆买家付款后再过境。</td><td>中</td></tr>
+<tr><td><b>柬埔寨</b></td><td>太子集团大本营：诈骗园区、洗钱、加密货币。陈志被美起诉，约 150 亿美元比特币被扣。芯片环节的连接仅为 FT 称胡小伟参与运货。</td><td>强（诈骗部分）；弱（芯片部分）</td></tr>
+<tr><td><b>菲律宾</b></td><td>未见芯片走私执法案例。仅有一条 CBS 2026-12-07 报道（经二手摘要）：分销商 VSTECS 在新加坡、泰国、印尼、菲律宾拥有英伟达合作分销商，其菲律宾子公司曾在 LinkedIn 宣传 Blackwell 芯片——这不是走私证据。</td><td>未见 / 弱</td></tr>
+<tr><td><b>缅甸、老挝</b></td><td>诈骗园区所在地，但本次调查未找到其与 AI 芯片走私直接关联的公开案件或起诉。</td><td>未见</td></tr>
+</table></div>
+</section>
+
+<section id="cases">
+<h2>执法案例、起诉与制裁</h2>
+<p class="secnote">指控 ≠ 定罪；认罪的除外。规模数字按起诉书 / 官方口径写，不同口径不相加。</p>
+<div class="illo">
+<svg viewBox="0 0 980 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration: a courthouse, legal documents and the scales of justice">
+<rect width="980" height="170" fill="#f8fafc"/>
+<g>
+<path d="M80,52 L240,20 L400,52 Z" fill="#1e3a5f"/>
+<circle cx="240" cy="38" r="9" fill="#f8fafc"/>
+<rect x="80" y="52" width="320" height="10" fill="#1e3a5f"/>
+<g fill="#ffffff" stroke="#1e3a5f" stroke-width="2"><rect x="100" y="62" width="26" height="66"/><rect x="160" y="62" width="26" height="66"/><rect x="220" y="62" width="26" height="66"/><rect x="280" y="62" width="26" height="66"/><rect x="340" y="62" width="26" height="66"/></g>
+<rect x="80" y="128" width="320" height="8" fill="#1e3a5f"/>
+<rect x="70" y="136" width="340" height="8" fill="#1e3a5f"/>
+</g>
+<g>
+<rect x="480" y="40" width="130" height="104" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="2" transform="rotate(-4 545 92)"/>
+<g stroke="#94a3b8" stroke-width="2.5"><line x1="500" y1="66" x2="590" y2="58"/><line x1="502" y1="82" x2="592" y2="74"/><line x1="504" y1="98" x2="594" y2="90"/><line x1="506" y1="114" x2="570" y2="108"/></g>
+<circle cx="586" cy="122" r="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<path d="M578,122 L584,128 L596,114" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+</g>
+<g stroke="#92400e" stroke-width="3" fill="none">
+<line x1="730" y1="34" x2="730" y2="140"/>
+<line x1="660" y1="52" x2="800" y2="52"/>
+<line x1="700" y1="140" x2="760" y2="140"/>
+<line x1="680" y1="52" x2="660" y2="92"/><line x1="680" y1="52" x2="700" y2="92"/><path d="M650,92 Q680,108 710,92 Z" fill="#fde68a" stroke="#92400e"/>
+<line x1="780" y1="52" x2="760" y2="92"/><line x1="780" y1="52" x2="800" y2="92"/><path d="M750,92 Q780,108 810,92 Z" fill="#fde68a" stroke="#92400e"/>
+</g>
+<circle cx="730" cy="30" r="6" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
+</svg>
+
+</div>
+<p class="small">示意图：法院、法律文书与天平——指控不等于定罪。</p>
+<div class="table-wrap"><table>
+<tr><th>案件</th><th>时间 / 机关</th><th>被告 / 涉案公司</th><th>指控手法</th><th>规模（起诉书 / 官方口径）</th><th>状态</th></tr>
+<tr><td><b>超微–Megaspeed 案</b></td><td>2026-03-19 首次起诉；2026-12-08 追加起诉；SDNY</td><td>Yih-Shyan “Wally” Liaw（超微联合创始人）、Ruei-Tsang “Steven” Chang（超微台湾总经理）、Ting-Wei “Willy” Sun（经纪人，已认罪）、Shuwei “Sam” Shao（新增，称代表 Megaspeed）</td><td>东南亚过境公司 Company-1 下单、假文件、假服务器应付检查、换箱、吹风机换序列号</td><td>订单约 <b>25 亿美元</b>；被指向中国转运至少 <b>5.1 亿美元</b></td><td>Liaw 不认罪，案件待审；Chang、Shao 在逃；Sun 已认罪</td></tr>
+<tr><td><b>Operation Gatekeeper</b></td><td>2025-12-08 公布；SDTX</td><td>Alan Hao Hsu / Hao Global LLC（已认罪）、Benlin Yuan（加拿大籍）、Fanyue “Tom” Gong</td><td>稻草买家、美国仓库、撕标签改贴“SANDKYAN”、错报为通用零件、虚假验货</td><td>至少 <b>1.6 亿美元</b> H100/H200；收中国电汇逾 5000 万美元；查扣逾 5000 万美元</td><td>Hsu 认罪，待判刑；Yuan、Gong 在押候审</td></tr>
+<tr><td><b>Earthmade 案</b></td><td>2026-10-01 逮捕；CDCA</td><td>Greg Lui（Yiu Kong Lui）/ Earthmade Computer Inc.</td><td>假文件称最终用户在马来西亚 / 新加坡，再出口中国；经货运代理</td><td>逾 <b>3 亿美元</b>服务器；从马来西亚航运公司收逾 1.76 亿美元</td><td>起诉，未定罪</td></tr>
+<tr><td><b>新加坡 $390M 案</b></td><td>2025-02-27 起诉；新加坡</td><td>Aaron Woon Guo Jie、Alan Wei Zhaolun、Li Ming（中国籍）；后扩大至 4 人 4 公司（Aperia International、A-Speed Infotech、Aperia Cloud Services (II)、Luxuriate Your Life）</td><td>欺诈 Dell 与超微，谎称最终用户为 Luxuriate Your Life / 不转运；货运往马来西亚</td><td>约 <b>3.9 亿美元</b></td><td>已起诉，未定罪</td></tr>
+<tr><td><b>坦帕 Janford 案</b></td><td>2025-11-20 起诉；MDFL</td><td>Hon Ning Ho、Cham Li 等 4 人 / Janford Realtor LLC</td><td>房地产公司为幌子，假合同、假文件，经马来西亚、泰国转运</td><td>收中国电汇 389 万美元；400 枚 A100 已出口，50 枚 H200 被截</td><td>已起诉，未定罪</td></tr>
+<tr><td><b>泰国幌子公司案</b></td><td>2026-03-26 起诉；NDCA</td><td>Stanley Yi Zheng（中国籍，香港）、Matthew Kelly、Tommy Shad English（美国籍）</td><td>以泰国客户名义订货，谎称不出口受控国</td><td>企图订 750 台服务器约 1.7 亿美元，其中 600 台含受控 GPU，<b>未成交</b></td><td>已起诉，未定罪</td></tr>
+<tr><td><b>台湾 B300 案</b></td><td>2026-08-24 起诉；基隆地检</td><td>9 人，包括 Nvidia 台湾经理 Chang、超微台湾员工 Lin、Wang，Albatron 与 Chief Telecom 相关人员</td><td>伪造最终用户文件、租用机房摆拍、伪造出口许可证，经印尼、日本–香港转运</td><td>130 台 B300 服务器，<b>74 台抵达中国</b>（50 台经印尼、16 台直运、8 台经日本–香港），56 台被扣；非法获利约 2120 万美元（FT 口径）</td><td>已起诉，未定罪</td></tr>
+<tr><td><b>马来西亚 KLIA 查扣</b></td><td>2026-10-15 查扣，10-28 公布；马来西亚海关</td><td>未公布公司 / 人名（调查中）</td><td>伪报为“电子元件”，拟再出口另一亚洲国家</td><td>30 台服务器，约 1220 万美元；同年第五起，6 月曾查扣 72 台约 1290 万美元</td><td>查扣，未起诉公布</td></tr>
+<tr><td><b>C4ADS 智库追踪</b></td><td>2026-09-09 报告</td><td>未点名具体公司</td><td>经越南、印度、马来西亚向香港 / 中国转运</td><td>50 批受限 GPU，约 1340 万美元（2023–2025）</td><td>研究报告，非执法案件</td></tr>
+</table></div>
+<p class="small"><b>口径说明：</b>DOJ 2026-11-16 联合声明称，特朗普政府以来六项独立调查共 17 名被告被控走私数十亿美元半导体——这是 DOJ 的总体表述，不是上述各案数字的简单相加。Ai Lately 2026-11-29 汇总称四起联邦案件共约 9.74 亿美元——这是该媒体对四案的加总口径，与 DOJ 的口径不同，两者不要混用。FT / 美官员称某一网络约 24 万枚芯片、约 75 亿美元，与 Speedmatrix 46 亿美元进口申报额是不同口径：前者为“被指转运量”，后者为“海关申报进口额”，均非起诉书认定的走私额。</p>
+
+<h3>制裁与实体清单</h3>
+<div class="table-wrap"><table>
+<tr><th>措施</th><th>时间</th><th>对象</th><th>理由 / 范围</th></tr>
+<tr><td>OFAC 指定跨国犯罪组织</td><td>2025-10-14</td><td>太子集团（Prince Group TCO），146 个目标；陈志</td><td>诈骗园区、强迫劳动、洗钱；扣押约 150 亿美元比特币</td></tr>
+<tr><td>OFAC 后续行动</td><td>2026 年</td><td>太子集团关联 9 人、26 个实体；Huione Group 相关 H-Pay</td><td>进一步瓦解针对美国人的诈骗行动</td></tr>
+<tr><td>BIS 实体清单</td><td>2026-11-23</td><td>Megaspeed International、Swiftdata、Apex Enterprise Solutions（新加坡）；MSFusion、Speedmatrix、PT Megaspeed International（马来西亚名下）；Megaspeed (Thailand)——共 7 家</td><td>有重大风险参与转运先进计算产品至未经授权的最终用户 / 用途；许可推定拒绝；在途货物须 2026-12-23 前完成</td></tr>
+<tr><td>BIS 临时最终规则</td><td>2026-11-19 生效</td><td>印尼、马来西亚、新加坡、泰国、巴西为高转运风险国；全球远程算力许可要求</td><td>废止拜登 AI Diffusion Rule</td></tr>
+<tr><td>英伟达内部禁售</td><td>2025-06</td><td>Megaspeed 及其子公司；后限制 Aivres</td><td>公司合规措施，非政府制裁</td></tr>
+</table></div>
+<p class="small">注意：实体清单列入是监管措施，不是刑事定罪；被列入的公司中，阿里巴巴称 Apex 被列入有误并将申诉，马来西亚政府称 PT Megaspeed International 并非马来西亚实体。</p>
+</section>
+
+<section id="verified">
+<h2>已证实与未证实对照</h2>
+<h3>已证实（官方文件或主流媒体多方印证）</h3>
+<div class="table-wrap"><table>
+<tr><th>事实</th><th>证据</th></tr>
+<tr><td>黄乐 = Alice Huang，前 Megaspeed CEO / 主席 / 关键控制人</td><td>新加坡内政部 2026-11-12 官方声明；路透社 2026-11-10</td></tr>
+<tr><td>新加坡 2025-02 对 Megaspeed 立案，查虚假申报；黄乐护照被扣，后因证据不足未被起诉，但因向警方提供不实信息被警告并禁止入境</td><td>新加坡内政部 2026-11-12</td></tr>
+<tr><td>美国商务部 2024 年对 Megaspeed 立案；英伟达 2025-06 将其列入禁售名单；DOJ 主导刑事调查</td><td>商务部 / 司法部联合声明 2026-11-16</td></tr>
+<tr><td>超微案、Gatekeeper 案、Earthmade 案、新加坡 $390M 案、台湾 B300 案等存在真实的芯片转运中国行为，手法包括假文件、改标、换箱、假服务器</td><td>DOJ 起诉书 / 新闻稿；新加坡检方；台湾基隆地检；路透社</td></tr>
+<tr><td>太子集团为跨国诈骗犯罪组织，陈志被起诉、约 150 亿美元比特币被扣</td><td>美国财政部 OFAC 2025-10-14；DOJ 起诉书</td></tr>
+<tr><td>BIS 2026-11-19 新规与 2026-11-23 实体清单列入 7 家 Megaspeed 关联公司</td><td>Federal Register；BIS 文件</td></tr>
+<tr><td>黄仁勋 2026-12-03 在参议院承认“电脑正被走私，里面装着我们的芯片”，但否认英伟达明知故犯、否认 Megaspeed 已证实走私</td><td>美联社 / WSJ 2026-12-03 听证报道</td></tr>
+<tr><td>黄仁勋与黄乐有婚外情，2024 年下半年至 2025 年底 / 2026 年初；黄仁勋 2026-11-12 辞职、11-23 复职</td><td>黄仁勋参议院证词；多家主流媒体</td></tr>
+</table></div>
+
+<h3>指控，未证实（必须标注“未证实”）</h3>
+<div class="table-wrap"><table>
+<tr><th>指控</th><th>谁说的</th><th>为何未证实</th></tr>
+<tr><td><b>黄乐是“中国间谍 / 国安部资产”，受命接近黄仁勋</b></td><td>《纽约时报》、CNN 引述美情报官员；WSJ 2026-10-30 称新加坡曾怀疑她</td><td>新加坡内政部明确否认曾如此说、未就间谍调查她；2026-11-24 国会情报简报会上，情报官员称无证据表明国安部指使她接近黄仁勋、无证据表明她泄露重大情报；司法部长称无证据表明黄仁勋违法、DOJ 未对黄仁勋立案；中国政府否认。结论：接触国安部官员的说法有报道，但“受命间谍行动”未证实。</td></tr>
+<tr><td><b>黄乐本人参与 / 指挥芯片走私</b></td><td>FT 调查称她为网络“公开面孔”；DOJ 2026-12-08 起诉书称 Shao“代表 Megaspeed”行事</td><td>DOJ 追加起诉书未点名黄乐、未指控她；新加坡警方认定证据不足以起诉她；DOJ 称对其角色的调查仍在进行。结论：她是 Megaspeed 前高管、调查对象，但个人参与走私未被起诉、未证实。</td></tr>
+<tr><td><b>太子集团 / 胡小伟用飞机把芯片运进中国</b></td><td>FT 2026-11-21 引述知情人</td><td>太子集团发言人否认；无公开 DOJ 起诉书以胡小伟为主角指控芯片走私；胡小伟在日本被捕的最初罪名与移民 / 虚假登记有关。未证实。</td></tr>
+<tr><td><b>OBON（泰国）为超微案 Company-1，终端客户为阿里巴巴</b></td><td>Bloomberg 2026-05-08 引述知情人</td><td>路透社称无法独立核实；OBON 与阿里巴巴均否认且未被起诉；DOJ 起诉书未点名。未证实。</td></tr>
+<tr><td><b>Megaspeed 网络共转运约 24 万枚芯片、约 75 亿美元</b></td><td>FT 引述美官员（经 AIWeekly 等转述）</td><td>该数字未出现在 DOJ 起诉书中；不同来源对 Speedmatrix 采购额的口径亦有出入（46 亿 vs 48 亿美元，时间窗口不同）。属指控口径，非司法认定。</td></tr>
+<tr><td><b>黄乐妹妹公司以 193 台服务器抵押贷款，含 H800/H100/H200</b></td><td>彭博查到抵押登记（经中文博客转述）</td><td>未见彭博原文直接核实；抵押本身不等于走私。低置信度，需原文核对。</td></tr>
+<tr><td><b>Novagate Cloud 为 Megaspeed 重组后实体，2026 年前五个月收货逾 3 亿美元</b></td><td>《华盛顿检查者报》评论文章</td><td>单一来源，未见 DOJ / BIS / 主流媒体证实。未证实。</td></tr>
+</table></div>
+
+<h3>容易误读的三个点</h3>
+<ol>
+<li><b>“新加坡 22% vs 1%”</b>：2025 年 2 月新加坡官员在国会称，英伟达当季 22% 的收入来自新加坡，但实际运入新加坡的芯片仅占其总收入的 1%——这说明大量收入记在新加坡、货却不在新加坡，是转运的红旗信号，不是新加坡本地消费了 22% 的芯片。</li>
+<li><b>“Megaspeed 买了 46 亿美元” ≠ “走私了 46 亿美元”</b>：前者是海关申报进口额，后者需证明最终目的地为中国且无许可。目前 DOJ 对 Megaspeed 的刑事调查尚未公布起诉书。</li>
+<li><b>“黄仁勋承认走私” ≠ “英伟达参与走私”</b>：黄仁勋承认的是供应链下游存在走私，同时否认英伟达明知故犯；DOJ 亦称无证据表明黄仁勋违法。两者须分开表述。</li>
+</ol>
+
+<h3>Max Fisher 视频的定位</h3>
+<p>视频 2026 年 12 月 4 日发布，在参议院听证（12-03）之后一天、在 DOJ 追加起诉（12-08）之前四天。其时间线与 FT（11-21）、NYT、WSJ、参议院听证等公开报道重合，属于对已有报道的解说合成，不是独立的一手调查。视频描述称中国“黑客、走私、间谍”绕过 AI 芯片战。视频中关于“间谍”的叙事，应按“未证实”处理，不能因视频的叙事口吻而升级为事实；关于“走私”的部分，与 DOJ 多起起诉书的大方向一致（确有走私），但视频未提供逐案的法庭文件编号，具体数字与人物关系须以 DOJ / 新加坡内政部 / BIS 文件为准，而非视频画面。</p>
+
+<h3>未能核实 / 开放问题</h3>
+<ul>
+<li>FT 2026-11-21 调查原文全文未能直接阅读；对 FT 的引用依赖多家转载 / 摘要，核心链条多家摘要一致，但细节（如 24 万枚 / 75 亿美元的精确口径、胡小伟飞机运货的具体航班 / 时间）无法逐字核对。</li>
+<li>Max Fisher 视频全片逐字稿未能逐字核对；视频中每一项具体指控无法逐一标注来源。</li>
+<li>“蚂蚁搬家”、行李夹带、人体携带高端 AI 服务器入境：检索未找到公开案件证实，不能写入链条。</li>
+<li>菲律宾、缅甸、老挝在芯片链中的角色：未找到针对上述国家的芯片走私执法案例或起诉。</li>
+<li>越南的单独份额：C4ADS 50 批 / 1340 万美元为越南、印度、马来西亚三国合并数，无越南单独数字、无越南公司名。</li>
+<li>黄乐目前下落：路透社引述知情人称她现居北京（新加坡内政部称其 2026-02-26 离境新加坡），但路透社称无法联系到她本人求证；其是否在北京、是否配合调查，均未获官方证实。</li>
+<li>胡小伟在美国的案件状态：维基百科称其 2026-06-14 在大阪被捕、后引渡美国，但未找到以其为主角的 DOJ 芯片走私起诉书；其在美国被控的具体罪名与审理状态有待 DOJ 官方文件核实。</li>
+<li>中国大陆海关查获 AI 芯片走私的公开案例：本次调查以美国、新加坡、马来西亚、台湾的英文官方 / 主流媒体为主，未系统检索中国海关总署的公开通报。</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>来源清单</h2>
+<p class="secnote">主要来源。官方文件最优先；FT 调查原文为付费墙，引用依赖多家转载 / 摘要，已注明。</p>
+<h3>官方文件</h3>
+<ul class="src-list">
+<li>新加坡内政部：《Singapore's Investigations into Alice Huang (Huang Le) and Megaspeed International Pte Ltd》，2026-11-12 — https://www.mha.gov.sg/media-room/newsroom/singapore-investigations-into-alice-huang-huang-le-and-megaspeed-international-pte-ltd/</li>
+<li>新加坡内政部：《Clarification Statement on Wall Street Journal's Article》 — https://www.mha.gov.sg/media-room/newsroom/clarification-statement-on-wall-street-journals-article/</li>
+<li>美国司法部：《Three Defendants Charged in Superseding Indictment with Conspiring to Divert U.S. Technology to China》，2026-12-08 — https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china</li>
+<li>美国司法部：《U.S. Authorities Shut Down Major China-Linked AI Tech Smuggling Network》（Operation Gatekeeper），2025-12-08 — https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network</li>
+<li>美国司法部：《California Man Arrested for Smuggling More Than $300 Million in Export-Controlled Computer Servers to China》（Earthmade），2026-10-01 — https://www.justice.gov/opa/pr/california-man-arrested-smuggling-more-300-million-export-controlled-computer-servers-china</li>
+<li>美国商务部 / 司法部：《Joint Statement on Megaspeed Investigation》，2026-11-16 — https://www.justice.gov/opa/media/1472536/dl</li>
+<li>美国商务部 BIS：《Addressing Remote Access to Advanced Semiconductors》，Federal Register Vol. 91, No. 222，2026-11-19 — https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23529.pdf</li>
+<li>美国财政部：《Treasury Further Dismantles Overseas Scam Operations Targeting Americans》 — https://home.treasury.gov/news/press-releases/sb0538</li>
+<li>SDNY 起诉书：United States v. Liaw et al., Case 1:26-cr-00100-ER — https://storage.courtlistener.com/recap/gov.uscourts.nysd.660027/gov.uscourts.nysd.660027.2.0.pdf</li>
+<li>美国司法部：《Three Charged with Conspiring to Unlawfully Divert U.S. Artificial Intelligence Technology to China》（超微案首次起诉），2026-03-19 — https://www.justice.gov/usao-sdny/pr/three-charged-conspiring-unlawfully-divert-us-artificial-intelligence-technology-china</li>
+<li>英伟达：《NVIDIA Announces Expanded National Security and Export Controls Compliance Programs》，2026-11-30 — https://nvidianews.nvidia.com/news/nvidia-announces-expanded-national-security-and-export-controls-compliance-programs</li>
+<li>美国商务部 BIS：《Preventing Advanced Computing Integrated Circuits from Being Diverted》（防转运行业指引），2025-05-13 — https://www.bis.gov/media/documents/ai-counter-diversion-industry-guidance-may-13-2025.pdf</li>
+<li>英伟达：《Requirements for AI Clouds》v2.4，2026-09-01 — https://docs.nvidia.com/dsx/ncp/nvidia-requirements-for-ai-clouds/v2.4</li>
+<li>佛罗里达中区法院命令：United States v. Hon Ning Ho, Case 8:25-cr-530 — https://ecf.flmd.uscourts.gov/cgi-bin/show_public_doc?2025-00530-69-8-cr</li>
+</ul>
+<h3>主流媒体</h3>
+<ul class="src-list">
+<li>路透社：《What we know about Chinese businesswoman Alice Huang》，2026-11-10；《Malaysia asks US for names of firms importing advanced Nvidia chips》，2026-12-01 — https://www.reuters.com/world/asia-pacific/malaysia-asks-us-names-firms-importing-advanced-nvidia-chips-2026-12-01/ ；《Taiwan indicts 9 over alleged illegal export of AI servers to China》，2026-08-24；《US suspects Nvidia chips smuggled to Alibaba via Thailand, Bloomberg News reports》，2026-05-08</li>
+<li>《华尔街日报》：《U.S. Accuses Chinese Executive of Helping Megaspeed Divert Nvidia Chips》，2026-12-08；《The Six Key Takeaways From Jensen Huang's Capitol Hill Grilling》，2026-12-03；《A Game-Changing Move Just Gave America the Edge Over China in AI》，2026-12-01</li>
+<li>CNN：《Executive 'worked on behalf of Megaspeed' to funnel servers with Nvidia chips to China, indictment says》，2026-12-08；《Co-founder of tech company charged with diverting $2.5 billion in Nvidia AI chips to China》，2026-03-19</li>
+<li>美联社：马来西亚查扣服务器报道 2026-10-28；台湾 B300 案报道 2026-08-24；参议院听证报道 2026-12-03</li>
+<li>《纽约时报》：黄乐人物篇 2026-11-11、军工篇 2026-11-23、发迹史篇 2026-11-25、丈夫康伟篇 2026-12-07（发家轨迹与商业网络部分的主要来源）；Aivres 调查 2026-09-06（卡链条一节中 56 亿美元 / 逾 30 亿美元数字的来源，原文付费，依据转载/摘要核对）</li>
+<li>《华尔街日报》：Li Ming / Megaspeed 报道 2026-11-21（卡链条一节中 120 亿美元订单额的来源，原文付费，依据转述）</li>
+<li>TechCrunch：《Singapore grants bail for Nvidia chip smugglers in alleged $390M fraud》，2025-03-13；参议院听证报道 2026-12-03（黄仁勋解释禁售 Megaspeed、听证可信度质疑）</li>
+</ul>
+<h3>FT 调查（二手转载 / 摘要，因付费墙未直读原文）</h3>
+<ul class="src-list">
+<li>Silicon Report：《Alice Huang network supplied Nvidia chips to China, FT reports》，2026-11-21</li>
+<li>BigGo Finance：《Inside Nvidia's chip route to China, linking Megaspeed and Cambodian capital》</li>
+<li>Seoul Economic Daily：《Cambodian Scam Network Tied to Nvidia Chip Smuggling Into China》，2026-11-22</li>
+<li>AIWeekly：《FT Ties Huang's $7.5B Nvidia Chip Route to Prince Group》，2026-11-22</li>
+<li>ForkLog：《FT: Smugglers Route Nvidia Chips to China via Europe》，2026-12-08</li>
+</ul>
+<h3>智库 / 行业分析</h3>
+<ul class="src-list">
+<li>C4ADS：《Covert Compute: How Advanced AI Chips Reach China》，2026-09-09</li>
+<li>Baker McKenzie：《Asia Pacific: New US Rules Reshape Digital Infrastructure Financings》，2026-11</li>
+<li>AseanBess：《Undercurrents in Computing Power: The Chip Contest Reaching Across Oceans》，2026-11-20 — https://aseanbess.com/chip-undercurrents.html</li>
+<li>《黄乐·利通电子·算力链深挖合集》，2026-12-09（公开资料整理；利通电子基本面、世纪利通、发家史、第七大道、算力线时间线五节的整理来源）</li>
+</ul>
+<h3>视频（触发点，非证据）</h3>
+<ul class="src-list">
+<li>Max Fisher / The Bigger Picture：《China pulled off something huge》，YouTube，2026-12-04 — https://www.youtube.com/watch?v=Z0Ubfm9CkUo</li>
+</ul>
+<h3>上市公司公告与监管文件（商业网络、时间线部分）</h3>
+<ul class="src-list">
+<li>深交所公告：世纪华通关于上海珑睿股权转让（2021 年 3 月，50.10% 作价 40 亿、估值 119.84 亿）与风险提示（2022 年 12 月，担保本金约 21.95 亿）</li>
+<li>利通电子公告：2023 年增资入股世纪利通 90%、再收购至 95.1%、2026 年 8 月 50 亿定增；2026 年 11 月 18 日上证 e 互动澄清回应</li>
+<li>港交所公告：第七大道 2019 年 8 月 10 亿收购 Osmanthus、2023 年 3 月剥离 7Road International</li>
+<li>监管处罚：和熙慧球科技案（2018 年，罚 1770 万）、康伟好利科技案（2025 年，罚 250 万）</li>
+</ul>
+</section>
+
+</div>
+<section id="support">
+<h2>支持我们</h2>
+<p>如果这份调查对你有帮助，欢迎支持我们继续做下去。捐赠 / 打赏入口即将上线，真实链接由站长稍后提供，敬请留意。</p>
+<p class="small">本站不接受任何影响编辑独立性的赞助；调查内容不受捐赠影响。</p>
+</section>
+
+<!-- AdSense slot: footer — paste ad code here after approval -->
+<div class="ad-slot">广告位</div>
+<footer>
+<div class="wrap">
+<p>本页为公开资料整理，内容截至 2026 年 12 月 8 日；指控不等于定罪，金额数字按来源口径分开标注，不构成投资建议。</p>
+<p>本站为纯静态页面，无统计代码、无外链追踪。英伟达的东南亚迷踪 · 2026-12-09</p>
+</div>
+</footer>
+</body>
+</html>
